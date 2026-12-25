@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa Online - Raffle7</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🎟️ Rifa Online</h1>
+    <p class="subtitle">Escolha seu número da sorte e concorra ao prêmio!</p>
+  </header>
+
+  <main>
+    <section class="prize">
+      <h2>Prêmio</h2>
+      <img src="images/premio.jpg" alt="Imagem do prêmio" id="prize-img">
+      <p>Descrição do prêmio aqui.</p>
+    </section>
+
+    <section class="info">
+      <p><strong>Valor por número:</strong> R$ 10,00</p>
+      <p><strong>Data do sorteio:</strong> 31/12/2026</p>
+    </section>
+
+    <section class="numbers">
+      <h2>Escolha seus números</h2>
+      <div id="numbers-grid"></div>
+    </section>
+
+    <section class="resumo">
+      <p>Números selecionados: <span id="selected-list">nenhum</span></p>
+      <p>Total: <strong id="total">R$ 0,00</strong></p>
+      <button id="btn-reservar">Reservar números</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Rifa organizada por Raffle7 · Pagamento via Pix</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
