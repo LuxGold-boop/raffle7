@@ -1,40 +1,205 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Reset e base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f6f8;
-  color: #222;
+  font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  background: #0b0b0f;
+  color: #e6e6ea;
   line-height: 1.6;
 }
 
-header {
+/* ===================== TOPBAR MOBILE ===================== */
+.mobile-topbar {
+  display: none; /* escondido no desktop */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 60px;
+  padding: 0 14px;
+  background: #121218;
+  border-bottom: 1px solid #22222c;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: none;
+  color: #e6e6ea;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.menu-btn:hover { background: #1b1b24; }
+
+.mobile-logo {
+  text-decoration: none;
+  color: #e6e6ea;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.logo-placeholder {
+  padding: 4px 10px;
+  border: 1px dashed #3a3a48;
+  border-radius: 6px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.mobile-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e6e6ea;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.mobile-support:hover { background: #1b1b24; }
+
+/* ===================== DRAWER (MENU LATERAL) ===================== */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease;
+  z-index: 60;
+}
+.drawer-overlay.open { opacity: 1; visibility: visible; }
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 320px;
+  max-width: 85vw;
+  background: #121218;
+  border-right: 1px solid #22222c;
+  transform: translateX(-100%);
+  transition: transform .28s ease;
+  z-index: 70;
+  overflow-y: auto;
+}
+.mobile-drawer.open { transform: translateX(0); }
+
+.drawer-inner { padding: 18px 16px 40px; }
+
+/* Bloco de login/cadastro */
+.drawer-auth {
+  background: #17171f;
+  border: 1px solid #262633;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 26px;
+}
+.drawer-auth h2 {
+  font-size: 18px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+  color: #fff;
+}
+.drawer-auth p {
+  font-size: 13px;
+  color: #9a9aab;
+  margin-bottom: 16px;
+}
+.drawer-auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+.btn-auth {
+  flex: 1;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+}
+.btn-auth.primary {
+  background: #fff;
+  color: #111;
+}
+.btn-auth.outline {
+  background: transparent;
+  color: #e6e6ea;
+  border-color: #343444;
+}
+
+/* Labels e itens de navegação */
+.drawer-label {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: #6e6e80;
+  margin: 18px 6px 8px;
+  font-weight: 600;
+}
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px;
+  background: #17171f;
+  border: 1px solid #262633;
+  border-radius: 12px;
+  color: #e6e6ea;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background .2s ease, border-color .2s ease;
+}
+.drawer-item:hover {
+  background: #1e1e28;
+  border-color: #343444;
+}
+.drawer-item svg { flex-shrink: 0; opacity: 0.9; }
+
+/* Legal */
+.drawer-legal {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #6e6e80;
+  line-height: 1.8;
+}
+.drawer-legal a {
+  color: #8b8b9e;
+  text-decoration: none;
+}
+.drawer-legal a:hover { color: #e6e6ea; }
+
+/* ===================== CONTEÚDO DESKTOP ===================== */
+.desktop-header {
   background: #1e3a8a;
   color: #fff;
   text-align: center;
   padding: 32px 16px;
 }
-
-header h1 {
-  font-size: 2rem;
-}
-
-.subtitle {
-  margin-top: 8px;
-  opacity: 0.9;
-}
+.desktop-header h1 { font-size: 2rem; }
 
 main {
   max-width: 900px;
   margin: 24px auto;
   padding: 0 16px;
 }
-
 section {
   background: #fff;
+  color: #222;
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
@@ -49,18 +214,12 @@ section {
   margin: 12px 0;
   background: #e5e7eb;
 }
-
-.info p {
-  margin-bottom: 6px;
-}
-
 #numbers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
-
 .num {
   padding: 12px 0;
   text-align: center;
@@ -71,28 +230,11 @@ section {
   user-select: none;
   font-weight: bold;
 }
+.num:hover { background: #e0e7ff; }
+.num.selected { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+.num.taken { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; text-decoration: line-through; }
 
-.num:hover {
-  background: #e0e7ff;
-}
-
-.num.selected {
-  background: #1e3a8a;
-  color: #fff;
-  border-color: #1e3a8a;
-}
-
-.num.taken {
-  background: #e5e7eb;
-  color: #9ca3af;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
-
-.resumo {
-  text-align: center;
-}
-
+.resumo { text-align: center; }
 #btn-reservar {
   margin-top: 12px;
   padding: 12px 28px;
@@ -103,14 +245,44 @@ section {
   border-radius: 8px;
   cursor: pointer;
 }
-
-#btn-reservar:hover {
-  background: #15803d;
-}
+#btn-reservar:hover { background: #15803d; }
 
 footer {
   text-align: center;
   padding: 20px;
   color: #64748b;
   font-size: 0.9rem;
+}
+
+/* ===================== REGRAS MOBILE ===================== */
+@media (max-width: 767px) {
+  .mobile-topbar { display: flex; }
+  .desktop-header { display: none; } /* esconde o cabeçalho azul no mobile */
+
+  main { margin-top: 16px; padding: 0 12px; }
+
+  /* Deixa o conteúdo principal em tema escuro no mobile para combinar com o drawer */
+  body { background: #0b0b0f; }
+  section {
+    background: #17171f;
+    color: #e6e6ea;
+    border: 1px solid #262633;
+  }
+  .prize img { background: #22222c; }
+  .num {
+    background: #1f1f29;
+    border-color: #343444;
+    color: #e6e6ea;
+  }
+  .num:hover { background: #2a2a38; }
+  .num.selected { background: #fff; color: #111; border-color: #fff; }
+  .num.taken { background: #1a1a22; color: #5a5a6a; border-color: #262633; }
+  footer { color: #6e6e80; }
+}
+
+/* Desktop: esconde tudo do menu mobile */
+@media (min-width: 768px) {
+  .mobile-topbar,
+  .mobile-drawer,
+  .drawer-overlay { display: none !important; }
 }

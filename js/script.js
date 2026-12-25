@@ -1,18 +1,15 @@
-// Configurações da rifa
-const TOTAL_NUMEROS = 100;   // quantidade total de números
-const VALOR_NUMERO = 10;     // valor por número em reais
-
-// Números já vendidos (depois vamos substituir por dados reais)
+// ================= CONFIGURAÇÕES DA RIFA =================
+const TOTAL_NUMEROS = 100;
+const VALOR_NUMERO = 10;
 const numerosVendidos = [3, 17, 42, 77];
 
-// Números que o usuário selecionou
 let selecionados = [];
 
 const grid = document.getElementById('numbers-grid');
 const selectedList = document.getElementById('selected-list');
 const totalEl = document.getElementById('total');
 
-// Cria os botões de número
+// ================= GRADE DE NÚMEROS =================
 function criarGrid() {
   for (let i = 1; i <= TOTAL_NUMEROS; i++) {
     const div = document.createElement('div');
@@ -24,12 +21,10 @@ function criarGrid() {
     } else {
       div.addEventListener('click', () => toggleNumero(i, div));
     }
-
     grid.appendChild(div);
   }
 }
 
-// Seleciona / desmarca um número
 function toggleNumero(numero, elemento) {
   if (selecionados.includes(numero)) {
     selecionados = selecionados.filter(n => n !== numero);
@@ -41,7 +36,6 @@ function toggleNumero(numero, elemento) {
   atualizarResumo();
 }
 
-// Atualiza o texto de resumo e total
 function atualizarResumo() {
   if (selecionados.length === 0) {
     selectedList.textContent = 'nenhum';
@@ -55,16 +49,46 @@ function atualizarResumo() {
   });
 }
 
-// Botão de reservar
 document.getElementById('btn-reservar').addEventListener('click', () => {
   if (selecionados.length === 0) {
     alert('Escolha pelo menos um número primeiro!');
     return;
   }
   alert('Números reservados: ' + selecionados.join(', ') +
-        '\nTotal: R$ ' + (selecionados.length * VALOR_NUMERO).toFixed(2).replace('.', ',') +
-        '\n\n(Próximo passo: integrar com o Pix e salvar no banco)');
+        '\nTotal: R$ ' + (selecionados.length * VALOR_NUMERO).toFixed(2).replace('.', ','));
 });
 
 criarGrid();
 atualizarResumo();
+
+// ================= MENU MOBILE (DRAWER) =================
+const btnMenu = document.getElementById('btn-menu');
+const drawer = document.getElementById('mobile-drawer');
+const overlay = document.getElementById('drawer-overlay');
+
+function abrirDrawer() {
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function fecharDrawer() {
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+btnMenu.addEventListener('click', abrirDrawer);
+overlay.addEventListener('click', fecharDrawer);
+
+// Fecha o menu ao clicar em um item
+document.querySelectorAll('.drawer-item').forEach(item => {
+  item.addEventListener('click', fecharDrawer);
+});
+
+// Fecha com tecla ESC
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') fecharDrawer();
+});
