@@ -1,4 +1,4 @@
-// ================= CONFIGURAÇÕES =================
+// ================= CONFIG =================
 const TOTAL_NUMEROS = 100;
 const VALOR_NUMERO = 10;
 const numerosVendidos = [3, 17, 42, 77];
@@ -84,7 +84,7 @@ overlay.addEventListener('click', fecharDrawer);
 document.querySelectorAll('.drawer-item').forEach(item => item.addEventListener('click', fecharDrawer));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharDrawer(); });
 
-// Abas
+// ================= ABAS =================
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));

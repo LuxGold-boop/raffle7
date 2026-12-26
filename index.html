@@ -3,36 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raffle7 - Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#050507">
+  <title>Raffle7 · Rifa Online</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
   <!-- ================= TOPBAR MOBILE ================= -->
   <header class="mobile-topbar">
-    <button class="menu-btn" id="btn-menu" aria-label="Abrir menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <button class="icon-btn" id="btn-menu" aria-label="Abrir menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
 
-    <a href="#" class="mobile-logo" aria-label="Logo Raffle7">
+    <a href="#" class="mobile-logo">
       <span class="logo-text">RAFFLE<span>7</span></span>
     </a>
 
-    <a href="#suporte" class="mobile-support">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    <a href="#suporte" class="support-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
       </svg>
       <span>Suporte</span>
     </a>
   </header>
 
-  <!-- ================= DRAWER MOBILE ================= -->
+  <!-- ================= DRAWER ================= -->
   <div class="drawer-overlay" id="drawer-overlay"></div>
-
   <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="drawer-inner">
       <div class="drawer-auth">
@@ -64,41 +64,41 @@
     </div>
   </aside>
 
-  <!-- ================= ABAS MOBILE (finas) ================= -->
-  <div class="mobile-tabs">
+  <!-- ================= ABAS FINAS ================= -->
+  <nav class="mobile-tabs" aria-label="Seções">
     <button class="tab-btn active">Campanhas</button>
     <button class="tab-btn">Meus bilhetes</button>
-  </div>
+  </nav>
 
-  <!-- ================= CABEÇALHO DESKTOP ================= -->
+  <!-- ================= HEADER DESKTOP ================= -->
   <header class="desktop-header">
-    <h1>🎟️ Rifa Online</h1>
-    <p class="subtitle">Escolha seu número da sorte e concorra ao prêmio!</p>
+    <h1>Rifa Online</h1>
+    <p>Escolha seu número da sorte e concorra ao prêmio.</p>
   </header>
 
   <!-- ================= CONTEÚDO ================= -->
   <main>
 
-    <!-- Imagem do prêmio direto abaixo das abas + nome -->
+    <!-- PRÊMIO -->
     <section class="premio-hero">
       <div class="premio-media">
         <img src="images/premio.jpg" alt="Imagem do prêmio" id="prize-img">
-        <span class="premio-badge">Corre que está acabando!</span>
+        <span class="premio-badge">Últimos números</span>
       </div>
 
       <div class="premio-info">
         <h2>Tv Smart 55" 4K</h2>
-        <p class="premio-sub">Sorteio pela Loteria Federal · Número da sorte 100% auditado</p>
+        <p class="premio-sub">Sorteio pela Loteria Federal · 100% auditado</p>
       </div>
     </section>
 
-    <!-- Faixa de credibilidade -->
+    <!-- CREDIBILIDADE -->
     <section class="trust-bar">
       <div class="trust-item">
         <span class="trust-icon">🔒</span>
         <div>
-          <strong>Pagamento seguro</strong>
-          <small>Pix protegido e confirmação imediata</small>
+          <strong>Pagamento 100% seguro</strong>
+          <small>Pix protegido com confirmação imediata</small>
         </div>
       </div>
       <div class="trust-item">
@@ -111,7 +111,7 @@
       <div class="trust-item">
         <span class="trust-icon">👥</span>
         <div>
-          <strong>Mais de 2.000 clientes</strong>
+          <strong>+2.000 clientes atendidos</strong>
           <small>Rifas entregues com transparência</small>
         </div>
       </div>
@@ -124,21 +124,24 @@
       </div>
     </section>
 
-    <!-- CTA principal -->
+    <!-- CTA -->
     <section class="cta-area">
       <button class="btn-garantir" id="btn-garantir">
         <span class="btn-arrow">→</span>
         <span class="btn-text">
           <strong>GARANTIR MEUS NÚMEROS</strong>
-          <small>🛡️ Compra segura e rápida</small>
+          <small>Compra segura e rápida</small>
         </span>
       </button>
     </section>
 
-    <!-- Grade de números -->
+    <!-- NÚMEROS -->
     <section class="numbers">
-      <h2>Escolha seus números</h2>
-      <p class="info-line"><strong>Valor por número:</strong> R$ 10,00 · <strong>Sorteio:</strong> 31/12/2026</p>
+      <div class="section-head">
+        <h2>Escolha seus números</h2>
+        <span class="price-tag">R$ 10,00 / número</span>
+      </div>
+      <p class="info-line">Sorteio em <strong>31/12/2026</strong> pela Loteria Federal.</p>
       <div id="numbers-grid"></div>
     </section>
 
@@ -150,9 +153,9 @@
   </main>
 
   <footer>
-    <p>Rifa organizada por Raffle7 · Pagamento via Pix</p>
+    <p>© 2026 Raffle7 · Pagamento via Pix · Sorteio auditado</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=3"></script>
 </body>
 </html>
