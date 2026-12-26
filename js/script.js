@@ -1,4 +1,4 @@
-// ================= CONFIGURAÇÕES DA RIFA =================
+// ================= CONFIGURAÇÕES =================
 const TOTAL_NUMEROS = 100;
 const VALOR_NUMERO = 10;
 const numerosVendidos = [3, 17, 42, 77];
@@ -9,7 +9,7 @@ const grid = document.getElementById('numbers-grid');
 const selectedList = document.getElementById('selected-list');
 const totalEl = document.getElementById('total');
 
-// ================= GRADE DE NÚMEROS =================
+// ================= GRADE =================
 function criarGrid() {
   for (let i = 1; i <= TOTAL_NUMEROS; i++) {
     const div = document.createElement('div');
@@ -37,11 +37,10 @@ function toggleNumero(numero, elemento) {
 }
 
 function atualizarResumo() {
-  if (selecionados.length === 0) {
-    selectedList.textContent = 'nenhum';
-  } else {
-    selectedList.textContent = selecionados.sort((a, b) => a - b).join(', ');
-  }
+  selectedList.textContent = selecionados.length === 0
+    ? 'nenhum'
+    : selecionados.sort((a, b) => a - b).join(', ');
+
   const total = selecionados.length * VALOR_NUMERO;
   totalEl.textContent = total.toLocaleString('pt-BR', {
     style: 'currency',
@@ -58,10 +57,15 @@ document.getElementById('btn-reservar').addEventListener('click', () => {
         '\nTotal: R$ ' + (selecionados.length * VALOR_NUMERO).toFixed(2).replace('.', ','));
 });
 
+// Botão verde "GARANTIR MEUS NÚMEROS" leva até a grade
+document.getElementById('btn-garantir').addEventListener('click', () => {
+  document.querySelector('.numbers').scrollIntoView({ behavior: 'smooth' });
+});
+
 criarGrid();
 atualizarResumo();
 
-// ================= MENU MOBILE (DRAWER) =================
+// ================= DRAWER =================
 const btnMenu = document.getElementById('btn-menu');
 const drawer = document.getElementById('mobile-drawer');
 const overlay = document.getElementById('drawer-overlay');
@@ -72,7 +76,6 @@ function abrirDrawer() {
   drawer.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 }
-
 function fecharDrawer() {
   drawer.classList.remove('open');
   overlay.classList.remove('open');
@@ -83,12 +86,17 @@ function fecharDrawer() {
 btnMenu.addEventListener('click', abrirDrawer);
 overlay.addEventListener('click', fecharDrawer);
 
-// Fecha o menu ao clicar em um item
 document.querySelectorAll('.drawer-item').forEach(item => {
   item.addEventListener('click', fecharDrawer);
 });
-
-// Fecha com tecla ESC
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') fecharDrawer();
+});
+
+// Abas (Campanhas / Meus títulos) só visual por enquanto
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
 });
