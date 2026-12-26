@@ -10,7 +10,7 @@
   --muted: #8b8b9e;
   --accent: #22c55e;
   --accent-dark: #15803d;
-  --gold: #f59e0b;
+  --danger: #ef4444;
   --blue: #3b82f6;
   --radius: 14px;
 }
@@ -37,7 +37,6 @@ html, body {
   align-items: center;
   justify-content: space-between;
 }
-
 .icon-btn {
   width: 38px; height: 38px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -46,14 +45,12 @@ html, body {
   border-radius: 10px;
 }
 .icon-btn:hover { background: var(--surface-2); }
-
 .mobile-logo { text-decoration: none; }
 .logo-text {
   font-size: 19px; font-weight: 900; letter-spacing: 1px;
   color: #fff; font-style: italic;
 }
 .logo-text span { color: var(--accent); }
-
 .support-link {
   display: inline-flex; align-items: center; gap: 6px;
   color: var(--muted); text-decoration: none;
@@ -71,7 +68,6 @@ html, body {
   z-index: 60;
 }
 .drawer-overlay.open { opacity: 1; visibility: visible; }
-
 .mobile-drawer {
   position: fixed; top: 0; left: 0; height: 100%;
   width: 310px; max-width: 86vw;
@@ -83,13 +79,11 @@ html, body {
 }
 .mobile-drawer.open { transform: translateX(0); }
 .drawer-inner { padding: 20px 16px 40px; }
-
 .drawer-auth {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 24px;
+  padding: 16px; margin-bottom: 24px;
 }
 .drawer-auth h2 { font-size: 16px; color: #fff; margin-bottom: 4px; }
 .drawer-auth p { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
@@ -101,7 +95,6 @@ html, body {
 }
 .btn-auth.primary { background: #fff; color: #111; }
 .btn-auth.outline { background: transparent; color: var(--text); border-color: var(--border); }
-
 .drawer-label {
   font-size: 10px; letter-spacing: 1.4px;
   color: #5a5a6a; margin: 18px 6px 8px; font-weight: 700;
@@ -117,7 +110,6 @@ html, body {
   font-size: 14px; font-weight: 500;
 }
 .drawer-item:hover { background: #16161e; }
-
 .drawer-legal {
   margin-top: 22px; font-size: 11px;
   color: #5a5a6a; line-height: 1.8;
@@ -125,21 +117,19 @@ html, body {
 .drawer-legal a { color: #7c7c8e; text-decoration: none; }
 .drawer-legal a:hover { color: var(--text); }
 
-/* ============ ABAS FINAS ============ */
+/* ============ ABAS ============ */
 .mobile-tabs {
   display: none;
   gap: 8px;
   padding: 10px 14px 0;
 }
 .tab-btn {
-  flex: 1;
-  height: 32px;
+  flex: 1; height: 32px;
   border-radius: 8px;
   background: transparent;
   border: 1px solid var(--border);
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12px; font-weight: 600;
   letter-spacing: .3px;
   cursor: pointer;
   transition: all .2s ease;
@@ -160,9 +150,8 @@ html, body {
 
 main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 
-/* ============ 1. PRÊMIO QUADRADO ============ */
+/* ============ PRÊMIO ============ */
 .premio-hero { margin-bottom: 16px; }
-
 .premio-square {
   position: relative;
   width: 100%;
@@ -189,40 +178,39 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 }
 .premio-square.empty .premio-placeholder { display: flex; }
 
-.premio-badge {
-  position: absolute; left: 12px; bottom: 12px;
-  background: var(--accent-dark); color: #fff;
-  font-size: 11px; font-weight: 700;
-  padding: 5px 10px; border-radius: 999px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+.premio-info {
+  padding: 14px 4px 0;
+  text-align: center; /* nome centralizado */
 }
-
-.premio-info { padding: 14px 4px 0; }
 .premio-info h2 {
   font-size: 20px; font-weight: 800; color: #fff;
   letter-spacing: .2px;
 }
-.premio-sub {
-  font-size: 12px; color: var(--muted); margin-top: 4px;
-}
 
-/* ============ 2. CREDIBILIDADE ============ */
-.trust-bar {
-  display: flex; flex-direction: column; gap: 8px;
-  margin: 16px 0 18px;
+/* ============ COUNTDOWN ============ */
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
 }
-.trust-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 14px;
+.cd-block {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-width: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
 }
-.trust-icon { font-size: 18px; flex-shrink: 0; }
-.trust-item strong { display: block; font-size: 13px; color: #fff; }
-.trust-item small { font-size: 11.5px; color: var(--muted); }
+.cd-block strong { font-size: 16px; color: #fff; font-variant-numeric: tabular-nums; }
+.cd-block small { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.cd-sep { color: #4a4a5a; font-weight: 700; }
 
-/* ============ 3. NÚMEROS ============ */
+/* ============ NÚMEROS ============ */
 .numbers {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -232,7 +220,7 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 }
 .section-head {
   display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 12px;
 }
 .numbers h2 { font-size: 16px; color: #fff; }
 .price-tag {
@@ -241,7 +229,6 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   background: rgba(34,197,94,0.1);
   padding: 4px 8px; border-radius: 999px;
 }
-.info-line { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 
 #numbers-grid {
   display: grid;
@@ -260,28 +247,39 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   transition: all .15s ease;
 }
 .num:hover { background: #1b1b26; border-color: #2f2f3f; }
-.num.selected { background: #fff; color: #111; border-color: #fff; }
+
+/* Selecionado: VERDE */
+.num.selected {
+  background: rgba(34,197,94,0.15);
+  border-color: var(--accent);
+  color: #22c55e;
+}
+
+/* Comprado: VERMELHO com risco */
 .num.taken {
-  background: #0e0e14; color: #4a4a5a;
-  border-color: #17171f; cursor: not-allowed;
+  background: rgba(239,68,68,0.10);
+  border-color: rgba(239,68,68,0.35);
+  color: #ef4444;
+  cursor: not-allowed;
+  position: relative;
   text-decoration: line-through;
 }
 
-/* ============ PAGINAÇÃO (ESTILO IMAGEM) ============ */
+/* ============ PAGINAÇÃO (DARK PROFISSIONAL) ============ */
 .pagination {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 14px;
+  margin-top: 16px;
   overflow-x: auto;
   padding-bottom: 2px;
 }
 .page-btn {
-  min-width: 42px;
+  min-width: 38px;
   height: 38px;
   border-radius: 8px;
-  border: 1px solid transparent;
-  background: #14141a;
+  border: 1px solid #23232f;
+  background: #12121a;
   color: #d8d8e0;
   font-size: 13px;
   font-weight: 700;
@@ -292,29 +290,36 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   flex-shrink: 0;
   transition: all .15s ease;
 }
-.page-btn:hover { background: #1e1e28; }
+.page-btn:hover { background: #1b1b26; border-color: #2f2f3f; }
 .page-btn.active {
-  background: #f59e0b;
+  background: #fff;
   color: #050507;
+  border-color: #fff;
 }
-.page-btn.arrow-prev {
-  width: 76px;
-  background: #121218;
-  color: #555566;
-  font-size: 16px;
+.page-btn.arrow-prev,
+.page-btn.arrow-next {
+  width: 42px;
+  font-size: 18px;
+  color: #fff;
+  background: #171720;
+  border-color: #262633;
 }
 .page-btn.arrow-next {
-  width: 76px;
-  background: #f59e0b;
-  color: #050507;
-  font-size: 16px;
+  background: rgba(34,197,94,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .page-btn:disabled {
-  opacity: .4;
+  opacity: .35;
   cursor: not-allowed;
 }
+.page-dots {
+  color: #555566;
+  padding: 0 2px;
+  font-weight: 700;
+}
 
-/* ============ 4. BARRA DE PAGAMENTO ============ */
+/* ============ BARRA DE PAGAMENTO ============ */
 .pay-bar {
   position: sticky;
   bottom: 10px;
@@ -334,7 +339,6 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 .pay-info { display: flex; flex-direction: column; line-height: 1.2; }
 .pay-info small { font-size: 11px; color: var(--muted); }
 .pay-info strong { font-size: 18px; color: #fff; }
-
 .btn-prosseguir {
   height: 42px;
   padding: 0 22px;
@@ -350,7 +354,7 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 }
 .btn-prosseguir:hover { transform: translateY(-1px); }
 
-/* ============ 5. COMUNIDADE ============ */
+/* ============ COMUNIDADE ============ */
 .community-area { margin-bottom: 22px; }
 .btn-community {
   width: 100%;
@@ -359,30 +363,35 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: #171722; /* visível, não apagado */
+  border: 1px solid #2c2c3e;
   border-radius: 12px;
-  color: var(--text);
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all .2s ease;
 }
 .btn-community:hover {
-  background: #16161e;
-  border-color: #2c2c3c;
+  background: #1e1e2c;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* ============ 6. FAQ ============ */
+/* ============ FAQ ============ */
 .faq {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px 16px;
+  padding: 20px 16px;
   margin-bottom: 26px;
 }
+.faq-head {
+  text-align: center;
+  margin-bottom: 16px;
+}
 .faq h2 { font-size: 17px; color: #fff; }
-.faq-sub { font-size: 12.5px; color: var(--muted); margin: 4px 0 14px; }
+.faq-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
 .faq-list { display: flex; flex-direction: column; gap: 8px; }
 .faq-item {
@@ -398,19 +407,27 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   font-size: 13.5px;
   font-weight: 600;
   color: #e6e6ea;
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after {
-  content: "+";
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 18px;
+.faq-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: #16161e;
   color: var(--muted);
+  transition: transform .2s ease, color .2s ease;
 }
-.faq-item[open] summary::after { content: "−"; color: #fff; }
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+  background: rgba(34,197,94,0.1);
+}
 .faq-item p {
   font-size: 12.5px;
   color: var(--muted);
@@ -429,7 +446,6 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   z-index: 100;
 }
 .modal-overlay.open { opacity: 1; visibility: visible; }
-
 .modal-card {
   position: relative;
   width: 100%;
@@ -451,7 +467,6 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   cursor: pointer;
 }
 .modal-close:hover { color: #fff; background: #20202c; }
-
 .modal-card h3 { font-size: 18px; color: #fff; }
 .modal-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
 
@@ -484,9 +499,7 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   background: #0e0e14;
 }
 .pix-key-area small { font-size: 11px; color: var(--muted); display: block; margin-bottom: 6px; }
-.pix-key-row {
-  display: flex; align-items: center; gap: 8px;
-}
+.pix-key-row { display: flex; align-items: center; gap: 8px; }
 .pix-key-row code {
   flex: 1;
   background: #0e0e14;
@@ -518,7 +531,6 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   display: flex; flex-direction: column; gap: 6px;
   margin-bottom: 16px;
 }
-
 .btn-confirm {
   width: 100%;
   height: 46px;
@@ -530,12 +542,11 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   font-weight: 700;
   cursor: pointer;
 }
-
 .modal-lock {
   width: 52px; height: 52px;
   border-radius: 14px;
-  background: rgba(245,158,11,0.12);
-  color: #f59e0b;
+  background: rgba(34,197,94,0.12);
+  color: var(--accent);
   display: inline-flex; align-items: center; justify-content: center;
   margin-bottom: 12px;
 }
@@ -548,7 +559,8 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 
 footer {
   text-align: center; padding: 18px;
-  color: #5a5a6a; font-size: .82rem;
+  color: #6a6a7c; font-size: .82rem;
+  letter-spacing: .2px;
 }
 
 /* ============ MOBILE ============ */
@@ -556,7 +568,6 @@ footer {
   .mobile-topbar { display: flex; }
   .mobile-tabs { display: flex; }
   .desktop-header { display: none; }
-
   main { padding: 0 12px; margin: 8px auto 26px; }
   .premio-square { max-height: 340px; }
 }

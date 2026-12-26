@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -79,7 +79,7 @@
   <!-- ================= CONTEÚDO ================= -->
   <main>
 
-    <!-- 1. PRÊMIO (QUADRADO + NOME + LOTERIA FEDERAL) -->
+    <!-- 1. PRÊMIO -->
     <section class="premio-hero">
       <div class="premio-square">
         <img src="images/premio.jpg" alt="Imagem do prêmio" id="prize-img"
@@ -92,55 +92,34 @@
           </svg>
           <span>Imagem do prêmio</span>
         </div>
-        <span class="premio-badge">Últimos números</span>
       </div>
 
       <div class="premio-info">
         <h2>TV Smart 55" 4K</h2>
-        <p class="premio-sub">Sorteio pela Loteria Federal</p>
-      </div>
-    </section>
-
-    <!-- 2. CREDIBILIDADE (SEM PARECER VENDA FORÇADA) -->
-    <section class="trust-bar" aria-label="Garantias e transparência">
-      <div class="trust-item">
-        <span class="trust-icon">🛡️</span>
-        <div>
-          <strong>Pagamento protegido</strong>
-          <small>Transação exclusiva via Pix com confirmação automática.</small>
-        </div>
-      </div>
-      <div class="trust-item">
-        <span class="trust-icon">🏛️</span>
-        <div>
-          <strong>Sorteio auditado</strong>
-          <small>Resultado oficial vinculado à Loteria Federal.</small>
-        </div>
-      </div>
-      <div class="trust-item">
-        <span class="trust-icon">🤝</span>
-        <div>
-          <strong>Transparência total</strong>
-          <small>Regulamento acessível e histórico de contemplados público.</small>
+        <div class="countdown" id="countdown" aria-label="Tempo restante">
+          <span class="cd-block"><strong id="cd-d">07</strong><small>dias</small></span>
+          <span class="cd-sep">:</span>
+          <span class="cd-block"><strong id="cd-h">00</strong><small>horas</small></span>
+          <span class="cd-sep">:</span>
+          <span class="cd-block"><strong id="cd-m">00</strong><small>min</small></span>
+          <span class="cd-sep">:</span>
+          <span class="cd-block"><strong id="cd-s">00</strong><small>seg</small></span>
         </div>
       </div>
     </section>
 
-    <!-- 3. NÚMEROS (5.000 COTAS, 100 POR PÁGINA) -->
+    <!-- 2. NÚMEROS -->
     <section class="numbers" id="numeros">
       <div class="section-head">
         <h2>Escolha seus números</h2>
-        <span class="price-tag">R$ 10,00 / cota</span>
+        <span class="price-tag">R$ 0,48 / cota</span>
       </div>
-      <p class="info-line">5.000 cotas disponíveis · 100 por página · Sorteio em 31/12/2026</p>
 
       <div id="numbers-grid"></div>
-
-      <!-- PAGINAÇÃO ESTILO IMAGEM -->
       <nav class="pagination" id="pagination" aria-label="Navegação de páginas"></nav>
     </section>
 
-    <!-- 4. BARRA DE PAGAMENTO COMPACTA -->
+    <!-- 3. BARRA DE PAGAMENTO -->
     <section class="pay-bar" id="pay-bar">
       <div class="pay-info">
         <small>Total selecionado</small>
@@ -149,7 +128,7 @@
       <button class="btn-prosseguir" id="btn-prosseguir">Prosseguir</button>
     </section>
 
-    <!-- 5. BOTÃO COMUNIDADE COM CADEADO -->
+    <!-- 4. COMUNIDADE -->
     <section class="community-area" id="comunidade">
       <button class="btn-community" id="btn-community">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -160,40 +139,72 @@
       </button>
     </section>
 
-    <!-- 6. PERGUNTAS FREQUENTES -->
+    <!-- 5. FAQ -->
     <section class="faq" id="faq">
-      <h2>Perguntas frequentes</h2>
-      <p class="faq-sub">Tudo o que você precisa saber antes de participar.</p>
+      <div class="faq-head">
+        <h2>Perguntas frequentes</h2>
+        <p class="faq-sub">Tudo o que você precisa saber antes de participar.</p>
+      </div>
 
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Como funciona o sorteio?</summary>
+          <summary>
+            <span>Como funciona o sorteio?</span>
+            <span class="faq-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
           <p>O sorteio é vinculado ao resultado oficial da Loteria Federal. O número premiado é definido pela combinação do último sorteio vigente com a numeração das cotas, garantindo total transparência e auditoria pública.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Como recebo meus números após o pagamento?</summary>
+          <summary>
+            <span>Como recebo meus números após o pagamento?</span>
+            <span class="faq-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
           <p>Assim que o Pix é confirmado, suas cotas são registradas automaticamente e vinculadas ao seu cadastro. Você pode consultá-las a qualquer momento na aba “Meus bilhetes”.</p>
         </details>
 
         <details class="faq-item">
-          <summary>O pagamento é seguro?</summary>
+          <summary>
+            <span>O pagamento é seguro?</span>
+            <span class="faq-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
           <p>Sim. Todo o processamento ocorre em ambiente protegido e o pagamento é realizado exclusivamente via Pix, com confirmação bancária imediata e registro no seu histórico de participação.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Existe taxa adicional além do valor da cota?</summary>
+          <summary>
+            <span>Existe taxa adicional além do valor da cota?</span>
+            <span class="faq-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
           <p>Não. O valor exibido na cota é exatamente o valor cobrado no Pix. Não há tarifas escondidas, taxas de adesão ou cobranças recorrentes.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Quando o ganhador é anunciado?</summary>
+          <summary>
+            <span>Quando o ganhador é anunciado?</span>
+            <span class="faq-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
           <p>O resultado é divulgado na data indicada na campanha, logo após a apuração oficial da Loteria Federal. O histórico de contemplados permanece disponível para consulta pública.</p>
         </details>
 
         <details class="faq-item">
-          <summary>E se eu precisar de suporte?</summary>
-          <p>O atendimento é feito por uma equipe humana via WhatsApp ou e-mail, com retorno rápido e acompanhamento completo da sua participação.</p>
+          <summary>
+            <span>Como funciona o suporte?</span>
+            <span class="faq-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <p>Nosso atendimento é estruturado por uma equipe especializada em conformidade e suporte ao participante, garantindo respostas rápidas, seguras e protocoladas em todas as etapas da sua experiência.</p>
         </details>
       </div>
     </section>
@@ -201,14 +212,13 @@
   </main>
 
   <footer>
-    <p>© 2026 Raffle7 · Pagamento via Pix · Sorteio auditado pela Loteria Federal</p>
+    <p>Raffle7 Plataforma Digital · Todos os direitos reservados</p>
   </footer>
 
-  <!-- ================= MODAL PIX ================= -->
+  <!-- MODAL PIX -->
   <div class="modal-overlay" id="modal-pix" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
       <button class="modal-close" id="btn-close-pix" aria-label="Fechar">✕</button>
-
       <h3 id="modal-pix-title">Pagamento via Pix</h3>
       <p class="modal-sub">Ambiente seguro · Confirmação imediata</p>
 
@@ -219,7 +229,6 @@
 
       <div class="pix-box">
         <div class="pix-qr" aria-label="QR Code Pix">
-          <!-- Espaço reservado para QR Code real -->
           <span>QR Code</span>
         </div>
         <div class="pix-key-area">
@@ -241,27 +250,24 @@
     </div>
   </div>
 
-  <!-- ================= MODAL COMUNIDADE ================= -->
+  <!-- MODAL COMUNIDADE -->
   <div class="modal-overlay" id="modal-community" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-community-title">
       <button class="modal-close" id="btn-close-community" aria-label="Fechar">✕</button>
-
       <div class="modal-lock">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="11" width="18" height="11" rx="2"/>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
         </svg>
       </div>
-
       <h3 id="modal-community-title">Comunidade exclusiva</h3>
       <p class="modal-text">
         Este espaço é reservado para participantes ativos. O acesso à comunidade Raffle7 é liberado automaticamente para quem já adquiriu cotas, garantindo um ambiente seguro, moderado e com informações exclusivas sobre os sorteios.
       </p>
-
       <button class="btn-confirm" id="btn-go-numbers">Quero garantir minha cota</button>
     </div>
   </div>
 
-  <script src="js/script.js?v=4"></script>
+  <script src="js/script.js?v=5"></script>
 </body>
 </html>

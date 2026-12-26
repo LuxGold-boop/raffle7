@@ -1,19 +1,19 @@
 // ================= CONFIG =================
 const TOTAL_NUMEROS = 5000;
 const POR_PAGINA = 100;
-const VALOR_NUMERO = 10;
+const VALOR_NUMERO = 0.48;
 
-// Exemplo de números já vendidos (pode vir de um banco/planilha futuramente)
+// Números já comprados (exemplo)
 const numerosVendidos = [3, 17, 42, 77, 120, 350, 999, 1500, 4321];
 
 let paginaAtual = 1;
-let selecionados = []; // pode conter números de várias páginas
+let selecionados = [];
 
 const grid = document.getElementById('numbers-grid');
 const pagination = document.getElementById('pagination');
 const totalBar = document.getElementById('total-bar');
 
-// ================= GRADE E PAGINAÇÃO =================
+// ================= GRADE =================
 function renderizarPagina() {
   grid.innerHTML = '';
 
@@ -58,10 +58,9 @@ function atualizarTotal() {
 // ================= PAGINAÇÃO =================
 function renderizarPaginacao() {
   pagination.innerHTML = '';
-
   const totalPaginas = Math.ceil(TOTAL_NUMEROS / POR_PAGINA);
 
-  // Seta anterior
+  // Anterior
   const prev = document.createElement('button');
   prev.className = 'page-btn arrow-prev';
   prev.innerHTML = '‹';
@@ -69,7 +68,6 @@ function renderizarPaginacao() {
   prev.addEventListener('click', () => irParaPagina(paginaAtual - 1));
   pagination.appendChild(prev);
 
-  // Definir páginas visíveis (ex.: 1 2 3 4 5 ... 10)
   let paginas = [];
   if (paginaAtual <= 3) {
     paginas = [1, 2, 3, 4, 5];
@@ -88,12 +86,10 @@ function renderizarPaginacao() {
     pagination.appendChild(b);
   });
 
-  // Representação de "..." e última página se necessário
   if (paginaAtual < totalPaginas - 2) {
     const dots = document.createElement('span');
+    dots.className = 'page-dots';
     dots.textContent = '…';
-    dots.style.color = '#555566';
-    dots.style.padding = '0 4px';
     pagination.appendChild(dots);
 
     const last = document.createElement('button');
@@ -103,7 +99,7 @@ function renderizarPaginacao() {
     pagination.appendChild(last);
   }
 
-  // Seta próxima
+  // Próximo
   const next = document.createElement('button');
   next.className = 'page-btn arrow-next';
   next.innerHTML = '›';
@@ -120,9 +116,30 @@ function irParaPagina(p) {
   document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ================= INIT =================
 renderizarPagina();
 atualizarTotal();
+
+// ================= COUNTDOWN (7 DIAS) =================
+const target = new Date();
+target.setDate(target.getDate() + 7);
+
+function atualizarCountdown() {
+  const agora = new Date();
+  let diff = target - agora;
+  if (diff < 0) diff = 0;
+
+  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const min = Math.floor((diff / (1000 * 60)) % 60);
+  const seg = Math.floor((diff / 1000) % 60);
+
+  document.getElementById('cd-d').textContent = String(dias).padStart(2, '0');
+  document.getElementById('cd-h').textContent = String(horas).padStart(2, '0');
+  document.getElementById('cd-m').textContent = String(min).padStart(2, '0');
+  document.getElementById('cd-s').textContent = String(seg).padStart(2, '0');
+}
+atualizarCountdown();
+setInterval(atualizarCountdown, 1000);
 
 // ================= DRAWER =================
 const btnMenu = document.getElementById('btn-menu');
@@ -181,7 +198,6 @@ modalPix.addEventListener('click', e => {
   if (e.target === modalPix) fecharModalPix();
 });
 
-// Copiar chave Pix
 document.getElementById('btn-copy-pix').addEventListener('click', () => {
   const key = document.getElementById('pix-key').textContent;
   navigator.clipboard.writeText(key).then(() => {
@@ -191,7 +207,6 @@ document.getElementById('btn-copy-pix').addEventListener('click', () => {
   });
 });
 
-// Confirmar pagamento
 document.getElementById('btn-confirm-pix').addEventListener('click', () => {
   alert('Pagamento em análise. Assim que confirmado, seus números serão liberados automaticamente.');
   fecharModalPix();
