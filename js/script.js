@@ -168,7 +168,10 @@ const suporteScreen = document.getElementById('suporte-screen');
 const cadastroScreen = document.getElementById('cadastro-screen');
 const recuperarScreen = document.getElementById('recuperar-screen');
 
-const todasTelas = [campanhasScreen, bilhetesScreen, ganhadoresScreen, artigosScreen, suporteScreen, cadastroScreen, recuperarScreen];
+const todasTelas = [
+  campanhasScreen, bilhetesScreen, ganhadoresScreen,
+  artigosScreen, suporteScreen, cadastroScreen, recuperarScreen
+];
 
 function esconderTodasTelas() {
   todasTelas.forEach(el => el && el.classList.remove('active'));
@@ -530,7 +533,7 @@ if (cadastroForm) {
 
     const usuario = {
       nome, nomeSocial, cpf, nascimento, email, telefone,
-      senha, // apenas simulação local, não vai para banco
+      senha,
       foto: fotoBase64,
       criadoEm: new Date().toISOString()
     };
@@ -611,7 +614,6 @@ if (loginForm) {
       }
     }
 
-    // Se não há cadastro local, simula login apenas exibindo mensagem
     alert('Login simulado com sucesso.');
     fecharModalLogin();
   });
@@ -834,11 +836,19 @@ function irParaGanhadores(p) {
 
 renderGanhadores();
 
-// ================= MODAL PIX =================
+// ================= MODAL PIX (ATUALIZADO) =================
+const CHAVE_PIX = '70a43b8d-9000-43e2-9d66-a64d1acda177';
+
 const modalPix = document.getElementById('modal-pix');
 const btnProsseguir = document.getElementById('btn-prosseguir');
-const btnClosePix = document.getElementById('btn-close-pix');
 const pixValor = document.getElementById('pix-valor');
+const pixWait = document.getElementById('pix-wait');
+const btnConfirmPix = document.getElementById('btn-confirm-pix');
+const pixKeyShort = document.getElementById('pix-key-short');
+
+if (pixKeyShort) {
+  pixKeyShort.textContent = CHAVE_PIX.slice(0, 16) + '...';
+}
 
 btnProsseguir.addEventListener('click', () => {
   if (selecionados.length === 0) {
@@ -849,6 +859,8 @@ btnProsseguir.addEventListener('click', () => {
   pixValor.textContent = total.toLocaleString('pt-BR', {
     style: 'currency', currency: 'BRL'
   });
+  if (pixWait) pixWait.classList.remove('show');
+  if (btnConfirmPix) btnConfirmPix.style.display = '';
   modalPix.classList.add('open');
   modalPix.setAttribute('aria-hidden', 'false');
 });
@@ -856,25 +868,47 @@ btnProsseguir.addEventListener('click', () => {
 function fecharModalPix() {
   modalPix.classList.remove('open');
   modalPix.setAttribute('aria-hidden', 'true');
+  if (pixWait) pixWait.classList.remove('show');
+  if (btnConfirmPix) btnConfirmPix.style.display = '';
 }
-btnClosePix.addEventListener('click', fecharModalPix);
+
 modalPix.addEventListener('click', e => {
   if (e.target === modalPix) fecharModalPix();
 });
 
-document.getElementById('btn-copy-pix').addEventListener('click', () => {
-  const key = document.getElementById('pix-key').textContent;
-  navigator.clipboard.writeText(key).then(() => {
-    const btn = document.getElementById('btn-copy-pix');
-    btn.textContent = 'Copiado!';
-    setTimeout(() => btn.textContent = 'Copiar', 1800);
-  });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modalPix.classList.contains('open')) fecharModalPix();
 });
 
-document.getElementById('btn-confirm-pix').addEventListener('click', () => {
-  alert('Pagamento em análise. Assim que confirmado, seus números serão liberados automaticamente.');
-  fecharModalPix();
-});
+const btnCopyPix = document.getElementById('btn-copy-pix');
+if (btnCopyPix) {
+  btnCopyPix.addEventListener('click', () => {
+    navigator.clipboard.writeText(CHAVE_PIX).then(() => {
+      btnCopyPix.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>`;
+      btnCopyPix.style.color = '#22c55e';
+      btnCopyPix.style.borderColor = '#22c55e';
+      setTimeout(() => {
+        btnCopyPix.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>`;
+        btnCopyPix.style.color = '';
+        btnCopyPix.style.borderColor = '';
+      }, 1800);
+    });
+  });
+}
+
+if (btnConfirmPix) {
+  btnConfirmPix.addEventListener('click', () => {
+    if (pixWait) pixWait.classList.add('show');
+    btnConfirmPix.style.display = 'none';
+  });
+}
 
 // ================= MODAL COMUNIDADE =================
 const modalCommunity = document.getElementById('modal-community');

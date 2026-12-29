@@ -180,7 +180,7 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 
 .premio-info {
   padding: 14px 4px 0;
-  text-align: center; /* nome centralizado */
+  text-align: center;
 }
 .premio-info h2 {
   font-size: 20px; font-weight: 800; color: #fff;
@@ -248,14 +248,12 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 }
 .num:hover { background: #1b1b26; border-color: #2f2f3f; }
 
-/* Selecionado: VERDE */
 .num.selected {
   background: rgba(34,197,94,0.15);
   border-color: var(--accent);
   color: #22c55e;
 }
 
-/* Comprado: VERMELHO com risco */
 .num.taken {
   background: rgba(239,68,68,0.10);
   border-color: rgba(239,68,68,0.35);
@@ -265,7 +263,7 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   text-decoration: line-through;
 }
 
-/* ============ PAGINAÇÃO (DARK PROFISSIONAL) ============ */
+/* ============ PAGINAÇÃO ============ */
 .pagination {
   display: flex;
   align-items: center;
@@ -363,7 +361,7 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #171722; /* visível, não apagado */
+  background: #171722;
   border: 1px solid #2c2c3e;
   border-radius: 12px;
   color: #fff;
@@ -586,11 +584,8 @@ footer {
   min-height: calc(100vh - 56px - 44px);
 }
 .campanhas-screen.active { display: block; }
-
-/* Quando a tela de campanhas está ativa, esconde o conteúdo principal */
 body.campanhas-open #main-content { display: none; }
 
-/* Barra de filtros */
 .campanhas-top {
   display: flex;
   align-items: center;
@@ -648,7 +643,6 @@ body.campanhas-open #main-content { display: none; }
 }
 .cf-search:hover { background: #181822; }
 
-/* Lista de campanhas */
 .campanhas-list {
   display: flex;
   flex-direction: column;
@@ -717,7 +711,6 @@ body.campanhas-open #main-content { display: none; }
   text-overflow: ellipsis;
 }
 
-/* Indicador de status ativo */
 .campanha-status {
   width: 24px;
   height: 24px;
@@ -733,7 +726,7 @@ body.campanhas-open #main-content { display: none; }
   box-shadow: 0 0 0 1px rgba(34,197,94,0.3);
 }
 
-/* ================= ABAS DE CAMPANHAS (PANES) ================= */
+/* ================= ABAS DE CAMPANHAS ================= */
 .campanhas-pane { display: none; }
 .campanhas-pane.active { display: block; }
 
@@ -769,7 +762,6 @@ body.campanhas-open #main-content { display: none; }
 }
 .campanha-date-badge svg { opacity: .85; }
 
-/* Paginação interna dos concluídos */
 .concluidos-pagination {
   display: flex;
   justify-content: center;
@@ -852,7 +844,7 @@ body.campanhas-open #main-content { display: none; }
   background: rgba(34,197,94,0.08);
 }
 
-/* ================= TELA MEUS BILHETES / NÚMEROS ================= */
+/* ================= TELA MEUS BILHETES ================= */
 .bilhetes-screen {
   display: none;
   padding: 14px 14px 28px;
@@ -868,7 +860,6 @@ body.bilhetes-open .campanhas-screen { display: none !important; }
   margin: 0 auto;
 }
 
-/* Quadro de atenção */
 .alert-box {
   background: #0e0e14;
   border: 1px solid #1c1c26;
@@ -934,7 +925,6 @@ body.bilhetes-open .campanhas-screen { display: none !important; }
 }
 .alert-footer strong { color: #ef4444; }
 
-/* Consulta */
 .bilhetes-query {
   background: #0e0e14;
   border: 1px solid #1c1c26;
@@ -1114,7 +1104,7 @@ body.ganhadores-open .bilhetes-screen { display: none !important; }
   white-space: nowrap;
 }
 
-/* ================= ARTIGOS E NOVIDADES ================= */
+/* ================= ARTIGOS ================= */
 .artigos-screen {
   display: none;
   padding: 14px 14px 28px;
@@ -1170,7 +1160,6 @@ body.suporte-open .artigos-screen { display: none !important; }
   margin-top: 6px;
 }
 
-/* Formulário */
 .suporte-form {
   background: #0e0e14;
   border: 1px solid #1c1c26;
@@ -1313,7 +1302,7 @@ body.suporte-open .artigos-screen { display: none !important; }
 }
 .btn-send:hover { transform: translateY(-1px); }
 
-/* ================= TELA CRIAR CONTA ================= */
+/* ================= CRIAR CONTA ================= */
 .cadastro-screen {
   display: none;
   padding: 14px 14px 28px;
@@ -1366,7 +1355,6 @@ body.cadastro-open .suporte-screen { display: none !important; }
   margin-bottom: 18px;
 }
 
-/* Upload de foto */
 .profile-upload {
   display: flex;
   align-items: center;
@@ -1404,7 +1392,6 @@ body.cadastro-open .suporte-screen { display: none !important; }
 }
 .btn-upload:hover { border-color: #22c55e; color: #22c55e; }
 
-/* Blocos do formulário */
 .form-block {
   background: #12121a;
   border: 1px solid #23232f;
@@ -1430,14 +1417,12 @@ body.cadastro-open .suporte-screen { display: none !important; }
 .form-block-head h2 { font-size: 13.5px; color: #fff; font-weight: 700; }
 .form-block-head p { font-size: 11.5px; color: #8b8b9e; margin-top: 1px; }
 
-/* Linhas de dois campos */
 .field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
-/* Senha com olho */
 .password-wrap {
   position: relative;
 }
@@ -1457,7 +1442,6 @@ body.cadastro-open .suporte-screen { display: none !important; }
 }
 .btn-eye:hover { background: #1b1b26; color: #fff; }
 
-/* Usuário logado no drawer */
 .drawer-user {
   display: flex;
   align-items: center;
@@ -1483,7 +1467,7 @@ body.cadastro-open .suporte-screen { display: none !important; }
 .drawer-user-info strong { display: block; font-size: 13.5px; color: #fff; }
 .drawer-user-info small { font-size: 11px; color: #8b8b9e; }
 
-/* ================= MODAL DE LOGIN ================= */
+/* ================= LOGIN ================= */
 .login-head {
   text-align: center;
   margin-bottom: 16px;
@@ -1531,7 +1515,7 @@ body.cadastro-open .suporte-screen { display: none !important; }
 }
 .login-footer button:hover { text-decoration: underline; }
 
-/* ================= TELA RECUPERAÇÃO DE SENHA ================= */
+/* ================= RECUPERAÇÃO DE SENHA ================= */
 .recuperar-screen {
   display: none;
   padding: 14px 14px 28px;
@@ -1598,3 +1582,89 @@ body.recuperar-open .cadastro-screen { display: none !important; }
   line-height: 1.45;
 }
 .btn-help { margin-top: 0; }
+
+/* ================= MODAL PIX ATUALIZADO ================= */
+.pix-head {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.pix-head h3 {
+  font-size: 18px;
+  color: #fff;
+  font-weight: 800;
+}
+.pix-head .modal-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* Chave compacta com ícone de copiar */
+.pix-key-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #0e0e14;
+  border: 1px solid #22222e;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.pix-key-compact code {
+  font-size: 12px;
+  color: #b8b8c8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.btn-copy-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #2c2c3c;
+  background: #181822;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all .2s ease;
+}
+.btn-copy-icon:hover {
+  border-color: #22c55e;
+  color: #22c55e;
+  background: rgba(34,197,94,0.08);
+}
+
+/* Mensagem de espera/confiança */
+.pix-wait {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.28);
+  border-radius: 12px;
+  padding: 12px 12px;
+  margin-bottom: 14px;
+}
+.pix-wait.show { display: flex; }
+.pix-wait-icon {
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.pix-wait p {
+  font-size: 12px;
+  color: #c8f2d8;
+  line-height: 1.5;
+}
+.pix-wait strong { color: #fff; }
+
+/* Ajustes do QR e antigo layout da chave completa */
+.pix-qr {
+  height: 130px;
+  font-size: 12px;
+}
+.pix-key-area { display: none; }
