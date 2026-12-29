@@ -166,13 +166,15 @@ const ganhadoresScreen = document.getElementById('ganhadores-screen');
 const artigosScreen = document.getElementById('artigos-screen');
 const suporteScreen = document.getElementById('suporte-screen');
 const cadastroScreen = document.getElementById('cadastro-screen');
+const recuperarScreen = document.getElementById('recuperar-screen');
 
-const todasTelas = [campanhasScreen, bilhetesScreen, ganhadoresScreen, artigosScreen, suporteScreen, cadastroScreen];
+const todasTelas = [campanhasScreen, bilhetesScreen, ganhadoresScreen, artigosScreen, suporteScreen, cadastroScreen, recuperarScreen];
 
 function esconderTodasTelas() {
   todasTelas.forEach(el => el && el.classList.remove('active'));
   document.body.classList.remove(
-    'campanhas-open', 'bilhetes-open', 'ganhadores-open', 'artigos-open', 'suporte-open', 'cadastro-open'
+    'campanhas-open', 'bilhetes-open', 'ganhadores-open', 'artigos-open',
+    'suporte-open', 'cadastro-open', 'recuperar-open'
   );
   tabCampanhas.classList.remove('active');
   tabBilhetes.classList.remove('active');
@@ -218,6 +220,12 @@ function abrirCadastro() {
   esconderTodasTelas();
   cadastroScreen.classList.add('active');
   document.body.classList.add('cadastro-open');
+}
+
+function abrirRecuperar() {
+  esconderTodasTelas();
+  recuperarScreen.classList.add('active');
+  document.body.classList.add('recuperar-open');
 }
 
 tabCampanhas.addEventListener('click', abrirCampanhas);
@@ -382,7 +390,6 @@ function atualizarDrawerUsuario() {
   const authBox = document.querySelector('.drawer-auth');
   if (!authBox) return;
 
-  // Remove bloco de usuário logado anterior, se existir
   const antigo = authBox.parentElement.querySelector('.drawer-user');
   if (antigo) antigo.remove();
 
@@ -415,10 +422,11 @@ if (btnDrawerCadastrar) {
   });
 }
 
+// Botão "Já tem uma conta? Entrar" na tela de cadastro -> abre modal de login
 const btnIrLogin = document.getElementById('btn-ir-login');
 if (btnIrLogin) {
   btnIrLogin.addEventListener('click', () => {
-    alert('Tela de login será integrada em breve.');
+    abrirModalLogin();
   });
 }
 
@@ -452,7 +460,7 @@ if (profileFile && profilePreview) {
   });
 }
 
-// Mostrar / esconder senha
+// Mostrar / esconder senha (todos os campos com .btn-eye, incluindo login)
 document.querySelectorAll('.btn-eye').forEach(btn => {
   btn.addEventListener('click', () => {
     const input = document.getElementById(btn.dataset.target);
@@ -521,12 +529,8 @@ if (cadastroForm) {
     if (senha !== senha2) return alert('As senhas não coincidem.');
 
     const usuario = {
-      nome,
-      nomeSocial,
-      cpf,
-      nascimento,
-      email,
-      telefone,
+      nome, nomeSocial, cpf, nascimento, email, telefone,
+      senha, // apenas simulação local, não vai para banco
       foto: fotoBase64,
       criadoEm: new Date().toISOString()
     };
@@ -548,8 +552,103 @@ if (cadastroForm) {
   });
 }
 
-// Atualiza o drawer ao carregar a página (caso já exista cadastro salvo)
+// Atualiza o drawer ao carregar a página
 atualizarDrawerUsuario();
+
+// ================= MODAL DE LOGIN =================
+const modalLogin = document.getElementById('modal-login');
+const btnDrawerEntrar = document.getElementById('btn-drawer-entrar');
+const btnCloseLogin = document.getElementById('btn-close-login');
+const loginForm = document.getElementById('login-form');
+const btnEsqueciSenha = document.getElementById('btn-esqueci-senha');
+const btnLoginCriarConta = document.getElementById('btn-login-criar-conta');
+
+function abrirModalLogin() {
+  modalLogin.classList.add('open');
+  modalLogin.setAttribute('aria-hidden', 'false');
+}
+function fecharModalLogin() {
+  modalLogin.classList.remove('open');
+  modalLogin.setAttribute('aria-hidden', 'true');
+}
+
+if (btnDrawerEntrar) {
+  btnDrawerEntrar.addEventListener('click', () => {
+    fecharDrawer();
+    abrirModalLogin();
+  });
+}
+if (btnCloseLogin) btnCloseLogin.addEventListener('click', fecharModalLogin);
+if (modalLogin) {
+  modalLogin.addEventListener('click', e => {
+    if (e.target === modalLogin) fecharModalLogin();
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modalLogin && modalLogin.classList.contains('open')) fecharModalLogin();
+});
+
+if (loginForm) {
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const tel = document.getElementById('login-telefone').value.trim();
+    const senha = document.getElementById('login-senha').value;
+
+    if (!tel) return alert('Informe seu telefone.');
+    if (!senha) return alert('Informe sua senha.');
+
+    const salvo = obterUsuarioLocal();
+    if (salvo) {
+      const telSalvo = (salvo.telefone || '').replace(/\D/g, '');
+      const telDigitado = tel.replace(/\D/g, '');
+      if (telSalvo === telDigitado && salvo.senha === senha) {
+        alert(`Bem-vindo de volta, ${salvo.nomeSocial || salvo.nome}!`);
+        fecharModalLogin();
+        atualizarDrawerUsuario();
+        return;
+      } else {
+        return alert('Telefone ou senha incorretos.');
+      }
+    }
+
+    // Se não há cadastro local, simula login apenas exibindo mensagem
+    alert('Login simulado com sucesso.');
+    fecharModalLogin();
+  });
+}
+
+if (btnEsqueciSenha) {
+  btnEsqueciSenha.addEventListener('click', () => {
+    fecharModalLogin();
+    abrirRecuperar();
+  });
+}
+
+if (btnLoginCriarConta) {
+  btnLoginCriarConta.addEventListener('click', () => {
+    fecharModalLogin();
+    abrirCadastro();
+  });
+}
+
+// ================= RECUPERAÇÃO DE SENHA =================
+const recuperarForm = document.getElementById('recuperar-form');
+if (recuperarForm) {
+  recuperarForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const contato = document.getElementById('rec-contato').value.trim();
+    if (!contato) return alert('Informe seu telefone ou e-mail.');
+    alert('Se os dados estiverem corretos, enviaremos um link de redefinição para o contato informado.');
+    recuperarForm.reset();
+  });
+}
+
+const btnRecuperarSuporte = document.getElementById('btn-recuperar-suporte');
+if (btnRecuperarSuporte) {
+  btnRecuperarSuporte.addEventListener('click', () => {
+    abrirSuporte();
+  });
+}
 
 // ================= CAMPANHAS CONCLUÍDAS =================
 const concluidasPagina1 = [

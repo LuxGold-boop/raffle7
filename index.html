@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -36,9 +36,9 @@
   <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="drawer-inner">
       <div class="drawer-auth">
-        <h2 id="drawer-auth-title">Entre para acompanhar seus números</h2>
-        <p id="drawer-auth-sub">Consulte compras, números e prêmios em um só lugar.</p>
-        <div class="drawer-auth-buttons" id="drawer-auth-actions">
+        <h2>Entre para acompanhar seus números</h2>
+        <p>Consulte compras, números e prêmios em um só lugar.</p>
+        <div class="drawer-auth-buttons">
           <button class="btn-auth primary" id="btn-drawer-entrar">Entrar</button>
           <button class="btn-auth outline" id="btn-drawer-cadastrar">Criar cadastro</button>
         </div>
@@ -325,7 +325,6 @@
   <!-- ================= TELA CRIAR CONTA ================= -->
   <section class="cadastro-screen" id="cadastro-screen">
     <div class="cadastro-inner">
-
       <div class="cadastro-head">
         <div class="cadastro-icon">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -341,8 +340,6 @@
       </div>
 
       <form class="cadastro-form" id="cadastro-form" novalidate>
-
-        <!-- FOTO DE PERFIL -->
         <div class="profile-upload">
           <div class="profile-preview" id="profile-preview">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -360,7 +357,6 @@
           </div>
         </div>
 
-        <!-- SEUS DADOS -->
         <div class="form-block">
           <div class="form-block-head">
             <span class="form-block-icon">
@@ -399,7 +395,6 @@
           </label>
         </div>
 
-        <!-- CONTATO E ACESSO -->
         <div class="form-block">
           <div class="form-block-head">
             <span class="form-block-icon">
@@ -452,7 +447,6 @@
           </label>
         </div>
 
-        <!-- ENDEREÇO -->
         <div class="form-block">
           <div class="form-block-head">
             <span class="form-block-icon">
@@ -520,6 +514,61 @@
           Criar minha conta
         </button>
       </form>
+
+      <footer class="bilhetes-footer">
+        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= TELA RECUPERAÇÃO DE SENHA ================= -->
+  <section class="recuperar-screen" id="recuperar-screen">
+    <div class="recuperar-inner">
+      <div class="recuperar-head">
+        <div class="recuperar-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h1>Recuperação de senha</h1>
+        <p>Enviaremos um link para a criação de uma nova senha.</p>
+      </div>
+
+      <form class="recuperar-form" id="recuperar-form" novalidate>
+        <label class="field">
+          <span>Telefone ou e-mail</span>
+          <input type="text" id="rec-contato" placeholder="Digite seu telefone ou e-mail cadastrado">
+        </label>
+
+        <button type="submit" class="btn-send">
+          Continuar
+        </button>
+      </form>
+
+      <div class="recuperar-help">
+        <div class="recuperar-help-head">
+          <span class="form-block-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </span>
+          <div>
+            <h2>Precisa de ajuda?</h2>
+            <p>Não recebeu o link ou não lembra o telefone ou e-mail cadastrado? Fale com a gente.</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn-send btn-help" id="btn-recuperar-suporte">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Enviar mensagem
+        </button>
+      </div>
 
       <footer class="bilhetes-footer">
         <p>2026 Raffle Transactions © Todos os direitos reservados</p>
@@ -666,7 +715,54 @@
     </footer>
   </div>
 
-  <!-- MODAIS -->
+  <!-- ================= MODAL ENTRAR ================= -->
+  <div class="modal-overlay" id="modal-login" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
+      <button class="modal-close" id="btn-close-login" aria-label="Fechar">✕</button>
+
+      <div class="login-head">
+        <div class="login-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3 id="modal-login-title">Acesse sua conta</h3>
+        <p>Entre para acompanhar suas participações.</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <label class="field">
+          <span>Telefone</span>
+          <input type="tel" id="login-telefone" placeholder="(00) 00000-0000" autocomplete="tel">
+        </label>
+
+        <label class="field">
+          <span>Senha</span>
+          <div class="password-wrap">
+            <input type="password" id="login-senha" placeholder="Digite sua senha" autocomplete="current-password">
+            <button type="button" class="btn-eye" data-target="login-senha" aria-label="Mostrar senha">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <button type="button" class="btn-forgot" id="btn-esqueci-senha">Esqueci minha senha</button>
+
+        <button type="submit" class="btn-confirm">Entrar</button>
+      </form>
+
+      <div class="login-footer">
+        <span>Ainda não tem uma conta?</span>
+        <button type="button" id="btn-login-criar-conta">Criar conta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PIX ================= -->
   <div class="modal-overlay" id="modal-pix" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
       <button class="modal-close" id="btn-close-pix" aria-label="Fechar">✕</button>
@@ -695,6 +791,7 @@
     </div>
   </div>
 
+  <!-- ================= MODAL COMUNIDADE ================= -->
   <div class="modal-overlay" id="modal-community" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-community-title">
       <button class="modal-close" id="btn-close-community" aria-label="Fechar">✕</button>
@@ -712,6 +809,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=12"></script>
+  <script src="js/script.js?v=13"></script>
 </body>
 </html>
