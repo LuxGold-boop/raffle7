@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 
@@ -46,10 +46,10 @@
 
       <p class="drawer-label">PRINCIPAL</p>
       <nav class="drawer-nav">
-        <a href="#" class="drawer-item">Início</a>
+        <a href="#" class="drawer-item" id="drawer-inicio">Início</a>
         <a href="#" class="drawer-item" id="drawer-sorteios">Sorteios</a>
-        <a href="#" class="drawer-item">Meus números</a>
-        <a href="#" class="drawer-item">Ganhadores</a>
+        <a href="#" class="drawer-item" id="drawer-meus-numeros">Meus números</a>
+        <a href="#faq" class="drawer-item">Ganhadores</a>
       </nav>
 
       <p class="drawer-label">COMUNIDADE</p>
@@ -66,8 +66,8 @@
 
   <!-- ================= ABAS PRINCIPAIS ================= -->
   <nav class="mobile-tabs" aria-label="Seções">
-    <button class="tab-btn active" id="tab-campanhas">Campanhas</button>
-    <button class="tab-btn" id="tab-bilhetes">Meus bilhetes</button>
+    <button class="tab-btn" id="tab-campanhas">Campanhas</button>
+    <button class="tab-btn active" id="tab-bilhetes">Meus bilhetes</button>
   </nav>
 
   <!-- ================= TELA DE CAMPANHAS (OVERLAY) ================= -->
@@ -96,7 +96,7 @@
     <!-- ABA ATIVOS -->
     <div class="campanhas-pane active" id="pane-ativos">
       <div class="campanhas-list">
-        <article class="campanha-card" data-campanha="tv">
+        <article class="campanha-card" data-campanha="tv" id="campanha-tv-card">
           <div class="campanha-thumb">
             <img src="images/premio.jpg" alt="TV Smart 55 4K" onerror="this.style.display='none'; this.parentElement.classList.add('empty');">
           </div>
@@ -133,7 +133,7 @@
     </div>
   </section>
 
-  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <!-- ================= CONTEÚDO PRINCIPAL (CAMPANHA TV) ================= -->
   <div id="main-content">
     <header class="desktop-header">
       <h1>Rifa Online</h1>
@@ -323,6 +323,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=7"></script>
+  <script src="js/script.js?v=8"></script>
 </body>
 </html>

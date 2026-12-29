@@ -15,7 +15,6 @@ const totalBar = document.getElementById('total-bar');
 // ================= GRADE =================
 function renderizarPagina() {
   grid.innerHTML = '';
-
   const inicio = (paginaAtual - 1) * POR_PAGINA + 1;
   const fim = Math.min(paginaAtual * POR_PAGINA, TOTAL_NUMEROS);
 
@@ -32,7 +31,6 @@ function renderizarPagina() {
     }
     grid.appendChild(div);
   }
-
   renderizarPaginacao();
 }
 
@@ -181,7 +179,8 @@ function abrirBilhetes() {
 tabCampanhas.addEventListener('click', abrirCampanhas);
 tabBilhetes.addEventListener('click', abrirBilhetes);
 
-abrirCampanhas();
+// REGRA PRINCIPAL: ao carregar o site, abre a campanha da TV (Meus bilhetes / conteúdo principal)
+abrirBilhetes();
 
 // Filtros (Ativos / Concluídos / Em breve)
 const panes = {
@@ -201,13 +200,30 @@ document.querySelectorAll('.cf-btn').forEach(btn => {
   });
 });
 
-// Link "Sorteios" no drawer abre campanhas
+// Links do drawer
 const drawerSorteios = document.getElementById('drawer-sorteios');
 if (drawerSorteios) {
   drawerSorteios.addEventListener('click', (e) => {
     e.preventDefault();
     fecharDrawer();
     abrirCampanhas();
+  });
+}
+const drawerInicio = document.getElementById('drawer-inicio');
+if (drawerInicio) {
+  drawerInicio.addEventListener('click', (e) => {
+    e.preventDefault();
+    fecharDrawer();
+    abrirBilhetes();
+  });
+}
+const drawerMeusNumeros = document.getElementById('drawer-meus-numeros');
+if (drawerMeusNumeros) {
+  drawerMeusNumeros.addEventListener('click', (e) => {
+    e.preventDefault();
+    fecharDrawer();
+    abrirBilhetes();
+    document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
   });
 }
 
@@ -220,6 +236,14 @@ if (btnVerAtivas) {
     if (btnAtivos) btnAtivos.classList.add('active');
     Object.values(panes).forEach(p => p && p.classList.remove('active'));
     if (panes.ativos) panes.ativos.classList.add('active');
+  });
+}
+
+// Ao clicar no card da TV (Ativos), volta para a campanha da TV
+const campanhaTvCard = document.getElementById('campanha-tv-card');
+if (campanhaTvCard) {
+  campanhaTvCard.addEventListener('click', () => {
+    abrirBilhetes();
   });
 }
 
@@ -284,7 +308,6 @@ function renderConcluidos() {
   });
 
   const totalPaginas = 2;
-
   const prev = document.createElement('button');
   prev.innerHTML = '‹';
   prev.disabled = paginaConcluidos === 1;
