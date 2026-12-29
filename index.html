@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
       <span class="logo-text">RAFFLE<span>7</span></span>
     </a>
 
-    <a href="#faq" class="support-link">
+    <a href="#" class="support-link" id="topbar-suporte">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
       </svg>
@@ -54,8 +54,8 @@
 
       <p class="drawer-label">COMUNIDADE</p>
       <nav class="drawer-nav">
-        <a href="#" class="drawer-item">Artigos e novidades</a>
-        <a href="#faq" class="drawer-item">Suporte</a>
+        <a href="#" class="drawer-item" id="drawer-artigos">Artigos e novidades</a>
+        <a href="#" class="drawer-item" id="drawer-suporte">Suporte</a>
       </nav>
 
       <div class="drawer-legal">
@@ -213,6 +213,113 @@
     <footer class="bilhetes-footer">
       <p>2026 Raffle Transactions © Todos os direitos reservados</p>
     </footer>
+  </section>
+
+  <!-- ================= TELA DE ARTIGOS E NOVIDADES ================= -->
+  <section class="artigos-screen" id="artigos-screen">
+    <div class="artigos-inner">
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9h4"/>
+            <path d="M18 14h-8"/>
+            <path d="M15 18h-5"/>
+            <path d="M10 6h8v4h-8z"/>
+          </svg>
+        </div>
+        <h1>Ainda não há artigos</h1>
+        <p>As novidades, histórias e conteúdos do site serão publicados aqui. Volte em breve para conferir as próximas publicações.</p>
+      </div>
+
+      <footer class="bilhetes-footer">
+        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= TELA DE SUPORTE ================= -->
+  <section class="suporte-screen" id="suporte-screen">
+    <div class="suporte-inner">
+      <div class="suporte-head">
+        <div class="suporte-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+            <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+          </svg>
+        </div>
+        <h1>Como podemos ajudar?</h1>
+        <p>Tire suas dúvidas ou envie uma mensagem para nossa equipe.</p>
+      </div>
+
+      <form class="suporte-form" id="suporte-form" novalidate>
+        <div class="form-section-title">
+          <span class="form-section-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </span>
+          <div>
+            <h2>Envie sua mensagem</h2>
+            <p>Conte o que aconteceu para podermos ajudar.</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Nome completo</span>
+          <input type="text" id="sup-nome" placeholder="Digite seu nome completo" autocomplete="name">
+        </label>
+
+        <details class="social-toggle">
+          <summary>Quero informar meu nome social</summary>
+          <label class="field" style="margin-top:10px;">
+            <span>Nome social (opcional)</span>
+            <input type="text" id="sup-nome-social" placeholder="Digite seu nome social" autocomplete="nickname">
+          </label>
+        </details>
+
+        <div class="field-group">
+          <p class="field-group-title">Informe seu telefone, e-mail ou os dois para receber a resposta</p>
+
+          <label class="field">
+            <span>Telefone</span>
+            <input type="tel" id="sup-telefone" placeholder="(00) 00000-0000" autocomplete="tel">
+          </label>
+
+          <label class="field">
+            <span>E-mail</span>
+            <input type="email" id="sup-email" placeholder="voce@exemplo.com" autocomplete="email">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Sorteio</span>
+          <select id="sup-sorteio">
+            <option value="">Selecione um sorteio</option>
+            <option value="tv">TV Smart 55" 4K ou R$ 5.000</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Sua mensagem</span>
+          <textarea id="sup-mensagem" rows="4" maxlength="1000" placeholder="Descreva sua dúvida ou o problema que aconteceu"></textarea>
+          <small class="char-count" id="sup-char-count">Mínimo de 20 caracteres · 0/1000</small>
+        </label>
+
+        <button type="submit" class="btn-send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Enviar mensagem
+        </button>
+      </form>
+
+      <footer class="bilhetes-footer">
+        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+      </footer>
+    </div>
   </section>
 
   <!-- ================= CONTEÚDO PRINCIPAL (CAMPANHA TV) ================= -->
@@ -400,6 +507,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=10"></script>
+  <script src="js/script.js?v=11"></script>
 </body>
 </html>

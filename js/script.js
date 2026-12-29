@@ -163,15 +163,16 @@ const tabBilhetes = document.getElementById('tab-bilhetes');
 const campanhasScreen = document.getElementById('campanhas-screen');
 const bilhetesScreen = document.getElementById('bilhetes-screen');
 const ganhadoresScreen = document.getElementById('ganhadores-screen');
+const artigosScreen = document.getElementById('artigos-screen');
+const suporteScreen = document.getElementById('suporte-screen');
 
 function esconderTodasTelas() {
-  campanhasScreen.classList.remove('active');
-  bilhetesScreen.classList.remove('active');
-  ganhadoresScreen.classList.remove('active');
+  [campanhasScreen, bilhetesScreen, ganhadoresScreen, artigosScreen, suporteScreen]
+    .forEach(el => el && el.classList.remove('active'));
 
-  document.body.classList.remove('campanhas-open');
-  document.body.classList.remove('bilhetes-open');
-  document.body.classList.remove('ganhadores-open');
+  document.body.classList.remove(
+    'campanhas-open', 'bilhetes-open', 'ganhadores-open', 'artigos-open', 'suporte-open'
+  );
 
   tabCampanhas.classList.remove('active');
   tabBilhetes.classList.remove('active');
@@ -199,6 +200,18 @@ function abrirGanhadores() {
   esconderTodasTelas();
   ganhadoresScreen.classList.add('active');
   document.body.classList.add('ganhadores-open');
+}
+
+function abrirArtigos() {
+  esconderTodasTelas();
+  artigosScreen.classList.add('active');
+  document.body.classList.add('artigos-open');
+}
+
+function abrirSuporte() {
+  esconderTodasTelas();
+  suporteScreen.classList.add('active');
+  document.body.classList.add('suporte-open');
 }
 
 tabCampanhas.addEventListener('click', abrirCampanhas);
@@ -262,6 +275,32 @@ if (drawerGanhadores) {
   });
 }
 
+const drawerArtigos = document.getElementById('drawer-artigos');
+if (drawerArtigos) {
+  drawerArtigos.addEventListener('click', (e) => {
+    e.preventDefault();
+    fecharDrawer();
+    abrirArtigos();
+  });
+}
+
+const drawerSuporte = document.getElementById('drawer-suporte');
+if (drawerSuporte) {
+  drawerSuporte.addEventListener('click', (e) => {
+    e.preventDefault();
+    fecharDrawer();
+    abrirSuporte();
+  });
+}
+
+const topbarSuporte = document.getElementById('topbar-suporte');
+if (topbarSuporte) {
+  topbarSuporte.addEventListener('click', (e) => {
+    e.preventDefault();
+    abrirSuporte();
+  });
+}
+
 // Botão "Ver campanhas ativas"
 const btnVerAtivas = document.getElementById('btn-ver-ativas');
 if (btnVerAtivas) {
@@ -287,6 +326,40 @@ const btnBuscarCompras = document.getElementById('btn-buscar-compras');
 if (btnBuscarCompras) {
   btnBuscarCompras.addEventListener('click', () => {
     alert('Em breve: consulta de compras por CPF/e-mail/telefone.');
+  });
+}
+
+// Contador de caracteres da mensagem de suporte
+const supMensagem = document.getElementById('sup-mensagem');
+const supCharCount = document.getElementById('sup-char-count');
+if (supMensagem && supCharCount) {
+  supMensagem.addEventListener('input', () => {
+    const len = supMensagem.value.length;
+    supCharCount.textContent = `Mínimo de 20 caracteres · ${len}/1000`;
+    supCharCount.classList.toggle('warn', len > 0 && len < 20);
+  });
+}
+
+// Envio do formulário de suporte
+const suporteForm = document.getElementById('suporte-form');
+if (suporteForm) {
+  suporteForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nome = document.getElementById('sup-nome').value.trim();
+    const telefone = document.getElementById('sup-telefone').value.trim();
+    const email = document.getElementById('sup-email').value.trim();
+    const sorteio = document.getElementById('sup-sorteio').value;
+    const mensagem = document.getElementById('sup-mensagem').value.trim();
+
+    if (!nome) return alert('Informe seu nome completo.');
+    if (!telefone && !email) return alert('Informe pelo menos telefone ou e-mail para contato.');
+    if (!sorteio) return alert('Selecione o sorteio relacionado.');
+    if (mensagem.length < 20) return alert('Descreva sua mensagem com pelo menos 20 caracteres.');
+
+    alert('Mensagem enviada com sucesso! Nossa equipe responderá em breve pelo contato informado.');
+    suporteForm.reset();
+    if (supCharCount) supCharCount.textContent = 'Mínimo de 20 caracteres · 0/1000';
   });
 }
 
