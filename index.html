@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
         <a href="#" class="drawer-item" id="drawer-inicio">Início</a>
         <a href="#" class="drawer-item" id="drawer-sorteios">Sorteios</a>
         <a href="#" class="drawer-item" id="drawer-meus-numeros">Meus números</a>
-        <a href="#faq" class="drawer-item">Ganhadores</a>
+        <a href="#" class="drawer-item" id="drawer-ganhadores">Ganhadores</a>
       </nav>
 
       <p class="drawer-label">COMUNIDADE</p>
@@ -67,7 +67,7 @@
   <!-- ================= ABAS PRINCIPAIS ================= -->
   <nav class="mobile-tabs" aria-label="Seções">
     <button class="tab-btn" id="tab-campanhas">Campanhas</button>
-    <button class="tab-btn active" id="tab-bilhetes">Meus bilhetes</button>
+    <button class="tab-btn" id="tab-bilhetes">Meus bilhetes</button>
   </nav>
 
   <!-- ================= TELA DE CAMPANHAS ================= -->
@@ -130,11 +130,9 @@
     </div>
   </section>
 
-  <!-- ================= TELA MEUS NÚMEROS / BILHETES ================= -->
+  <!-- ================= TELA MEUS BILHETES ================= -->
   <section class="bilhetes-screen" id="bilhetes-screen">
     <div class="bilhetes-inner">
-
-      <!-- Quadro de Atenção -->
       <div class="alert-box">
         <div class="alert-head">
           <span class="alert-icon">
@@ -178,7 +176,6 @@
         </p>
       </div>
 
-      <!-- Consulta de compras -->
       <div class="bilhetes-query">
         <div class="bilhetes-icon">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -201,6 +198,21 @@
         <p>2026 Raffle Transactions © Todos os direitos reservados</p>
       </footer>
     </div>
+  </section>
+
+  <!-- ================= TELA DE GANHADORES ================= -->
+  <section class="ganhadores-screen" id="ganhadores-screen">
+    <div class="ganhadores-head">
+      <h2>Contemplados recentes</h2>
+      <p>Resultados auditados das campanhas encerradas.</p>
+    </div>
+
+    <div class="ganhadores-list" id="ganhadores-list"></div>
+    <div class="concluidos-pagination" id="ganhadores-pagination"></div>
+
+    <footer class="bilhetes-footer">
+      <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+    </footer>
   </section>
 
   <!-- ================= CONTEÚDO PRINCIPAL (CAMPANHA TV) ================= -->
@@ -388,6 +400,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=9"></script>
+  <script src="js/script.js?v=10"></script>
 </body>
 </html>

@@ -162,39 +162,43 @@ const tabCampanhas = document.getElementById('tab-campanhas');
 const tabBilhetes = document.getElementById('tab-bilhetes');
 const campanhasScreen = document.getElementById('campanhas-screen');
 const bilhetesScreen = document.getElementById('bilhetes-screen');
+const ganhadoresScreen = document.getElementById('ganhadores-screen');
 
-function abrirCampanhaTV() {
-  // Mostra o conteúdo principal (campanha da TV), esconde campanhas e bilhetes
+function esconderTodasTelas() {
   campanhasScreen.classList.remove('active');
   bilhetesScreen.classList.remove('active');
+  ganhadoresScreen.classList.remove('active');
+
   document.body.classList.remove('campanhas-open');
   document.body.classList.remove('bilhetes-open');
+  document.body.classList.remove('ganhadores-open');
 
-  // Nenhuma aba fica destacada (ou você pode preferir manter "Meus bilhetes" ativo)
   tabCampanhas.classList.remove('active');
   tabBilhetes.classList.remove('active');
+}
+
+function abrirCampanhaTV() {
+  esconderTodasTelas();
 }
 
 function abrirCampanhas() {
-  bilhetesScreen.classList.remove('active');
-  document.body.classList.remove('bilhetes-open');
-
+  esconderTodasTelas();
   campanhasScreen.classList.add('active');
   document.body.classList.add('campanhas-open');
-
   tabCampanhas.classList.add('active');
-  tabBilhetes.classList.remove('active');
 }
 
 function abrirBilhetes() {
-  campanhasScreen.classList.remove('active');
-  document.body.classList.remove('campanhas-open');
-
+  esconderTodasTelas();
   bilhetesScreen.classList.add('active');
   document.body.classList.add('bilhetes-open');
-
   tabBilhetes.classList.add('active');
-  tabCampanhas.classList.remove('active');
+}
+
+function abrirGanhadores() {
+  esconderTodasTelas();
+  ganhadoresScreen.classList.add('active');
+  document.body.classList.add('ganhadores-open');
 }
 
 tabCampanhas.addEventListener('click', abrirCampanhas);
@@ -249,7 +253,16 @@ if (drawerMeusNumeros) {
   });
 }
 
-// Botão "Ver campanhas ativas" na aba Em breve
+const drawerGanhadores = document.getElementById('drawer-ganhadores');
+if (drawerGanhadores) {
+  drawerGanhadores.addEventListener('click', (e) => {
+    e.preventDefault();
+    fecharDrawer();
+    abrirGanhadores();
+  });
+}
+
+// Botão "Ver campanhas ativas"
 const btnVerAtivas = document.getElementById('btn-ver-ativas');
 if (btnVerAtivas) {
   btnVerAtivas.addEventListener('click', () => {
@@ -261,7 +274,7 @@ if (btnVerAtivas) {
   });
 }
 
-// Ao clicar no card da TV (Ativos), volta para a campanha da TV
+// Card da TV -> volta para campanha TV
 const campanhaTvCard = document.getElementById('campanha-tv-card');
 if (campanhaTvCard) {
   campanhaTvCard.addEventListener('click', () => {
@@ -269,7 +282,7 @@ if (campanhaTvCard) {
   });
 }
 
-// Botão "Buscar minhas compras" na tela Meus bilhetes
+// Botão "Buscar minhas compras"
 const btnBuscarCompras = document.getElementById('btn-buscar-compras');
 if (btnBuscarCompras) {
   btnBuscarCompras.addEventListener('click', () => {
@@ -366,6 +379,100 @@ function irParaConcluidos(p) {
 }
 
 renderConcluidos();
+
+// ================= GANHADORES =================
+const ganhadoresPagina1 = [
+  { ganhador: 'Carlos Eduardo Silva', campanha: 'Geladeira Frost Free 375L', numero: '0.487', data: '27/07/2026' },
+  { ganhador: 'Fernanda Oliveira', campanha: 'Fogão 5 Bocas Inox', numero: '2.314', data: '22/07/2026' },
+  { ganhador: 'Ricardo Almeida', campanha: 'Máquina de Lavar 13kg', numero: '3.902', data: '18/07/2026' },
+  { ganhador: 'Juliana Costa', campanha: 'Honda Titan 160 2026', numero: '1.245', data: '15/07/2026' },
+  { ganhador: 'Marcos Vinícius Rocha', campanha: 'Honda Sahara 300', numero: '4.008', data: '11/07/2026' },
+  { ganhador: 'Patrícia Mendes', campanha: 'Honda XRE 300', numero: '2.777', data: '08/07/2026' },
+  { ganhador: 'Bruno Henrique Souza', campanha: 'Micro-ondas 32L Inox', numero: '0.112', data: '04/07/2026' },
+  { ganhador: 'Camila Ferreira', campanha: 'Ar-condicionado Split 12.000', numero: '3.540', data: '01/07/2026' },
+  { ganhador: 'Diego Santos', campanha: 'Smart TV 65" QLED', numero: '4.892', data: '27/06/2026' },
+  { ganhador: 'Renata Lopes', campanha: 'Notebook Core i7 16GB', numero: '1.903', data: '23/06/2026' }
+];
+
+const ganhadoresPagina2 = [
+  { ganhador: 'Thiago Martins', campanha: 'Air Fryer 5L Digital', numero: '2.105', data: '19/06/2026' },
+  { ganhador: 'Aline Barbosa', campanha: 'Robô Aspirador Wi-Fi', numero: '3.421', data: '15/06/2026' },
+  { ganhador: 'Rodrigo Pereira', campanha: 'Cafeteira Expresso', numero: '0.777', data: '11/06/2026' },
+  { ganhador: 'Vanessa Gomes', campanha: 'Console PlayStation 5', numero: '4.210', data: '07/06/2026' },
+  { ganhador: 'Felipe Araújo', campanha: 'iPhone 16 128GB', numero: '1.345', data: '03/06/2026' },
+  { ganhador: 'Larissa Cardoso', campanha: 'Bicicleta MTB Aro 29', numero: '2.890', data: '30/05/2026' },
+  { ganhador: 'Gustavo Nogueira', campanha: 'Kit Painel Solar Residencial', numero: '3.998', data: '26/05/2026' }
+];
+
+let paginaGanhadores = 1;
+
+function renderGanhadores() {
+  const list = document.getElementById('ganhadores-list');
+  const pag = document.getElementById('ganhadores-pagination');
+  if (!list || !pag) return;
+
+  list.innerHTML = '';
+  pag.innerHTML = '';
+
+  const dados = paginaGanhadores === 1 ? ganhadoresPagina1 : ganhadoresPagina2;
+
+  dados.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'ganhador-card';
+    card.innerHTML = `
+      <div class="ganhador-thumb empty"></div>
+      <div class="ganhador-body">
+        <h3>${item.ganhador}</h3>
+        <p class="ganhador-campanha">${item.campanha}</p>
+        <div class="ganhador-meta">
+          <span><strong>Número premiado:</strong> ${item.numero}</span>
+          <span><strong>Data da premiação:</strong> ${item.data}</span>
+        </div>
+      </div>
+      <span class="ganhador-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>
+        </svg>
+        Prêmio principal
+      </span>
+    `;
+    list.appendChild(card);
+  });
+
+  const totalPaginas = 2;
+  const prev = document.createElement('button');
+  prev.innerHTML = '‹';
+  prev.disabled = paginaGanhadores === 1;
+  prev.addEventListener('click', () => irParaGanhadores(paginaGanhadores - 1));
+  pag.appendChild(prev);
+
+  for (let p = 1; p <= totalPaginas; p++) {
+    const b = document.createElement('button');
+    b.textContent = p;
+    if (p === paginaGanhadores) b.classList.add('active');
+    b.addEventListener('click', () => irParaGanhadores(p));
+    pag.appendChild(b);
+  }
+
+  const next = document.createElement('button');
+  next.innerHTML = '›';
+  next.disabled = paginaGanhadores === totalPaginas;
+  next.addEventListener('click', () => irParaGanhadores(paginaGanhadores + 1));
+  pag.appendChild(next);
+}
+
+function irParaGanhadores(p) {
+  if (p < 1 || p > 2) return;
+  paginaGanhadores = p;
+  renderGanhadores();
+}
+
+renderGanhadores();
 
 // ================= MODAL PIX =================
 const modalPix = document.getElementById('modal-pix');
