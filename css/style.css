@@ -732,3 +732,122 @@ body.campanhas-open #main-content { display: none; }
   color: #22c55e;
   box-shadow: 0 0 0 1px rgba(34,197,94,0.3);
 }
+
+/* ================= ABAS DE CAMPANHAS (PANES) ================= */
+.campanhas-pane { display: none; }
+.campanhas-pane.active { display: block; }
+
+/* ================= CONCLUÍDOS ================= */
+.campanha-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b8b9e;
+  margin-top: 4px;
+}
+.campanha-date svg { opacity: .8; }
+
+.campanha-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.campanha-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b8b9e;
+  background: #12121a;
+  border: 1px solid #23232f;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.campanha-date-badge svg { opacity: .85; }
+
+/* Paginação interna dos concluídos */
+.concluidos-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.concluidos-pagination button {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #23232f;
+  background: #12121a;
+  color: #d8d8e0;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.concluidos-pagination button.active {
+  background: #fff;
+  color: #050507;
+  border-color: #fff;
+}
+.concluidos-pagination button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* ================= EM BREVE ================= */
+.embreve-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 42px 18px 30px;
+  background: #0c0c11;
+  border: 1px solid #1b1b26;
+  border-radius: 16px;
+}
+.embreve-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.22);
+  color: #22c55e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.embreve-box h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.embreve-box p {
+  font-size: 12.5px;
+  color: #8b8b9e;
+  max-width: 300px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.btn-ver-ativas {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid #2c2c3c;
+  background: #14141c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.btn-ver-ativas:hover {
+  border-color: #22c55e;
+  color: #22c55e;
+  background: rgba(34,197,94,0.08);
+}

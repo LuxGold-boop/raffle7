@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -93,20 +93,43 @@
       </button>
     </div>
 
-    <div class="campanhas-list" id="campanhas-list">
-      <!-- Ativos -->
-      <article class="campanha-card" data-campanha="tv">
-        <div class="campanha-thumb">
-          <img src="images/premio.jpg" alt="TV Smart 55 4K" onerror="this.style.display='none'; this.parentElement.classList.add('empty');">
+    <!-- ABA ATIVOS -->
+    <div class="campanhas-pane active" id="pane-ativos">
+      <div class="campanhas-list">
+        <article class="campanha-card" data-campanha="tv">
+          <div class="campanha-thumb">
+            <img src="images/premio.jpg" alt="TV Smart 55 4K" onerror="this.style.display='none'; this.parentElement.classList.add('empty');">
+          </div>
+          <div class="campanha-body">
+            <h3>TV Smart 55" 4K</h3>
+            <p>TV Smart 55" 4K ou R$ 5.000</p>
+          </div>
+          <span class="campanha-status ativo" title="Ativo">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </article>
+      </div>
+    </div>
+
+    <!-- ABA CONCLUÍDOS -->
+    <div class="campanhas-pane" id="pane-concluidos">
+      <div class="campanhas-list" id="concluidos-list"></div>
+      <div class="concluidos-pagination" id="concluidos-pagination"></div>
+    </div>
+
+    <!-- ABA EM BREVE -->
+    <div class="campanhas-pane" id="pane-embreve">
+      <div class="embreve-box">
+        <div class="embreve-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
         </div>
-        <div class="campanha-body">
-          <h3>TV Smart 55" 4K</h3>
-          <p>TV Smart 55" 4K ou R$ 5.000</p>
-        </div>
-        <span class="campanha-status ativo" title="Ativo">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </span>
-      </article>
+        <h3>Aguarde as próximas novidades</h3>
+        <p>Ainda não há sorteios agendados. Explore as campanhas ativas e fique de olho no que vem por aí.</p>
+        <button class="btn-ver-ativas" id="btn-ver-ativas">Ver campanhas ativas ›</button>
+      </div>
     </div>
   </section>
 
@@ -250,7 +273,7 @@
     </main>
 
     <footer>
-      <p>Raffle7 Plataforma Digital · Todos os direitos reservados</p>
+      <p>2026 Raffle Transactions © Todos os direitos reservados</p>
     </footer>
   </div>
 
@@ -300,6 +323,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=6"></script>
+  <script src="js/script.js?v=7"></script>
 </body>
 </html>

@@ -3,7 +3,6 @@ const TOTAL_NUMEROS = 5000;
 const POR_PAGINA = 100;
 const VALOR_NUMERO = 0.48;
 
-// Números já comprados (exemplo)
 const numerosVendidos = [3, 17, 42, 77, 120, 350, 999, 1500, 4321];
 
 let paginaAtual = 1;
@@ -60,7 +59,6 @@ function renderizarPaginacao() {
   pagination.innerHTML = '';
   const totalPaginas = Math.ceil(TOTAL_NUMEROS / POR_PAGINA);
 
-  // Anterior
   const prev = document.createElement('button');
   prev.className = 'page-btn arrow-prev';
   prev.innerHTML = '‹';
@@ -99,7 +97,6 @@ function renderizarPaginacao() {
     pagination.appendChild(last);
   }
 
-  // Próximo
   const next = document.createElement('button');
   next.className = 'page-btn arrow-next';
   next.innerHTML = '›';
@@ -184,29 +181,27 @@ function abrirBilhetes() {
 tabCampanhas.addEventListener('click', abrirCampanhas);
 tabBilhetes.addEventListener('click', abrirBilhetes);
 
-// Ao carregar a página, abre a tela de Campanhas por padrão (já que a aba Campanhas começa ativa)
 abrirCampanhas();
 
-// Filtros de campanhas (Ativos / Concluídos / Em breve)
+// Filtros (Ativos / Concluídos / Em breve)
+const panes = {
+  ativos: document.getElementById('pane-ativos'),
+  concluidos: document.getElementById('pane-concluidos'),
+  embreve: document.getElementById('pane-embreve')
+};
+
 document.querySelectorAll('.cf-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
     const filtro = btn.dataset.filter;
-    const cards = document.querySelectorAll('.campanha-card');
-
-    cards.forEach(card => {
-      if (filtro === 'ativos') {
-        card.style.display = card.querySelector('.campanha-status.ativo') ? 'flex' : 'none';
-      } else {
-        card.style.display = 'none'; // ainda sem campanhas nessas abas
-      }
-    });
+    Object.values(panes).forEach(p => p && p.classList.remove('active'));
+    if (panes[filtro]) panes[filtro].classList.add('active');
   });
 });
 
-// Link "Sorteios" no drawer abre a tela de Campanhas
+// Link "Sorteios" no drawer abre campanhas
 const drawerSorteios = document.getElementById('drawer-sorteios');
 if (drawerSorteios) {
   drawerSorteios.addEventListener('click', (e) => {
@@ -215,6 +210,109 @@ if (drawerSorteios) {
     abrirCampanhas();
   });
 }
+
+// Botão "Ver campanhas ativas" na aba Em breve
+const btnVerAtivas = document.getElementById('btn-ver-ativas');
+if (btnVerAtivas) {
+  btnVerAtivas.addEventListener('click', () => {
+    document.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('active'));
+    const btnAtivos = document.querySelector('.cf-btn[data-filter="ativos"]');
+    if (btnAtivos) btnAtivos.classList.add('active');
+    Object.values(panes).forEach(p => p && p.classList.remove('active'));
+    if (panes.ativos) panes.ativos.classList.add('active');
+  });
+}
+
+// ================= CAMPANHAS CONCLUÍDAS =================
+const concluidasPagina1 = [
+  { nome: 'Geladeira Frost Free 375L', desc: 'Geladeira Frost Free ou R$ 4.200', data: '27/07' },
+  { nome: 'Fogão 5 Bocas Inox', desc: 'Fogão 5 Bocas ou R$ 2.800', data: '22/07' },
+  { nome: 'Máquina de Lavar 13kg', desc: 'Lava e Seca 13kg ou R$ 3.500', data: '18/07' },
+  { nome: 'Honda Titan 160 2026', desc: 'Titan 160 2026 ou R$ 18.000', data: '15/07' },
+  { nome: 'Honda Sahara 300', desc: 'Sahara 300 ou R$ 26.000', data: '11/07' },
+  { nome: 'Honda XRE 300', desc: 'XRE 300 ou R$ 28.000', data: '08/07' },
+  { nome: 'Micro-ondas 32L Inox', desc: 'Micro-ondas 32L ou R$ 1.200', data: '04/07' },
+  { nome: 'Ar-condicionado Split 12.000', desc: 'Split 12.000 BTUs ou R$ 2.900', data: '01/07' },
+  { nome: 'Smart TV 65" QLED', desc: 'Smart TV 65" ou R$ 6.500', data: '27/06' },
+  { nome: 'Notebook Core i7 16GB', desc: 'Notebook i7 ou R$ 7.800', data: '23/06' }
+];
+
+const concluidasPagina2 = [
+  { nome: 'Air Fryer 5L Digital', desc: 'Air Fryer 5L ou R$ 600', data: '19/06' },
+  { nome: 'Robô Aspirador Wi-Fi', desc: 'Robô Aspirador ou R$ 1.900', data: '15/06' },
+  { nome: 'Cafeteira Expresso', desc: 'Cafeteira Expresso ou R$ 1.100', data: '11/06' },
+  { nome: 'Console PlayStation 5', desc: 'PS5 ou R$ 4.500', data: '07/06' },
+  { nome: 'iPhone 16 128GB', desc: 'iPhone 16 ou R$ 7.200', data: '03/06' },
+  { nome: 'Bicicleta MTB Aro 29', desc: 'Bicicleta MTB ou R$ 2.400', data: '30/05' },
+  { nome: 'Kit Painel Solar Residencial', desc: 'Painel Solar ou R$ 9.500', data: '26/05' }
+];
+
+let paginaConcluidos = 1;
+
+function renderConcluidos() {
+  const list = document.getElementById('concluidos-list');
+  const pag = document.getElementById('concluidos-pagination');
+  if (!list || !pag) return;
+
+  list.innerHTML = '';
+  pag.innerHTML = '';
+
+  const dados = paginaConcluidos === 1 ? concluidasPagina1 : concluidasPagina2;
+
+  dados.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'campanha-card';
+    card.innerHTML = `
+      <div class="campanha-thumb empty"></div>
+      <div class="campanha-body">
+        <h3>${item.nome}</h3>
+        <p>${item.desc}</p>
+        <div class="campanha-footer">
+          <span class="campanha-date-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            ${item.data}
+          </span>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  const totalPaginas = 2;
+
+  const prev = document.createElement('button');
+  prev.innerHTML = '‹';
+  prev.disabled = paginaConcluidos === 1;
+  prev.addEventListener('click', () => irParaConcluidos(paginaConcluidos - 1));
+  pag.appendChild(prev);
+
+  for (let p = 1; p <= totalPaginas; p++) {
+    const b = document.createElement('button');
+    b.textContent = p;
+    if (p === paginaConcluidos) b.classList.add('active');
+    b.addEventListener('click', () => irParaConcluidos(p));
+    pag.appendChild(b);
+  }
+
+  const next = document.createElement('button');
+  next.innerHTML = '›';
+  next.disabled = paginaConcluidos === totalPaginas;
+  next.addEventListener('click', () => irParaConcluidos(paginaConcluidos + 1));
+  pag.appendChild(next);
+}
+
+function irParaConcluidos(p) {
+  if (p < 1 || p > 2) return;
+  paginaConcluidos = p;
+  renderConcluidos();
+}
+
+renderConcluidos();
 
 // ================= MODAL PIX =================
 const modalPix = document.getElementById('modal-pix');
@@ -279,6 +377,6 @@ modalCommunity.addEventListener('click', e => {
 });
 btnGoNumbers.addEventListener('click', () => {
   fecharModalCommunity();
-  abrirBilhetes(); // garante que a tela de números esteja visível
+  abrirBilhetes();
   document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
 });
