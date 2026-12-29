@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 
@@ -36,11 +36,11 @@
   <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="drawer-inner">
       <div class="drawer-auth">
-        <h2>Entre para acompanhar seus números</h2>
-        <p>Consulte compras, números e prêmios em um só lugar.</p>
-        <div class="drawer-auth-buttons">
-          <button class="btn-auth primary">Entrar</button>
-          <button class="btn-auth outline">Criar cadastro</button>
+        <h2 id="drawer-auth-title">Entre para acompanhar seus números</h2>
+        <p id="drawer-auth-sub">Consulte compras, números e prêmios em um só lugar.</p>
+        <div class="drawer-auth-buttons" id="drawer-auth-actions">
+          <button class="btn-auth primary" id="btn-drawer-entrar">Entrar</button>
+          <button class="btn-auth outline" id="btn-drawer-cadastrar">Criar cadastro</button>
         </div>
       </div>
 
@@ -215,7 +215,7 @@
     </footer>
   </section>
 
-  <!-- ================= TELA DE ARTIGOS E NOVIDADES ================= -->
+  <!-- ================= TELA DE ARTIGOS ================= -->
   <section class="artigos-screen" id="artigos-screen">
     <div class="artigos-inner">
       <div class="empty-state">
@@ -313,6 +313,211 @@
             <polygon points="22 2 15 22 11 13 2 9 22 2"/>
           </svg>
           Enviar mensagem
+        </button>
+      </form>
+
+      <footer class="bilhetes-footer">
+        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= TELA CRIAR CONTA ================= -->
+  <section class="cadastro-screen" id="cadastro-screen">
+    <div class="cadastro-inner">
+
+      <div class="cadastro-head">
+        <div class="cadastro-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <line x1="20" y1="8" x2="20" y2="14"/>
+            <line x1="23" y1="11" x2="17" y2="11"/>
+          </svg>
+        </div>
+        <h1>Crie sua conta</h1>
+        <p>Preencha seus dados para acompanhar suas participações.</p>
+        <button type="button" class="btn-login-link" id="btn-ir-login">Já tem uma conta? Entrar</button>
+      </div>
+
+      <form class="cadastro-form" id="cadastro-form" novalidate>
+
+        <!-- FOTO DE PERFIL -->
+        <div class="profile-upload">
+          <div class="profile-preview" id="profile-preview">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="profile-upload-info">
+            <h2>Adicionar foto (opcional)</h2>
+            <p>Escolha uma imagem de até 3 MB.</p>
+            <label class="btn-upload">
+              <input type="file" id="profile-file" accept="image/*" hidden>
+              Escolher arquivo
+            </label>
+          </div>
+        </div>
+
+        <!-- SEUS DADOS -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="form-block-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Seus dados</h2>
+              <p>Vamos começar pelas suas informações.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Nome completo</span>
+            <input type="text" id="cad-nome" placeholder="Digite seu nome completo" autocomplete="name">
+          </label>
+
+          <details class="social-toggle">
+            <summary>Quero usar meu nome social (opcional)</summary>
+            <label class="field" style="margin-top:10px;">
+              <span>Nome social (opcional)</span>
+              <input type="text" id="cad-nome-social" placeholder="Digite seu nome social">
+            </label>
+          </details>
+
+          <label class="field">
+            <span>CPF</span>
+            <input type="text" id="cad-cpf" placeholder="000.000.000-00" inputmode="numeric">
+          </label>
+
+          <label class="field">
+            <span>Data de nascimento</span>
+            <input type="date" id="cad-nascimento">
+          </label>
+        </div>
+
+        <!-- CONTATO E ACESSO -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="form-block-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Contato e acesso</h2>
+              <p>Use estes dados para entrar na sua conta.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>E-mail</span>
+            <input type="email" id="cad-email" placeholder="voce@exemplo.com" autocomplete="email">
+          </label>
+
+          <label class="field">
+            <span>Telefone</span>
+            <input type="tel" id="cad-telefone" placeholder="(00) 00000-0000" autocomplete="tel">
+          </label>
+
+          <label class="field">
+            <span>Senha</span>
+            <div class="password-wrap">
+              <input type="password" id="cad-senha" placeholder="Crie uma senha" maxlength="20" autocomplete="new-password">
+              <button type="button" class="btn-eye" data-target="cad-senha" aria-label="Mostrar senha">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Confirmar senha</span>
+            <div class="password-wrap">
+              <input type="password" id="cad-senha2" placeholder="Repita a senha" maxlength="20" autocomplete="new-password">
+              <button type="button" class="btn-eye" data-target="cad-senha2" aria-label="Mostrar senha">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <small class="char-count">Use de 5 a 20 caracteres. Repita a mesma senha para confirmar.</small>
+          </label>
+        </div>
+
+        <!-- ENDEREÇO -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="form-block-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Seu endereço</h2>
+              <p>Confira os dados preenchidos pelo CEP.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>CEP</span>
+            <input type="text" id="cad-cep" placeholder="00000-000" inputmode="numeric" maxlength="9">
+          </label>
+
+          <label class="field">
+            <span>Rua ou avenida</span>
+            <input type="text" id="cad-rua" placeholder="Rua / Avenida">
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Número</span>
+              <input type="text" id="cad-numero" placeholder="Nº">
+            </label>
+            <label class="field">
+              <span>Bairro</span>
+              <input type="text" id="cad-bairro" placeholder="Bairro">
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Estado</span>
+              <input type="text" id="cad-estado" placeholder="UF" maxlength="2">
+            </label>
+            <label class="field">
+              <span>Cidade</span>
+              <input type="text" id="cad-cidade" placeholder="Cidade">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Complemento (opcional)</span>
+            <input type="text" id="cad-complemento" placeholder="Apto, bloco, referência...">
+          </label>
+
+          <label class="field">
+            <span>Ponto de referência (opcional)</span>
+            <input type="text" id="cad-referencia" placeholder="Próximo a...">
+          </label>
+        </div>
+
+        <button type="submit" class="btn-send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <line x1="20" y1="8" x2="20" y2="14"/>
+            <line x1="23" y1="11" x2="17" y2="11"/>
+          </svg>
+          Criar minha conta
         </button>
       </form>
 
@@ -507,6 +712,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=11"></script>
+  <script src="js/script.js?v=12"></script>
 </body>
 </html>

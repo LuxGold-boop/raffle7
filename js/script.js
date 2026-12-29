@@ -165,15 +165,15 @@ const bilhetesScreen = document.getElementById('bilhetes-screen');
 const ganhadoresScreen = document.getElementById('ganhadores-screen');
 const artigosScreen = document.getElementById('artigos-screen');
 const suporteScreen = document.getElementById('suporte-screen');
+const cadastroScreen = document.getElementById('cadastro-screen');
+
+const todasTelas = [campanhasScreen, bilhetesScreen, ganhadoresScreen, artigosScreen, suporteScreen, cadastroScreen];
 
 function esconderTodasTelas() {
-  [campanhasScreen, bilhetesScreen, ganhadoresScreen, artigosScreen, suporteScreen]
-    .forEach(el => el && el.classList.remove('active'));
-
+  todasTelas.forEach(el => el && el.classList.remove('active'));
   document.body.classList.remove(
-    'campanhas-open', 'bilhetes-open', 'ganhadores-open', 'artigos-open', 'suporte-open'
+    'campanhas-open', 'bilhetes-open', 'ganhadores-open', 'artigos-open', 'suporte-open', 'cadastro-open'
   );
-
   tabCampanhas.classList.remove('active');
   tabBilhetes.classList.remove('active');
 }
@@ -212,6 +212,12 @@ function abrirSuporte() {
   esconderTodasTelas();
   suporteScreen.classList.add('active');
   document.body.classList.add('suporte-open');
+}
+
+function abrirCadastro() {
+  esconderTodasTelas();
+  cadastroScreen.classList.add('active');
+  document.body.classList.add('cadastro-open');
 }
 
 tabCampanhas.addEventListener('click', abrirCampanhas);
@@ -329,7 +335,7 @@ if (btnBuscarCompras) {
   });
 }
 
-// Contador de caracteres da mensagem de suporte
+// ================= SUPORTE =================
 const supMensagem = document.getElementById('sup-mensagem');
 const supCharCount = document.getElementById('sup-char-count');
 if (supMensagem && supCharCount) {
@@ -340,12 +346,10 @@ if (supMensagem && supCharCount) {
   });
 }
 
-// Envio do formulário de suporte
 const suporteForm = document.getElementById('suporte-form');
 if (suporteForm) {
   suporteForm.addEventListener('submit', (e) => {
     e.preventDefault();
-
     const nome = document.getElementById('sup-nome').value.trim();
     const telefone = document.getElementById('sup-telefone').value.trim();
     const email = document.getElementById('sup-email').value.trim();
@@ -362,6 +366,190 @@ if (suporteForm) {
     if (supCharCount) supCharCount.textContent = 'Mínimo de 20 caracteres · 0/1000';
   });
 }
+
+// ================= CRIAR CONTA (LOCALSTORAGE) =================
+const CADASTRO_KEY = 'raffle7_usuario';
+
+function salvarUsuarioLocal(usuario) {
+  try { localStorage.setItem(CADASTRO_KEY, JSON.stringify(usuario)); } catch (_) {}
+}
+function obterUsuarioLocal() {
+  try { return JSON.parse(localStorage.getItem(CADASTRO_KEY) || 'null'); } catch (_) { return null; }
+}
+
+function atualizarDrawerUsuario() {
+  const usuario = obterUsuarioLocal();
+  const authBox = document.querySelector('.drawer-auth');
+  if (!authBox) return;
+
+  // Remove bloco de usuário logado anterior, se existir
+  const antigo = authBox.parentElement.querySelector('.drawer-user');
+  if (antigo) antigo.remove();
+
+  if (usuario) {
+    authBox.style.display = 'none';
+    const box = document.createElement('div');
+    box.className = 'drawer-user';
+    const inicial = (usuario.nome || 'U').charAt(0).toUpperCase();
+    box.innerHTML = `
+      <div class="drawer-user-avatar">
+        ${usuario.foto ? `<img src="${usuario.foto}" alt="Foto de perfil">` : inicial}
+      </div>
+      <div class="drawer-user-info">
+        <strong>${usuario.nomeSocial || usuario.nome}</strong>
+        <small>Conta ativa</small>
+      </div>
+    `;
+    authBox.parentElement.insertBefore(box, authBox);
+  } else {
+    authBox.style.display = '';
+  }
+}
+
+// Abrir cadastro pelos botões do drawer
+const btnDrawerCadastrar = document.getElementById('btn-drawer-cadastrar');
+if (btnDrawerCadastrar) {
+  btnDrawerCadastrar.addEventListener('click', () => {
+    fecharDrawer();
+    abrirCadastro();
+  });
+}
+
+const btnIrLogin = document.getElementById('btn-ir-login');
+if (btnIrLogin) {
+  btnIrLogin.addEventListener('click', () => {
+    alert('Tela de login será integrada em breve.');
+  });
+}
+
+// Preview e validação da foto de perfil (até 3MB)
+const profileFile = document.getElementById('profile-file');
+const profilePreview = document.getElementById('profile-preview');
+let fotoBase64 = '';
+
+if (profileFile && profilePreview) {
+  profileFile.addEventListener('change', () => {
+    const file = profileFile.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Escolha um arquivo de imagem.');
+      profileFile.value = '';
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      alert('A imagem deve ter no máximo 3 MB.');
+      profileFile.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      fotoBase64 = ev.target.result;
+      profilePreview.innerHTML = `<img src="${fotoBase64}" alt="Foto de perfil">`;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Mostrar / esconder senha
+document.querySelectorAll('.btn-eye').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.target);
+    if (!input) return;
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+});
+
+// Máscara simples de CPF
+const cadCpf = document.getElementById('cad-cpf');
+if (cadCpf) {
+  cadCpf.addEventListener('input', () => {
+    let v = cadCpf.value.replace(/\D/g, '').slice(0, 11);
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    cadCpf.value = v;
+  });
+}
+
+// Preenchimento automático do endereço pelo CEP (ViaCEP)
+const cadCep = document.getElementById('cad-cep');
+if (cadCep) {
+  cadCep.addEventListener('input', () => {
+    let v = cadCep.value.replace(/\D/g, '').slice(0, 8);
+    v = v.replace(/(\d{5})(\d)/, '$1-$2');
+    cadCep.value = v;
+
+    if (v.replace(/\D/g, '').length === 8) {
+      const cepLimpo = v.replace(/\D/g, '');
+      fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.erro) return;
+          document.getElementById('cad-rua').value = data.logradouro || '';
+          document.getElementById('cad-bairro').value = data.bairro || '';
+          document.getElementById('cad-cidade').value = data.localidade || '';
+          document.getElementById('cad-estado').value = data.uf || '';
+        })
+        .catch(() => {});
+    }
+  });
+}
+
+// Envio do formulário de cadastro
+const cadastroForm = document.getElementById('cadastro-form');
+if (cadastroForm) {
+  cadastroForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nome = document.getElementById('cad-nome').value.trim();
+    const nomeSocial = document.getElementById('cad-nome-social').value.trim();
+    const cpf = document.getElementById('cad-cpf').value.trim();
+    const nascimento = document.getElementById('cad-nascimento').value;
+    const email = document.getElementById('cad-email').value.trim();
+    const telefone = document.getElementById('cad-telefone').value.trim();
+    const senha = document.getElementById('cad-senha').value;
+    const senha2 = document.getElementById('cad-senha2').value;
+
+    if (!nome) return alert('Informe seu nome completo.');
+    if (!cpf) return alert('Informe seu CPF.');
+    if (!nascimento) return alert('Informe sua data de nascimento.');
+    if (!email) return alert('Informe seu e-mail.');
+    if (!telefone) return alert('Informe seu telefone.');
+    if (senha.length < 5 || senha.length > 20) return alert('A senha deve ter entre 5 e 20 caracteres.');
+    if (senha !== senha2) return alert('As senhas não coincidem.');
+
+    const usuario = {
+      nome,
+      nomeSocial,
+      cpf,
+      nascimento,
+      email,
+      telefone,
+      foto: fotoBase64,
+      criadoEm: new Date().toISOString()
+    };
+
+    salvarUsuarioLocal(usuario);
+    atualizarDrawerUsuario();
+
+    alert(`Conta criada com sucesso, ${nomeSocial || nome}!`);
+    cadastroForm.reset();
+    fotoBase64 = '';
+    if (profilePreview) {
+      profilePreview.innerHTML = `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>`;
+    }
+    abrirCampanhaTV();
+  });
+}
+
+// Atualiza o drawer ao carregar a página (caso já exista cadastro salvo)
+atualizarDrawerUsuario();
 
 // ================= CAMPANHAS CONCLUÍDAS =================
 const concluidasPagina1 = [
