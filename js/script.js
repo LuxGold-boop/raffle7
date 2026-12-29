@@ -162,13 +162,59 @@ overlay.addEventListener('click', fecharDrawer);
 document.querySelectorAll('.drawer-item').forEach(item => item.addEventListener('click', fecharDrawer));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharDrawer(); });
 
-// ================= ABAS =================
-document.querySelectorAll('.tab-btn').forEach(btn => {
+// ================= ABAS PRINCIPAIS + CAMPANHAS =================
+const tabCampanhas = document.getElementById('tab-campanhas');
+const tabBilhetes = document.getElementById('tab-bilhetes');
+const campanhasScreen = document.getElementById('campanhas-screen');
+
+function abrirCampanhas() {
+  campanhasScreen.classList.add('active');
+  document.body.classList.add('campanhas-open');
+  tabCampanhas.classList.add('active');
+  tabBilhetes.classList.remove('active');
+}
+
+function abrirBilhetes() {
+  campanhasScreen.classList.remove('active');
+  document.body.classList.remove('campanhas-open');
+  tabCampanhas.classList.remove('active');
+  tabBilhetes.classList.add('active');
+}
+
+tabCampanhas.addEventListener('click', abrirCampanhas);
+tabBilhetes.addEventListener('click', abrirBilhetes);
+
+// Ao carregar a página, abre a tela de Campanhas por padrão (já que a aba Campanhas começa ativa)
+abrirCampanhas();
+
+// Filtros de campanhas (Ativos / Concluídos / Em breve)
+document.querySelectorAll('.cf-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+
+    const filtro = btn.dataset.filter;
+    const cards = document.querySelectorAll('.campanha-card');
+
+    cards.forEach(card => {
+      if (filtro === 'ativos') {
+        card.style.display = card.querySelector('.campanha-status.ativo') ? 'flex' : 'none';
+      } else {
+        card.style.display = 'none'; // ainda sem campanhas nessas abas
+      }
+    });
   });
 });
+
+// Link "Sorteios" no drawer abre a tela de Campanhas
+const drawerSorteios = document.getElementById('drawer-sorteios');
+if (drawerSorteios) {
+  drawerSorteios.addEventListener('click', (e) => {
+    e.preventDefault();
+    fecharDrawer();
+    abrirCampanhas();
+  });
+}
 
 // ================= MODAL PIX =================
 const modalPix = document.getElementById('modal-pix');
@@ -233,5 +279,6 @@ modalCommunity.addEventListener('click', e => {
 });
 btnGoNumbers.addEventListener('click', () => {
   fecharModalCommunity();
+  abrirBilhetes(); // garante que a tela de números esteja visível
   document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
 });

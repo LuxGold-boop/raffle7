@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 
@@ -47,14 +47,14 @@
       <p class="drawer-label">PRINCIPAL</p>
       <nav class="drawer-nav">
         <a href="#" class="drawer-item">Início</a>
-        <a href="#numeros" class="drawer-item">Sorteios</a>
-        <a href="#numeros" class="drawer-item">Meus números</a>
-        <a href="#faq" class="drawer-item">Ganhadores</a>
+        <a href="#" class="drawer-item" id="drawer-sorteios">Sorteios</a>
+        <a href="#" class="drawer-item">Meus números</a>
+        <a href="#" class="drawer-item">Ganhadores</a>
       </nav>
 
       <p class="drawer-label">COMUNIDADE</p>
       <nav class="drawer-nav">
-        <a href="#comunidade" class="drawer-item">Artigos e novidades</a>
+        <a href="#" class="drawer-item">Artigos e novidades</a>
         <a href="#faq" class="drawer-item">Suporte</a>
       </nav>
 
@@ -64,173 +64,208 @@
     </div>
   </aside>
 
-  <!-- ================= ABAS FINAS ================= -->
+  <!-- ================= ABAS PRINCIPAIS ================= -->
   <nav class="mobile-tabs" aria-label="Seções">
-    <button class="tab-btn active">Campanhas</button>
-    <button class="tab-btn">Meus bilhetes</button>
+    <button class="tab-btn active" id="tab-campanhas">Campanhas</button>
+    <button class="tab-btn" id="tab-bilhetes">Meus bilhetes</button>
   </nav>
 
-  <!-- ================= HEADER DESKTOP ================= -->
-  <header class="desktop-header">
-    <h1>Rifa Online</h1>
-    <p>Escolha seu número da sorte e concorra ao prêmio.</p>
-  </header>
+  <!-- ================= TELA DE CAMPANHAS (OVERLAY) ================= -->
+  <section class="campanhas-screen" id="campanhas-screen">
+    <div class="campanhas-top">
+      <nav class="campanhas-filter" aria-label="Filtro de campanhas">
+        <button class="cf-btn active" data-filter="ativos">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Ativos
+        </button>
+        <button class="cf-btn" data-filter="concluidos">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+          Concluídos
+        </button>
+        <button class="cf-btn" data-filter="embreve">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Em breve
+        </button>
+      </nav>
 
-  <!-- ================= CONTEÚDO ================= -->
-  <main>
-
-    <!-- 1. PRÊMIO -->
-    <section class="premio-hero">
-      <div class="premio-square">
-        <img src="images/premio.jpg" alt="Imagem do prêmio" id="prize-img"
-             onerror="this.style.display='none'; this.parentElement.classList.add('empty');">
-        <div class="premio-placeholder">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="3"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <path d="M21 15l-5-5L5 21"/>
-          </svg>
-          <span>Imagem do prêmio</span>
-        </div>
-      </div>
-
-      <div class="premio-info">
-        <h2>TV Smart 55" 4K</h2>
-        <div class="countdown" id="countdown" aria-label="Tempo restante">
-          <span class="cd-block"><strong id="cd-d">07</strong><small>dias</small></span>
-          <span class="cd-sep">:</span>
-          <span class="cd-block"><strong id="cd-h">00</strong><small>horas</small></span>
-          <span class="cd-sep">:</span>
-          <span class="cd-block"><strong id="cd-m">00</strong><small>min</small></span>
-          <span class="cd-sep">:</span>
-          <span class="cd-block"><strong id="cd-s">00</strong><small>seg</small></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. NÚMEROS -->
-    <section class="numbers" id="numeros">
-      <div class="section-head">
-        <h2>Escolha seus números</h2>
-        <span class="price-tag">R$ 0,48 / cota</span>
-      </div>
-
-      <div id="numbers-grid"></div>
-      <nav class="pagination" id="pagination" aria-label="Navegação de páginas"></nav>
-    </section>
-
-    <!-- 3. BARRA DE PAGAMENTO -->
-    <section class="pay-bar" id="pay-bar">
-      <div class="pay-info">
-        <small>Total selecionado</small>
-        <strong id="total-bar">R$ 0,00</strong>
-      </div>
-      <button class="btn-prosseguir" id="btn-prosseguir">Prosseguir</button>
-    </section>
-
-    <!-- 4. COMUNIDADE -->
-    <section class="community-area" id="comunidade">
-      <button class="btn-community" id="btn-community">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        <span>Acessar comunidade</span>
+      <button class="cf-search" aria-label="Pesquisar campanhas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-    </section>
+    </div>
 
-    <!-- 5. FAQ -->
-    <section class="faq" id="faq">
-      <div class="faq-head">
-        <h2>Perguntas frequentes</h2>
-        <p class="faq-sub">Tudo o que você precisa saber antes de participar.</p>
-      </div>
+    <div class="campanhas-list" id="campanhas-list">
+      <!-- Ativos -->
+      <article class="campanha-card" data-campanha="tv">
+        <div class="campanha-thumb">
+          <img src="images/premio.jpg" alt="TV Smart 55 4K" onerror="this.style.display='none'; this.parentElement.classList.add('empty');">
+        </div>
+        <div class="campanha-body">
+          <h3>TV Smart 55" 4K</h3>
+          <p>TV Smart 55" 4K ou R$ 5.000</p>
+        </div>
+        <span class="campanha-status ativo" title="Ativo">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </article>
+    </div>
+  </section>
 
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>
-            <span>Como funciona o sorteio?</span>
-            <span class="faq-chevron">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </summary>
-          <p>O sorteio é vinculado ao resultado oficial da Loteria Federal. O número premiado é definido pela combinação do último sorteio vigente com a numeração das cotas, garantindo total transparência e auditoria pública.</p>
-        </details>
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <div id="main-content">
+    <header class="desktop-header">
+      <h1>Rifa Online</h1>
+      <p>Escolha seu número da sorte e concorra ao prêmio.</p>
+    </header>
 
-        <details class="faq-item">
-          <summary>
-            <span>Como recebo meus números após o pagamento?</span>
-            <span class="faq-chevron">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </summary>
-          <p>Assim que o Pix é confirmado, suas cotas são registradas automaticamente e vinculadas ao seu cadastro. Você pode consultá-las a qualquer momento na aba “Meus bilhetes”.</p>
-        </details>
+    <main>
+      <!-- 1. PRÊMIO -->
+      <section class="premio-hero">
+        <div class="premio-square">
+          <img src="images/premio.jpg" alt="Imagem do prêmio" id="prize-img"
+               onerror="this.style.display='none'; this.parentElement.classList.add('empty');">
+          <div class="premio-placeholder">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span>Imagem do prêmio</span>
+          </div>
+        </div>
 
-        <details class="faq-item">
-          <summary>
-            <span>O pagamento é seguro?</span>
-            <span class="faq-chevron">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </summary>
-          <p>Sim. Todo o processamento ocorre em ambiente protegido e o pagamento é realizado exclusivamente via Pix, com confirmação bancária imediata e registro no seu histórico de participação.</p>
-        </details>
+        <div class="premio-info">
+          <h2>TV Smart 55" 4K</h2>
+          <div class="countdown" id="countdown" aria-label="Tempo restante">
+            <span class="cd-block"><strong id="cd-d">07</strong><small>dias</small></span>
+            <span class="cd-sep">:</span>
+            <span class="cd-block"><strong id="cd-h">00</strong><small>horas</small></span>
+            <span class="cd-sep">:</span>
+            <span class="cd-block"><strong id="cd-m">00</strong><small>min</small></span>
+            <span class="cd-sep">:</span>
+            <span class="cd-block"><strong id="cd-s">00</strong><small>seg</small></span>
+          </div>
+        </div>
+      </section>
 
-        <details class="faq-item">
-          <summary>
-            <span>Existe taxa adicional além do valor da cota?</span>
-            <span class="faq-chevron">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </summary>
-          <p>Não. O valor exibido na cota é exatamente o valor cobrado no Pix. Não há tarifas escondidas, taxas de adesão ou cobranças recorrentes.</p>
-        </details>
+      <!-- 2. NÚMEROS -->
+      <section class="numbers" id="numeros">
+        <div class="section-head">
+          <h2>Escolha seus números</h2>
+          <span class="price-tag">R$ 0,48 / cota</span>
+        </div>
 
-        <details class="faq-item">
-          <summary>
-            <span>Quando o ganhador é anunciado?</span>
-            <span class="faq-chevron">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </summary>
-          <p>O resultado é divulgado na data indicada na campanha, logo após a apuração oficial da Loteria Federal. O histórico de contemplados permanece disponível para consulta pública.</p>
-        </details>
+        <div id="numbers-grid"></div>
+        <nav class="pagination" id="pagination" aria-label="Navegação de páginas"></nav>
+      </section>
 
-        <details class="faq-item">
-          <summary>
-            <span>Como funciona o suporte?</span>
-            <span class="faq-chevron">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </summary>
-          <p>Nosso atendimento é estruturado por uma equipe especializada em conformidade e suporte ao participante, garantindo respostas rápidas, seguras e protocoladas em todas as etapas da sua experiência.</p>
-        </details>
-      </div>
-    </section>
+      <!-- 3. BARRA DE PAGAMENTO -->
+      <section class="pay-bar" id="pay-bar">
+        <div class="pay-info">
+          <small>Total selecionado</small>
+          <strong id="total-bar">R$ 0,00</strong>
+        </div>
+        <button class="btn-prosseguir" id="btn-prosseguir">Prosseguir</button>
+      </section>
 
-  </main>
+      <!-- 4. COMUNIDADE -->
+      <section class="community-area" id="comunidade">
+        <button class="btn-community" id="btn-community">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Acessar comunidade</span>
+        </button>
+      </section>
 
-  <footer>
-    <p>Raffle7 Plataforma Digital · Todos os direitos reservados</p>
-  </footer>
+      <!-- 5. FAQ -->
+      <section class="faq" id="faq">
+        <div class="faq-head">
+          <h2>Perguntas frequentes</h2>
+          <p class="faq-sub">Tudo o que você precisa saber antes de participar.</p>
+        </div>
 
-  <!-- MODAL PIX -->
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Como funciona o sorteio?</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <p>O sorteio é vinculado ao resultado oficial da Loteria Federal. O número premiado é definido pela combinação do último sorteio vigente com a numeração das cotas, garantindo total transparência e auditoria pública.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Como recebo meus números após o pagamento?</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <p>Assim que o Pix é confirmado, suas cotas são registradas automaticamente e vinculadas ao seu cadastro. Você pode consultá-las a qualquer momento na aba “Meus bilhetes”.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>O pagamento é seguro?</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <p>Sim. Todo o processamento ocorre em ambiente protegido e o pagamento é realizado exclusivamente via Pix, com confirmação bancária imediata e registro no seu histórico de participação.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Existe taxa adicional além do valor da cota?</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <p>Não. O valor exibido na cota é exatamente o valor cobrado no Pix. Não há tarifas escondidas, taxas de adesão ou cobranças recorrentes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Quando o ganhador é anunciado?</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <p>O resultado é divulgado na data indicada na campanha, logo após a apuração oficial da Loteria Federal. O histórico de contemplados permanece disponível para consulta pública.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Como funciona o suporte?</span>
+              <span class="faq-chevron">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <p>Nosso atendimento é estruturado por uma equipe especializada em conformidade e suporte ao participante, garantindo respostas rápidas, seguras e protocoladas em todas as etapas da sua experiência.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Raffle7 Plataforma Digital · Todos os direitos reservados</p>
+    </footer>
+  </div>
+
+  <!-- MODAIS -->
   <div class="modal-overlay" id="modal-pix" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
       <button class="modal-close" id="btn-close-pix" aria-label="Fechar">✕</button>
       <h3 id="modal-pix-title">Pagamento via Pix</h3>
       <p class="modal-sub">Ambiente seguro · Confirmação imediata</p>
-
       <div class="pix-value">
         <small>Valor a pagar</small>
         <strong id="pix-valor">R$ 0,00</strong>
       </div>
-
       <div class="pix-box">
-        <div class="pix-qr" aria-label="QR Code Pix">
-          <span>QR Code</span>
-        </div>
+        <div class="pix-qr" aria-label="QR Code Pix"><span>QR Code</span></div>
         <div class="pix-key-area">
           <small>Chave Pix (CPF/CNPJ/E-mail)</small>
           <div class="pix-key-row">
@@ -239,18 +274,15 @@
           </div>
         </div>
       </div>
-
       <ul class="pix-steps">
         <li>1. Abra o app do seu banco e escolha pagar via Pix.</li>
         <li>2. Escaneie o QR Code ou cole a chave acima.</li>
         <li>3. Após pagar, seus números são liberados automaticamente.</li>
       </ul>
-
       <button class="btn-confirm" id="btn-confirm-pix">Já realizei o pagamento</button>
     </div>
   </div>
 
-  <!-- MODAL COMUNIDADE -->
   <div class="modal-overlay" id="modal-community" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-community-title">
       <button class="modal-close" id="btn-close-community" aria-label="Fechar">✕</button>
@@ -268,6 +300,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=5"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 </html>

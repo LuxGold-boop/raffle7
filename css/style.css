@@ -577,3 +577,158 @@ footer {
     display: none !important;
   }
 }
+
+/* ================= TELA DE CAMPANHAS ================= */
+.campanhas-screen {
+  display: none;
+  padding: 12px 14px 28px;
+  background: #050507;
+  min-height: calc(100vh - 56px - 44px);
+}
+.campanhas-screen.active { display: block; }
+
+/* Quando a tela de campanhas está ativa, esconde o conteúdo principal */
+body.campanhas-open #main-content { display: none; }
+
+/* Barra de filtros */
+.campanhas-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.campanhas-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  background: #111118;
+  border: 1px solid #1b1b26;
+  border-radius: 12px;
+  padding: 4px;
+}
+.cf-btn {
+  flex: 1;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #8b8b9e;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all .2s ease;
+  white-space: nowrap;
+}
+.cf-btn svg { opacity: .8; }
+.cf-btn.active {
+  background: #1a1a24;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #2a2a38;
+}
+.cf-btn.active svg { opacity: 1; color: #22c55e; }
+
+.cf-search {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid #1b1b26;
+  background: #111118;
+  color: #e6e6ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cf-search:hover { background: #181822; }
+
+/* Lista de campanhas */
+.campanhas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.campanha-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #0e0e14;
+  border: 1px solid #1c1c26;
+  border-radius: 14px;
+  position: relative;
+  transition: border-color .2s ease, background .2s ease;
+}
+.campanha-card:hover {
+  border-color: #2c2c3c;
+  background: #12121a;
+}
+
+.campanha-thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #12121a;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.campanha-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.campanha-thumb.empty::after {
+  content: "IMG";
+  color: #3a3a48;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.campanha-body {
+  flex: 1;
+  min-width: 0;
+}
+.campanha-body h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.campanha-body p {
+  font-size: 11.5px;
+  color: #8b8b9e;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Indicador de status ativo */
+.campanha-status {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.campanha-status.ativo {
+  background: rgba(34,197,94,0.14);
+  color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34,197,94,0.3);
+}
