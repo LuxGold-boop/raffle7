@@ -851,3 +851,149 @@ body.campanhas-open #main-content { display: none; }
   color: #22c55e;
   background: rgba(34,197,94,0.08);
 }
+
+/* ================= TELA MEUS BILHETES / NÚMEROS ================= */
+.bilhetes-screen {
+  display: none;
+  padding: 14px 14px 28px;
+  background: #050507;
+  min-height: calc(100vh - 56px - 44px);
+}
+.bilhetes-screen.active { display: block; }
+body.bilhetes-open #main-content { display: none; }
+body.bilhetes-open .campanhas-screen { display: none !important; }
+
+.bilhetes-inner {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Quadro de atenção */
+.alert-box {
+  background: #0e0e14;
+  border: 1px solid #1c1c26;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+.alert-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.alert-icon {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: rgba(245,158,11,0.12);
+  color: #f59e0b;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.alert-head h2 {
+  font-size: 14.5px;
+  color: #fff;
+  font-weight: 700;
+}
+.alert-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.alert-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #b8b8c8;
+}
+.alert-item-icon {
+  display: inline-flex;
+  color: #8b8b9e;
+  flex-shrink: 0;
+}
+.alert-divider {
+  height: 1px;
+  background: #1c1c26;
+  margin: 12px 0;
+}
+.alert-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: #8b8b9e;
+  line-height: 1.45;
+}
+.alert-footer-icon {
+  color: #ef4444;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.alert-footer strong { color: #ef4444; }
+
+/* Consulta */
+.bilhetes-query {
+  background: #0e0e14;
+  border: 1px solid #1c1c26;
+  border-radius: 16px;
+  padding: 26px 18px 22px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.bilhetes-icon {
+  width: 64px; height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.22);
+  color: #22c55e;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.bilhetes-query h1 {
+  font-size: 17px;
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.bilhetes-query p {
+  font-size: 12.5px;
+  color: #8b8b9e;
+  line-height: 1.5;
+  max-width: 320px;
+  margin: 0 auto 18px;
+}
+.btn-buscar {
+  width: 100%;
+  max-width: 300px;
+  height: 44px;
+  margin: 0 auto 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22,163,74,0.3);
+  transition: transform .15s ease;
+}
+.btn-buscar:hover { transform: translateY(-1px); }
+.bilhetes-hint {
+  display: block;
+  font-size: 11px;
+  color: #6e6e80;
+}
+.bilhetes-footer {
+  text-align: center;
+  padding: 14px 0 4px;
+  color: #6a6a7c;
+  font-size: .82rem;
+  letter-spacing: .2px;
+}

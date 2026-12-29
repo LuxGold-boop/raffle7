@@ -157,14 +157,31 @@ overlay.addEventListener('click', fecharDrawer);
 document.querySelectorAll('.drawer-item').forEach(item => item.addEventListener('click', fecharDrawer));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharDrawer(); });
 
-// ================= ABAS PRINCIPAIS + CAMPANHAS =================
+// ================= TELAS / ABAS =================
 const tabCampanhas = document.getElementById('tab-campanhas');
 const tabBilhetes = document.getElementById('tab-bilhetes');
 const campanhasScreen = document.getElementById('campanhas-screen');
+const bilhetesScreen = document.getElementById('bilhetes-screen');
+
+function abrirCampanhaTV() {
+  // Mostra o conteúdo principal (campanha da TV), esconde campanhas e bilhetes
+  campanhasScreen.classList.remove('active');
+  bilhetesScreen.classList.remove('active');
+  document.body.classList.remove('campanhas-open');
+  document.body.classList.remove('bilhetes-open');
+
+  // Nenhuma aba fica destacada (ou você pode preferir manter "Meus bilhetes" ativo)
+  tabCampanhas.classList.remove('active');
+  tabBilhetes.classList.remove('active');
+}
 
 function abrirCampanhas() {
+  bilhetesScreen.classList.remove('active');
+  document.body.classList.remove('bilhetes-open');
+
   campanhasScreen.classList.add('active');
   document.body.classList.add('campanhas-open');
+
   tabCampanhas.classList.add('active');
   tabBilhetes.classList.remove('active');
 }
@@ -172,15 +189,19 @@ function abrirCampanhas() {
 function abrirBilhetes() {
   campanhasScreen.classList.remove('active');
   document.body.classList.remove('campanhas-open');
-  tabCampanhas.classList.remove('active');
+
+  bilhetesScreen.classList.add('active');
+  document.body.classList.add('bilhetes-open');
+
   tabBilhetes.classList.add('active');
+  tabCampanhas.classList.remove('active');
 }
 
 tabCampanhas.addEventListener('click', abrirCampanhas);
 tabBilhetes.addEventListener('click', abrirBilhetes);
 
-// REGRA PRINCIPAL: ao carregar o site, abre a campanha da TV (Meus bilhetes / conteúdo principal)
-abrirBilhetes();
+// REGRA PRINCIPAL: ao carregar o site, abre direto a campanha da TV Smart
+abrirCampanhaTV();
 
 // Filtros (Ativos / Concluídos / Em breve)
 const panes = {
@@ -209,21 +230,22 @@ if (drawerSorteios) {
     abrirCampanhas();
   });
 }
+
 const drawerInicio = document.getElementById('drawer-inicio');
 if (drawerInicio) {
   drawerInicio.addEventListener('click', (e) => {
     e.preventDefault();
     fecharDrawer();
-    abrirBilhetes();
+    abrirCampanhaTV();
   });
 }
+
 const drawerMeusNumeros = document.getElementById('drawer-meus-numeros');
 if (drawerMeusNumeros) {
   drawerMeusNumeros.addEventListener('click', (e) => {
     e.preventDefault();
     fecharDrawer();
     abrirBilhetes();
-    document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
   });
 }
 
@@ -243,7 +265,15 @@ if (btnVerAtivas) {
 const campanhaTvCard = document.getElementById('campanha-tv-card');
 if (campanhaTvCard) {
   campanhaTvCard.addEventListener('click', () => {
-    abrirBilhetes();
+    abrirCampanhaTV();
+  });
+}
+
+// Botão "Buscar minhas compras" na tela Meus bilhetes
+const btnBuscarCompras = document.getElementById('btn-buscar-compras');
+if (btnBuscarCompras) {
+  btnBuscarCompras.addEventListener('click', () => {
+    alert('Em breve: consulta de compras por CPF/e-mail/telefone.');
   });
 }
 
@@ -400,6 +430,6 @@ modalCommunity.addEventListener('click', e => {
 });
 btnGoNumbers.addEventListener('click', () => {
   fecharModalCommunity();
-  abrirBilhetes();
+  abrirCampanhaTV();
   document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
 });
