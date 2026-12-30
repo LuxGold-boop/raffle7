@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 
@@ -19,11 +19,11 @@
       </svg>
     </button>
 
-    <button type="button" class="mobile-logo" id="topbar-logo" aria-label="Raffle7">
+    <a href="#" class="mobile-logo" id="topbar-logo" aria-label="Raffle7">
       <img src="images/logo.png" alt="Logo Raffle7" class="logo-img"
            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
       <span class="logo-text" style="display:none;">RAFFLE<span>7</span></span>
-    </button>
+    </a>
 
     <a href="#" class="support-link" id="topbar-suporte" aria-label="Suporte">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -148,12 +148,12 @@
         <button class="btn-ver-ativas" id="btn-ver-ativas">Ver campanhas ativas ›</button>
       </div>
     </div>
-
-    <!-- Rodapé institucional DENTRO da tela de Sorteios, no final natural do conteúdo -->
-    <footer class="campanhas-footer">
-      <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-    </footer>
   </section>
+
+  <!-- Rodapé da tela de campanhas (fora do section para ficar sempre no final) -->
+  <footer class="campanhas-footer">
+    <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+  </footer>
 
   <!-- ================= TELA MEUS BILHETES ================= -->
   <section class="bilhetes-screen" id="bilhetes-screen">
@@ -883,6 +883,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=22"></script>
+  <script src="js/script.js?v=20"></script>
 </body>
 </html>
