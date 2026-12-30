@@ -3,7 +3,32 @@ const TOTAL_NUMEROS = 5000;
 const POR_PAGINA = 100;
 const VALOR_NUMERO = 0.48;
 
-const numerosVendidos = [3, 17, 42, 77, 120, 350, 999, 1500, 4321];
+// Lista ampliada de números já comprados (em vermelho)
+const numerosVendidos = [
+  3, 7, 12, 17, 21, 28, 33, 42, 45, 51,
+  56, 63, 67, 74, 77, 81, 88, 92, 95, 99,
+  104, 110, 118, 120, 127, 134, 141, 150, 158, 165,
+  173, 180, 189, 197, 205, 214, 222, 231, 240, 250,
+  263, 271, 280, 290, 301, 312, 324, 335, 346, 350,
+  362, 374, 386, 398, 410, 422, 435, 447, 460, 472,
+  485, 498, 512, 527, 541, 555, 570, 585, 601, 618,
+  635, 652, 670, 688, 707, 726, 745, 765, 785, 806,
+  828, 850, 873, 896, 920, 945, 970, 995, 1020, 1045,
+  1070, 1095, 1120, 1145, 1170, 1195, 1220, 1245, 1270, 1295,
+  1320, 1345, 1370, 1395, 1420, 1445, 1470, 1495, 1500, 1520,
+  1550, 1580, 1610, 1640, 1670, 1700, 1730, 1760, 1790, 1820,
+  1850, 1880, 1910, 1940, 1970, 2000, 2030, 2060, 2090, 2120,
+  2150, 2180, 2210, 2240, 2270, 2300, 2330, 2360, 2390, 2420,
+  2450, 2480, 2510, 2540, 2570, 2600, 2630, 2660, 2690, 2720,
+  2750, 2780, 2810, 2840, 2870, 2900, 2930, 2960, 2990, 3020,
+  3050, 3080, 3110, 3140, 3170, 3200, 3230, 3260, 3290, 3320,
+  3350, 3380, 3410, 3440, 3470, 3500, 3530, 3560, 3590, 3620,
+  3650, 3680, 3710, 3740, 3770, 3800, 3830, 3860, 3890, 3920,
+  3950, 3980, 4010, 4040, 4070, 4100, 4130, 4160, 4190, 4220,
+  4250, 4280, 4321, 4350, 4380, 4410, 4440, 4470, 4500, 4530,
+  4560, 4590, 4620, 4650, 4680, 4710, 4740, 4770, 4800, 4830,
+  4860, 4890, 4920, 4950, 4980
+];
 
 let paginaAtual = 1;
 let selecionados = [];
@@ -43,6 +68,7 @@ function toggleNumero(numero, elemento) {
     elemento.classList.add('selected');
   }
   atualizarTotal();
+  atualizarEstadoComunidade();
 }
 
 function atualizarTotal() {
@@ -52,7 +78,7 @@ function atualizarTotal() {
   });
 }
 
-// ================= PAGINAÇÃO =================
+// ================= PAGINAÇÃO (apenas setas) =================
 function renderizarPaginacao() {
   pagination.innerHTML = '';
   const totalPaginas = Math.ceil(TOTAL_NUMEROS / POR_PAGINA);
@@ -62,44 +88,14 @@ function renderizarPaginacao() {
   prev.innerHTML = '‹';
   prev.disabled = paginaAtual === 1;
   prev.addEventListener('click', () => irParaPagina(paginaAtual - 1));
-  pagination.appendChild(prev);
-
-  let paginas = [];
-  if (paginaAtual <= 3) {
-    paginas = [1, 2, 3, 4, 5];
-  } else if (paginaAtual >= totalPaginas - 2) {
-    paginas = [totalPaginas - 4, totalPaginas - 3, totalPaginas - 2, totalPaginas - 1, totalPaginas];
-  } else {
-    paginas = [paginaAtual - 2, paginaAtual - 1, paginaAtual, paginaAtual + 1, paginaAtual + 2];
-  }
-
-  paginas.forEach(p => {
-    if (p < 1 || p > totalPaginas) return;
-    const b = document.createElement('button');
-    b.className = 'page-btn' + (p === paginaAtual ? ' active' : '');
-    b.textContent = p;
-    b.addEventListener('click', () => irParaPagina(p));
-    pagination.appendChild(b);
-  });
-
-  if (paginaAtual < totalPaginas - 2) {
-    const dots = document.createElement('span');
-    dots.className = 'page-dots';
-    dots.textContent = '…';
-    pagination.appendChild(dots);
-
-    const last = document.createElement('button');
-    last.className = 'page-btn';
-    last.textContent = totalPaginas;
-    last.addEventListener('click', () => irParaPagina(totalPaginas));
-    pagination.appendChild(last);
-  }
 
   const next = document.createElement('button');
   next.className = 'page-btn arrow-next';
   next.innerHTML = '›';
   next.disabled = paginaAtual === totalPaginas;
   next.addEventListener('click', () => irParaPagina(paginaAtual + 1));
+
+  pagination.appendChild(prev);
   pagination.appendChild(next);
 }
 
@@ -114,9 +110,50 @@ function irParaPagina(p) {
 renderizarPagina();
 atualizarTotal();
 
-// ================= COUNTDOWN (7 DIAS) =================
+// ================= FERRAMENTAS DE BUSCA / CASA =================
+const btnHomePage = document.getElementById('btn-home-page');
+if (btnHomePage) {
+  btnHomePage.addEventListener('click', () => {
+    irParaPagina(1);
+  });
+}
+
+const btnSearchNumber = document.getElementById('btn-search-number');
+const numberSearchBox = document.getElementById('number-search');
+const inputSearchNumber = document.getElementById('input-search-number');
+const btnGoSearch = document.getElementById('btn-go-search');
+
+if (btnSearchNumber && numberSearchBox) {
+  btnSearchNumber.addEventListener('click', () => {
+    numberSearchBox.classList.toggle('open');
+    if (numberSearchBox.classList.contains('open') && inputSearchNumber) {
+      inputSearchNumber.focus();
+    }
+  });
+}
+
+if (btnGoSearch && inputSearchNumber) {
+  const buscarNumero = () => {
+    const n = parseInt(inputSearchNumber.value, 10);
+    if (!n || n < 1 || n > TOTAL_NUMEROS) {
+      alert('Informe um número entre 1 e ' + TOTAL_NUMEROS + '.');
+      return;
+    }
+    const paginaDestino = Math.ceil(n / POR_PAGINA);
+    irParaPagina(paginaDestino);
+    numberSearchBox.classList.remove('open');
+    inputSearchNumber.value = '';
+  };
+
+  btnGoSearch.addEventListener('click', buscarNumero);
+  inputSearchNumber.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') buscarNumero();
+  });
+}
+
+// ================= COUNTDOWN (17 DIAS) =================
 const target = new Date();
-target.setDate(target.getDate() + 7);
+target.setDate(target.getDate() + 17);
 
 function atualizarCountdown() {
   const agora = new Date();
@@ -910,15 +947,31 @@ if (btnConfirmPix) {
   });
 }
 
-// ================= MODAL COMUNIDADE =================
+// ================= COMUNIDADE (desbloqueia após selecionar) =================
 const modalCommunity = document.getElementById('modal-community');
 const btnCommunity = document.getElementById('btn-community');
 const btnCloseCommunity = document.getElementById('btn-close-community');
 const btnGoNumbers = document.getElementById('btn-go-numbers');
+const communityLabel = document.getElementById('community-label');
+let comunidadeLiberada = false;
+
+function atualizarEstadoComunidade() {
+  if (!btnCommunity) return;
+  if (selecionados.length > 0 && !comunidadeLiberada) {
+    comunidadeLiberada = true;
+    btnCommunity.classList.remove('locked');
+    btnCommunity.classList.add('unlocked');
+    if (communityLabel) communityLabel.textContent = 'Acessar comunidade';
+  }
+}
 
 btnCommunity.addEventListener('click', () => {
-  modalCommunity.classList.add('open');
-  modalCommunity.setAttribute('aria-hidden', 'false');
+  if (selecionados.length === 0 && !comunidadeLiberada) {
+    modalCommunity.classList.add('open');
+    modalCommunity.setAttribute('aria-hidden', 'false');
+  } else {
+    alert('Comunidade liberada! Acesso exclusivo para membros ativos.');
+  }
 });
 
 function fecharModalCommunity() {
