@@ -852,6 +852,7 @@ body.campanhas-open #main-content { display: none; }
 }
 .campanha-date-badge svg { opacity: .85; }
 
+/* Paginação de Concluídos — setas ‹ › (mesma classe usada em Ganhadores) */
 .concluidos-pagination {
   display: flex;
   align-items: center;
@@ -859,6 +860,18 @@ body.campanhas-open #main-content { display: none; }
   gap: 6px;
   margin-top: 16px;
 }
+
+/* Paginação da tela de Ganhadores — idêntica à de Concluídos */
+#ganhadores-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+/* Campo de busca da tela de Ganhadores */
+#ganhadores-search.open { display: flex; }
 
 /* ================= EM BREVE ================= */
 .embreve-box {
@@ -1149,20 +1162,6 @@ body.ganhadores-open .bilhetes-screen { display: none !important; }
   border-radius: 999px;
   white-space: nowrap;
 }
-
-/* Paginação da tela de ganhadores — herda .pagination-bar,
-   .pagination, .pagination-tools e .tool-btn do bloco de números */
-#ganhadores-pagination {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 0;
-  overflow: hidden;
-  padding-bottom: 0;
-}
-
-/* Campo de busca da tela de ganhadores (herda .number-search) */
-#ganhadores-search.open { display: flex; }
 
 /* ================= ARTIGOS ================= */
 .artigos-screen {
