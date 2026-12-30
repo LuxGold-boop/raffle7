@@ -923,6 +923,7 @@ function renderGanhadores() {
     list.appendChild(card);
   });
 
+  // Paginação idêntica à de Concluídos: apenas setas ‹ e ›, sem números
   const totalPaginas = 2;
 
   const prev = document.createElement('button');
@@ -931,15 +932,6 @@ function renderGanhadores() {
   prev.disabled = paginaGanhadores === 1;
   prev.addEventListener('click', () => irParaGanhadores(paginaGanhadores - 1));
   pag.appendChild(prev);
-
-  for (let p = 1; p <= totalPaginas; p++) {
-    const b = document.createElement('button');
-    b.className = 'page-btn';
-    b.textContent = p;
-    if (p === paginaGanhadores) b.classList.add('active');
-    b.addEventListener('click', () => irParaGanhadores(p));
-    pag.appendChild(b);
-  }
 
   const next = document.createElement('button');
   next.className = 'page-btn arrow-next';
