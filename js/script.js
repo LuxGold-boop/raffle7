@@ -32,6 +32,7 @@ const numerosVendidos = [
 
 let paginaAtual = 1;
 let selecionados = [];
+let numeroBuscado = null;
 
 const grid = document.getElementById('numbers-grid');
 const pagination = document.getElementById('pagination');
@@ -57,6 +58,10 @@ function renderizarPagina() {
     grid.appendChild(div);
   }
   renderizarPaginacao();
+
+  if (numeroBuscado !== null) {
+    destacarNumero(numeroBuscado);
+  }
 }
 
 function toggleNumero(numero, elemento) {
@@ -87,24 +92,36 @@ function renderizarPaginacao() {
   prev.className = 'page-btn arrow-prev';
   prev.innerHTML = '‹';
   prev.disabled = paginaAtual === 1;
-  prev.addEventListener('click', () => irParaPagina(paginaAtual - 1));
+  prev.addEventListener('click', () => irParaPagina(paginaAtual - 1, false));
 
   const next = document.createElement('button');
   next.className = 'page-btn arrow-next';
   next.innerHTML = '›';
   next.disabled = paginaAtual === totalPaginas;
-  next.addEventListener('click', () => irParaPagina(paginaAtual + 1));
+  next.addEventListener('click', () => irParaPagina(paginaAtual + 1, false));
 
   pagination.appendChild(prev);
   pagination.appendChild(next);
 }
 
-function irParaPagina(p) {
+function irParaPagina(p, scroll = false) {
   const totalPaginas = Math.ceil(TOTAL_NUMEROS / POR_PAGINA);
   if (p < 1 || p > totalPaginas) return;
   paginaAtual = p;
   renderizarPagina();
-  document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
+  if (scroll) {
+    document.getElementById('numeros').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function destacarNumero(numero) {
+  const elementos = document.querySelectorAll('.num');
+  elementos.forEach(el => {
+    el.classList.remove('searched');
+    if (parseInt(el.textContent, 10) === numero) {
+      el.classList.add('searched');
+    }
+  });
 }
 
 renderizarPagina();
@@ -114,7 +131,8 @@ atualizarTotal();
 const btnHomePage = document.getElementById('btn-home-page');
 if (btnHomePage) {
   btnHomePage.addEventListener('click', () => {
-    irParaPagina(1);
+    numeroBuscado = null;
+    irParaPagina(1, false);
   });
 }
 
@@ -139,8 +157,9 @@ if (btnGoSearch && inputSearchNumber) {
       alert('Informe um número entre 1 e ' + TOTAL_NUMEROS + '.');
       return;
     }
+    numeroBuscado = n;
     const paginaDestino = Math.ceil(n / POR_PAGINA);
-    irParaPagina(paginaDestino);
+    irParaPagina(paginaDestino, false);
     numberSearchBox.classList.remove('open');
     inputSearchNumber.value = '';
   };
@@ -151,9 +170,23 @@ if (btnGoSearch && inputSearchNumber) {
   });
 }
 
-// ================= COUNTDOWN (17 DIAS) =================
-const target = new Date();
-target.setDate(target.getDate() + 17);
+// ================= COUNTDOWN (17 DIAS PERSISTENTE) =================
+const COUNTDOWN_KEY = 'raffle7_countdown_target';
+let target;
+
+try {
+  const salvo = localStorage.getItem(COUNTDOWN_KEY);
+  if (salvo && !isNaN(Number(salvo))) {
+    target = new Date(Number(salvo));
+  } else {
+    target = new Date();
+    target.setDate(target.getDate() + 17);
+    localStorage.setItem(COUNTDOWN_KEY, target.getTime().toString());
+  }
+} catch (_) {
+  target = new Date();
+  target.setDate(target.getDate() + 17);
+}
 
 function atualizarCountdown() {
   const agora = new Date();
@@ -352,6 +385,14 @@ if (topbarSuporte) {
   topbarSuporte.addEventListener('click', (e) => {
     e.preventDefault();
     abrirSuporte();
+  });
+}
+
+const topbarLogo = document.getElementById('topbar-logo');
+if (topbarLogo) {
+  topbarLogo.addEventListener('click', (e) => {
+    e.preventDefault();
+    abrirCampanhaTV();
   });
 }
 
@@ -873,7 +914,7 @@ function irParaGanhadores(p) {
 
 renderGanhadores();
 
-// ================= MODAL PIX (ATUALIZADO) =================
+// ================= MODAL PIX =================
 const CHAVE_PIX = '70a43b8d-9000-43e2-9d66-a64d1acda177';
 
 const modalPix = document.getElementById('modal-pix');
@@ -947,7 +988,7 @@ if (btnConfirmPix) {
   });
 }
 
-// ================= COMUNIDADE (desbloqueia após selecionar) =================
+// ================= COMUNIDADE =================
 const modalCommunity = document.getElementById('modal-community');
 const btnCommunity = document.getElementById('btn-community');
 const btnCloseCommunity = document.getElementById('btn-close-community');
