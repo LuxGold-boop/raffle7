@@ -21,6 +21,7 @@ html, body {
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
 }
 
 /* ============ TOPBAR ============ */
@@ -677,14 +678,15 @@ footer {
 /* ================= TELA DE CAMPANHAS ================= */
 .campanhas-screen {
   display: none;
-  padding: 12px 14px 0; /* padding-bottom 0 para o footer colar na base */
+  padding: 12px 14px 0;
   background: #050507;
-  min-height: calc(100vh - 56px - 44px);
-  /* Layout em coluna para empurrar o footer para o final */
+  /* 100dvh lida com a barra de endereço do mobile (dynamic viewport height) */
+  min-height: calc(100dvh - 56px - 44px);
   flex-direction: column;
 }
 .campanhas-screen.active {
-  display: flex; /* flex para o footer ir para o rodapé real */
+  display: flex;
+  flex: 1;
 }
 body.campanhas-open #main-content { display: none; }
 
@@ -861,8 +863,6 @@ body.campanhas-open #main-content { display: none; }
   gap: 6px;
   margin-top: 16px;
 }
-/* Os botões agora usam .page-btn.arrow-prev / .page-btn.arrow-next,
-   herdando o mesmo visual da paginação do grid de números. */
 
 /* ================= EM BREVE ================= */
 .embreve-box {
@@ -921,7 +921,7 @@ body.campanhas-open #main-content { display: none; }
 /* ================= RODAPÉ DAS CAMPANHAS ================= */
 .campanhas-footer {
   text-align: center;
-  padding: 14px 0 24px;
+  padding: 14px 0 calc(24px + env(safe-area-inset-bottom, 0px));
   color: #6a6a7c;
   font-size: .82rem;
   letter-spacing: .2px;
@@ -934,7 +934,7 @@ body.campanhas-open #main-content { display: none; }
   display: none;
   padding: 14px 14px 28px;
   background: #050507;
-  min-height: calc(100vh - 56px - 44px);
+  min-height: calc(100dvh - 56px - 44px);
 }
 .bilhetes-screen.active { display: block; }
 body.bilhetes-open #main-content { display: none; }
@@ -1071,7 +1071,7 @@ body.bilhetes-open .campanhas-screen { display: none !important; }
   display: none;
   padding: 14px 14px 28px;
   background: #050507;
-  min-height: calc(100vh - 56px - 44px);
+  min-height: calc(100dvh - 56px - 44px);
 }
 .ganhadores-screen.active { display: block; }
 body.ganhadores-open #main-content { display: none; }
@@ -1159,7 +1159,7 @@ body.ganhadores-open .bilhetes-screen { display: none !important; }
   display: none;
   padding: 14px 14px 28px;
   background: #050507;
-  min-height: calc(100vh - 56px - 44px);
+  min-height: calc(100dvh - 56px - 44px);
 }
 .artigos-screen.active { display: block; }
 body.artigos-open #main-content { display: none; }
@@ -1175,7 +1175,7 @@ body.artigos-open .suporte-screen { display: none !important; }
   display: none;
   padding: 14px 14px 28px;
   background: #050507;
-  min-height: calc(100vh - 56px - 44px);
+  min-height: calc(100dvh - 56px - 44px);
 }
 .suporte-screen.active { display: block; }
 body.suporte-open #main-content { display: none; }
@@ -1320,7 +1320,7 @@ body.suporte-open .artigos-screen { display: none !important; }
   display: none;
   padding: 14px 14px 28px;
   background: #050507;
-  min-height: calc(100vh - 56px - 44px);
+  min-height: calc(100dvh - 56px - 44px);
 }
 .cadastro-screen.active { display: block; }
 body.cadastro-open #main-content { display: none; }
@@ -1521,7 +1521,7 @@ body.cadastro-open .suporte-screen { display: none !important; }
   display: none;
   padding: 14px 14px 28px;
   background: #050507;
-  min-height: calc(100vh - 56px - 44px);
+  min-height: calc(100dvh - 56px - 44px);
 }
 .recuperar-screen.active { display: block; }
 body.recuperar-open #main-content { display: none; }
