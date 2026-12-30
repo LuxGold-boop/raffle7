@@ -638,7 +638,6 @@ if (cadastroForm) {
   });
 }
 
-// Atualiza o drawer ao carregar a página
 atualizarDrawerUsuario();
 
 // ================= MODAL DE LOGIN =================

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 
@@ -19,11 +19,11 @@
       </svg>
     </button>
 
-    <a href="#" class="mobile-logo" id="topbar-logo" aria-label="Raffle7">
+    <button type="button" class="mobile-logo" id="topbar-logo" aria-label="Raffle7">
       <img src="images/logo.png" alt="Logo Raffle7" class="logo-img"
            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
       <span class="logo-text" style="display:none;">RAFFLE<span>7</span></span>
-    </a>
+    </button>
 
     <a href="#" class="support-link" id="topbar-suporte" aria-label="Suporte">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -150,8 +150,8 @@
     </div>
   </section>
 
-  <!-- Rodapé da tela de campanhas (fora do section para ficar sempre no final) -->
-  <footer class="campanhas-footer">
+  <!-- Rodapé institucional fixo no final da tela (cobre campanhas, bilhetes, ganhadores, artigos, suporte, cadastro, recuperação e campanha) -->
+  <footer class="site-footer" id="site-footer">
     <p>2026 Raffle Transactions © Todos os direitos reservados</p>
   </footer>
 
@@ -218,10 +218,6 @@
 
         <small class="bilhetes-hint">Use os dados informados no momento da compra.</small>
       </div>
-
-      <footer class="bilhetes-footer">
-        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-      </footer>
     </div>
   </section>
 
@@ -234,10 +230,6 @@
 
     <div class="ganhadores-list" id="ganhadores-list"></div>
     <div class="concluidos-pagination" id="ganhadores-pagination"></div>
-
-    <footer class="bilhetes-footer">
-      <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-    </footer>
   </section>
 
   <!-- ================= TELA DE ARTIGOS ================= -->
@@ -255,10 +247,6 @@
         <h1>Ainda não há artigos</h1>
         <p>As novidades, histórias e conteúdos do site serão publicados aqui. Volte em breve para conferir as próximas publicações.</p>
       </div>
-
-      <footer class="bilhetes-footer">
-        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-      </footer>
     </div>
   </section>
 
@@ -340,10 +328,6 @@
           Enviar mensagem
         </button>
       </form>
-
-      <footer class="bilhetes-footer">
-        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-      </footer>
     </div>
   </section>
 
@@ -539,10 +523,6 @@
           Criar minha conta
         </button>
       </form>
-
-      <footer class="bilhetes-footer">
-        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-      </footer>
     </div>
   </section>
 
@@ -594,10 +574,6 @@
           Enviar mensagem
         </button>
       </div>
-
-      <footer class="bilhetes-footer">
-        <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-      </footer>
     </div>
   </section>
 
@@ -759,10 +735,6 @@
         </div>
       </section>
     </main>
-
-    <footer>
-      <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-    </footer>
   </div>
 
   <!-- ================= MODAL ENTRAR ================= -->
@@ -883,6 +855,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=20"></script>
+  <script src="js/script.js?v=21"></script>
 </body>
 </html>
