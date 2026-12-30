@@ -1608,3 +1608,17 @@ body.recuperar-open .cadastro-screen { display: none !important; }
 .pix-wait-icon { color: #22c55e; flex-shrink: 0; margin-top: 1px; }
 .pix-wait p { font-size: 12px; color: #c8f2d8; line-height: 1.5; }
 .pix-wait strong { color: #fff; }
+
+/* Rodapé da tela de campanhas */
+.campanhas-footer {
+  display: none;
+  text-align: center;
+  padding: 14px 0 24px;
+  color: #6a6a7c;
+  font-size: .82rem;
+  letter-spacing: .2px;
+  background: #050507;
+}
+body.campanhas-open .campanhas-footer {
+  display: block;
+}
