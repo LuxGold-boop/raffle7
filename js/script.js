@@ -72,6 +72,9 @@ function toggleNumero(numero, elemento) {
     selecionados.push(numero);
     elemento.classList.add('selected');
   }
+  if (elemento.classList.contains('searched')) {
+    elemento.classList.remove('searched');
+  }
   atualizarTotal();
   atualizarEstadoComunidade();
 }
@@ -166,7 +169,10 @@ if (btnGoSearch && inputSearchNumber) {
 
   btnGoSearch.addEventListener('click', buscarNumero);
   inputSearchNumber.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') buscarNumero();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      buscarNumero();
+    }
   });
 }
 
@@ -994,25 +1000,18 @@ const btnCommunity = document.getElementById('btn-community');
 const btnCloseCommunity = document.getElementById('btn-close-community');
 const btnGoNumbers = document.getElementById('btn-go-numbers');
 const communityLabel = document.getElementById('community-label');
-let comunidadeLiberada = false;
 
 function atualizarEstadoComunidade() {
+  // Comunidade permanece sempre bloqueada até a confirmação do Pix (implementada depois).
   if (!btnCommunity) return;
-  if (selecionados.length > 0 && !comunidadeLiberada) {
-    comunidadeLiberada = true;
-    btnCommunity.classList.remove('locked');
-    btnCommunity.classList.add('unlocked');
-    if (communityLabel) communityLabel.textContent = 'Acessar comunidade';
-  }
+  btnCommunity.classList.add('locked');
+  btnCommunity.classList.remove('unlocked');
+  if (communityLabel) communityLabel.textContent = 'Acessar comunidade';
 }
 
 btnCommunity.addEventListener('click', () => {
-  if (selecionados.length === 0 && !comunidadeLiberada) {
-    modalCommunity.classList.add('open');
-    modalCommunity.setAttribute('aria-hidden', 'false');
-  } else {
-    alert('Comunidade liberada! Acesso exclusivo para membros ativos.');
-  }
+  modalCommunity.classList.add('open');
+  modalCommunity.setAttribute('aria-hidden', 'false');
 });
 
 function fecharModalCommunity() {
