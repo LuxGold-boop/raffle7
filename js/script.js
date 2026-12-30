@@ -943,8 +943,17 @@ function renderGanhadores() {
 
 function irParaGanhadores(p) {
   if (p < 1 || p > 2) return;
+
+  // Preserva a posição de rolagem para não "pular" para o topo ao trocar de página
+  const scrollY = window.scrollY || document.documentElement.scrollTop;
+
   paginaGanhadores = p;
   renderGanhadores();
+
+  // Restaura a rolagem logo após a re-renderização
+  requestAnimationFrame(() => {
+    window.scrollTo(0, scrollY);
+  });
 }
 
 // Ferramentas (home + busca) da tela de ganhadores
