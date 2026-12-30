@@ -76,8 +76,6 @@ function toggleNumero(numero, elemento) {
     elemento.classList.remove('searched');
   }
   atualizarTotal();
-  // Não chamamos mais atualizarEstadoComunidade() aqui para não forçar
-  // o bloqueio da comunidade a cada clique em número.
 }
 
 function atualizarTotal() {
@@ -317,7 +315,7 @@ abrirCampanhaTV();
 const panes = {
   ativos: document.getElementById('pane-ativos'),
   concluidos: document.getElementById('pane-concluidos'),
-  embreve: document.getElementById('pane-embreve')
+  embreve: document.getElementById('pane-em-breve')
 };
 
 document.querySelectorAll('.cf-btn').forEach(btn => {
@@ -737,28 +735,29 @@ if (btnRecuperarSuporte) {
 }
 
 // ================= CAMPANHAS CONCLUÍDAS =================
-// Datas redistribuídas: mínimo 1 por mês, no máximo 2 por mês nos valores mais baixos.
+// Datas em 2026, no máximo 2 por mês, bem distribuídas.
+// Ordem decrescente (mais recentes primeiro).
 const concluidasPagina1 = [
-  { nome: 'Geladeira Frost Free 375L', desc: 'Geladeira Frost Free ou R$ 4.200', data: '27/07' },
-  { nome: 'Fogão 5 Bocas Inox', desc: 'Fogão 5 Bocas ou R$ 2.800', data: '22/06' },
-  { nome: 'Máquina de Lavar 13kg', desc: 'Lava e Seca 13kg ou R$ 3.500', data: '18/05' },
-  { nome: 'Honda Titan 160 2026', desc: 'Titan 160 2026 ou R$ 18.000', data: '15/04' },
-  { nome: 'Honda Sahara 300', desc: 'Sahara 300 ou R$ 26.000', data: '11/03' },
-  { nome: 'Honda XRE 300', desc: 'XRE 300 ou R$ 28.000', data: '08/02' },
-  { nome: 'Micro-ondas 32L Inox', desc: 'Micro-ondas 32L ou R$ 1.200', data: '04/01' },
-  { nome: 'Ar-condicionado Split 12.000', desc: 'Split 12.000 BTUs ou R$ 2.900', data: '01/12' },
-  { nome: 'Smart TV 65" QLED', desc: 'Smart TV 65" ou R$ 6.500', data: '27/11' },
-  { nome: 'Notebook Core i7 16GB', desc: 'Notebook i7 ou R$ 7.800', data: '23/10' }
+  { nome: 'Geladeira Frost Free 375L', desc: 'Geladeira Frost Free ou R$ 4.200', data: '28/12/2026' },
+  { nome: 'Fogão 5 Bocas Inox', desc: 'Fogão 5 Bocas ou R$ 2.800', data: '14/12/2026' },
+  { nome: 'Máquina de Lavar 13kg', desc: 'Lava e Seca 13kg ou R$ 3.500', data: '23/11/2026' },
+  { nome: 'Honda Titan 160 2026', desc: 'Titan 160 2026 ou R$ 18.000', data: '09/11/2026' },
+  { nome: 'Honda Sahara 300', desc: 'Sahara 300 ou R$ 26.000', data: '19/10/2026' },
+  { nome: 'Honda XRE 300', desc: 'XRE 300 ou R$ 28.000', data: '05/10/2026' },
+  { nome: 'Micro-ondas 32L Inox', desc: 'Micro-ondas 32L ou R$ 1.200', data: '21/09/2026' },
+  { nome: 'Ar-condicionado Split 12.000', desc: 'Split 12.000 BTUs ou R$ 2.900', data: '07/09/2026' },
+  { nome: 'Smart TV 65" QLED', desc: 'Smart TV 65" ou R$ 6.500', data: '17/08/2026' },
+  { nome: 'Notebook Core i7 16GB', desc: 'Notebook i7 ou R$ 7.800', data: '03/08/2026' }
 ];
 
 const concluidasPagina2 = [
-  { nome: 'Air Fryer 5L Digital', desc: 'Air Fryer 5L ou R$ 600', data: '19/09' },
-  { nome: 'Robô Aspirador Wi-Fi', desc: 'Robô Aspirador ou R$ 1.900', data: '15/08' },
-  { nome: 'Cafeteira Expresso', desc: 'Cafeteira Expresso ou R$ 1.100', data: '11/07' },
-  { nome: 'Console PlayStation 5', desc: 'PS5 ou R$ 4.500', data: '07/06' },
-  { nome: 'iPhone 16 128GB', desc: 'iPhone 16 ou R$ 7.200', data: '03/05' },
-  { nome: 'Bicicleta MTB Aro 29', desc: 'Bicicleta MTB ou R$ 2.400', data: '30/04' },
-  { nome: 'Kit Painel Solar Residencial', desc: 'Painel Solar ou R$ 9.500', data: '26/03' }
+  { nome: 'Air Fryer 5L Digital', desc: 'Air Fryer 5L ou R$ 600', data: '20/07/2026' },
+  { nome: 'Robô Aspirador Wi-Fi', desc: 'Robô Aspirador ou R$ 1.900', data: '06/07/2026' },
+  { nome: 'Cafeteira Expresso', desc: 'Cafeteira Expresso ou R$ 1.100', data: '15/06/2026' },
+  { nome: 'Console PlayStation 5', desc: 'PS5 ou R$ 4.500', data: '01/06/2026' },
+  { nome: 'iPhone 16 128GB', desc: 'iPhone 16 ou R$ 7.200', data: '18/05/2026' },
+  { nome: 'Bicicleta MTB Aro 29', desc: 'Bicicleta MTB ou R$ 2.400', data: '04/05/2026' },
+  { nome: 'Kit Painel Solar Residencial', desc: 'Painel Solar ou R$ 9.500', data: '13/04/2026' }
 ];
 
 let paginaConcluidos = 1;
@@ -849,30 +848,33 @@ if (btnConcluidosSearch) {
 renderConcluidos();
 
 // ================= GANHADORES =================
+// Imagens: images/up1.png (geladeira / Carlos Eduardo), up2.png, ...
+// Datas em 2026, no máximo 2 por mês, bem distribuídas.
 const ganhadoresPagina1 = [
-  { ganhador: 'Carlos Eduardo Silva', campanha: 'Geladeira Frost Free 375L', numero: '0.487', data: '27/07/2026' },
-  { ganhador: 'Fernanda Oliveira', campanha: 'Fogão 5 Bocas Inox', numero: '2.314', data: '22/06/2026' },
-  { ganhador: 'Ricardo Almeida', campanha: 'Máquina de Lavar 13kg', numero: '3.902', data: '18/05/2026' },
-  { ganhador: 'Juliana Costa', campanha: 'Honda Titan 160 2026', numero: '1.245', data: '15/04/2026' },
-  { ganhador: 'Marcos Vinícius Rocha', campanha: 'Honda Sahara 300', numero: '4.008', data: '11/03/2026' },
-  { ganhador: 'Patrícia Mendes', campanha: 'Honda XRE 300', numero: '2.777', data: '08/02/2026' },
-  { ganhador: 'Bruno Henrique Souza', campanha: 'Micro-ondas 32L Inox', numero: '0.112', data: '04/01/2026' },
-  { ganhador: 'Camila Ferreira', campanha: 'Ar-condicionado Split 12.000', numero: '3.540', data: '01/12/2025' },
-  { ganhador: 'Diego Santos', campanha: 'Smart TV 65" QLED', numero: '4.892', data: '27/11/2025' },
-  { ganhador: 'Renata Lopes', campanha: 'Notebook Core i7 16GB', numero: '1.903', data: '23/10/2025' }
+  { ganhador: 'Carlos Eduardo Silva', campanha: 'Geladeira Frost Free 375L', numero: '0.487', data: '28/12/2026', img: 'images/up1.png' },
+  { ganhador: 'Fernanda Oliveira', campanha: 'Fogão 5 Bocas Inox', numero: '2.314', data: '14/12/2026', img: 'images/up2.png' },
+  { ganhador: 'Ricardo Almeida', campanha: 'Máquina de Lavar 13kg', numero: '3.902', data: '23/11/2026', img: 'images/up3.png' },
+  { ganhador: 'Juliana Costa', campanha: 'Honda Titan 160 2026', numero: '1.245', data: '09/11/2026', img: 'images/up4.png' },
+  { ganhador: 'Marcos Vinícius Rocha', campanha: 'Honda Sahara 300', numero: '4.008', data: '19/10/2026', img: 'images/up5.png' },
+  { ganhador: 'Patrícia Mendes', campanha: 'Honda XRE 300', numero: '2.777', data: '05/10/2026', img: 'images/up6.png' },
+  { ganhador: 'Bruno Henrique Souza', campanha: 'Micro-ondas 32L Inox', numero: '0.112', data: '21/09/2026', img: 'images/up7.png' },
+  { ganhador: 'Camila Ferreira', campanha: 'Ar-condicionado Split 12.000', numero: '3.540', data: '07/09/2026', img: 'images/up8.png' },
+  { ganhador: 'Diego Santos', campanha: 'Smart TV 65" QLED', numero: '4.892', data: '17/08/2026', img: 'images/up9.png' },
+  { ganhador: 'Renata Lopes', campanha: 'Notebook Core i7 16GB', numero: '1.903', data: '03/08/2026', img: 'images/up10.png' }
 ];
 
 const ganhadoresPagina2 = [
-  { ganhador: 'Thiago Martins', campanha: 'Air Fryer 5L Digital', numero: '2.105', data: '19/09/2025' },
-  { ganhador: 'Aline Barbosa', campanha: 'Robô Aspirador Wi-Fi', numero: '3.421', data: '15/08/2025' },
-  { ganhador: 'Rodrigo Pereira', campanha: 'Cafeteira Expresso', numero: '0.777', data: '11/07/2025' },
-  { ganhador: 'Vanessa Gomes', campanha: 'Console PlayStation 5', numero: '4.210', data: '07/06/2025' },
-  { ganhador: 'Felipe Araújo', campanha: 'iPhone 16 128GB', numero: '1.345', data: '03/05/2025' },
-  { ganhador: 'Larissa Cardoso', campanha: 'Bicicleta MTB Aro 29', numero: '2.890', data: '30/04/2025' },
-  { ganhador: 'Gustavo Nogueira', campanha: 'Kit Painel Solar Residencial', numero: '3.998', data: '26/03/2025' }
+  { ganhador: 'Thiago Martins', campanha: 'Air Fryer 5L Digital', numero: '2.105', data: '20/07/2026', img: 'images/up11.png' },
+  { ganhador: 'Aline Barbosa', campanha: 'Robô Aspirador Wi-Fi', numero: '3.421', data: '06/07/2026', img: 'images/up12.png' },
+  { ganhador: 'Rodrigo Pereira', campanha: 'Cafeteira Expresso', numero: '0.777', data: '15/06/2026', img: 'images/up13.png' },
+  { ganhador: 'Vanessa Gomes', campanha: 'Console PlayStation 5', numero: '4.210', data: '01/06/2026', img: 'images/up14.png' },
+  { ganhador: 'Felipe Araújo', campanha: 'iPhone 16 128GB', numero: '1.345', data: '18/05/2026', img: 'images/up15.png' },
+  { ganhador: 'Larissa Cardoso', campanha: 'Bicicleta MTB Aro 29', numero: '2.890', data: '04/05/2026', img: 'images/up16.png' },
+  { ganhador: 'Gustavo Nogueira', campanha: 'Kit Painel Solar Residencial', numero: '3.998', data: '13/04/2026', img: 'images/up17.png' }
 ];
 
 let paginaGanhadores = 1;
+let buscaGanhadores = '';
 
 function renderGanhadores() {
   const list = document.getElementById('ganhadores-list');
@@ -882,13 +884,22 @@ function renderGanhadores() {
   list.innerHTML = '';
   pag.innerHTML = '';
 
-  const dados = paginaGanhadores === 1 ? ganhadoresPagina1 : ganhadoresPagina2;
+  let dados = paginaGanhadores === 1 ? ganhadoresPagina1 : ganhadoresPagina2;
+  if (buscaGanhadores) {
+    const q = buscaGanhadores.toLowerCase();
+    dados = dados.filter(item =>
+      item.ganhador.toLowerCase().includes(q) ||
+      item.campanha.toLowerCase().includes(q)
+    );
+  }
 
   dados.forEach(item => {
     const card = document.createElement('article');
     card.className = 'ganhador-card';
     card.innerHTML = `
-      <div class="ganhador-thumb empty"></div>
+      <div class="ganhador-thumb${item.img ? '' : ' empty'}">
+        ${item.img ? `<img src="${item.img}" alt="${item.campanha}" onerror="this.style.display='none'; this.parentElement.classList.add('empty');">` : ''}
+      </div>
       <div class="ganhador-body">
         <h3>${item.ganhador}</h3>
         <p class="ganhador-campanha">${item.campanha}</p>
@@ -913,7 +924,9 @@ function renderGanhadores() {
   });
 
   const totalPaginas = 2;
+
   const prev = document.createElement('button');
+  prev.className = 'page-btn arrow-prev';
   prev.innerHTML = '‹';
   prev.disabled = paginaGanhadores === 1;
   prev.addEventListener('click', () => irParaGanhadores(paginaGanhadores - 1));
@@ -921,6 +934,7 @@ function renderGanhadores() {
 
   for (let p = 1; p <= totalPaginas; p++) {
     const b = document.createElement('button');
+    b.className = 'page-btn';
     b.textContent = p;
     if (p === paginaGanhadores) b.classList.add('active');
     b.addEventListener('click', () => irParaGanhadores(p));
@@ -928,6 +942,7 @@ function renderGanhadores() {
   }
 
   const next = document.createElement('button');
+  next.className = 'page-btn arrow-next';
   next.innerHTML = '›';
   next.disabled = paginaGanhadores === totalPaginas;
   next.addEventListener('click', () => irParaGanhadores(paginaGanhadores + 1));
@@ -938,6 +953,48 @@ function irParaGanhadores(p) {
   if (p < 1 || p > 2) return;
   paginaGanhadores = p;
   renderGanhadores();
+}
+
+// Ferramentas (home + busca) da tela de ganhadores
+const btnGanhadoresHome = document.getElementById('btn-ganhadores-home');
+if (btnGanhadoresHome) {
+  btnGanhadoresHome.addEventListener('click', () => {
+    buscaGanhadores = '';
+    paginaGanhadores = 1;
+    renderGanhadores();
+  });
+}
+
+const btnGanhadoresSearch = document.getElementById('btn-ganhadores-search');
+const ganhadoresSearchBox = document.getElementById('ganhadores-search');
+const inputSearchGanhador = document.getElementById('input-search-ganhador');
+const btnGoSearchGanhador = document.getElementById('btn-go-search-ganhador');
+
+if (btnGanhadoresSearch && ganhadoresSearchBox) {
+  btnGanhadoresSearch.addEventListener('click', () => {
+    ganhadoresSearchBox.classList.toggle('open');
+    if (ganhadoresSearchBox.classList.contains('open') && inputSearchGanhador) {
+      inputSearchGanhador.focus();
+    }
+  });
+}
+
+if (btnGoSearchGanhador && inputSearchGanhador) {
+  const buscarGanhador = () => {
+    buscaGanhadores = inputSearchGanhador.value.trim();
+    paginaGanhadores = 1;
+    renderGanhadores();
+    ganhadoresSearchBox.classList.remove('open');
+    inputSearchGanhador.value = '';
+  };
+
+  btnGoSearchGanhador.addEventListener('click', buscarGanhador);
+  inputSearchGanhador.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      buscarGanhador();
+    }
+  });
 }
 
 renderGanhadores();
@@ -1023,7 +1080,6 @@ const btnCloseCommunity = document.getElementById('btn-close-community');
 const btnGoNumbers = document.getElementById('btn-go-numbers');
 const communityLabel = document.getElementById('community-label');
 
-// Estado inicial: comunidade bloqueada (será destravada após confirmação do Pix no futuro).
 function atualizarEstadoComunidade() {
   if (!btnCommunity) return;
   btnCommunity.classList.add('locked');

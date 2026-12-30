@@ -52,7 +52,6 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* Evita seleção/drag/highlight azul ao clicar na logo */
   -webkit-user-select: none;
   -moz-user-select: none;
   user-select: none;
@@ -293,7 +292,6 @@ main { max-width: 920px; margin: 18px auto; padding: 0 14px; }
   text-decoration: line-through;
 }
 
-/* Número pesquisado em laranja, clicável */
 .num.searched {
   background: rgba(245,158,11,0.18);
   border-color: #f59e0b;
@@ -680,7 +678,6 @@ footer {
   display: none;
   padding: 12px 14px 0;
   background: #050507;
-  /* 100dvh lida com a barra de endereço do mobile (dynamic viewport height) */
   min-height: calc(100dvh - 56px - 44px);
   flex-direction: column;
 }
@@ -820,7 +817,7 @@ body.campanhas-open #main-content { display: none; }
 .campanhas-pane.active {
   display: flex;
   flex-direction: column;
-  flex: 1; /* ocupa o espaço restante da section flex */
+  flex: 1;
 }
 
 /* ================= CONCLUÍDOS ================= */
@@ -855,7 +852,6 @@ body.campanhas-open #main-content { display: none; }
 }
 .campanha-date-badge svg { opacity: .85; }
 
-/* Container da paginação de Concluídos — os botões herdam .page-btn */
 .concluidos-pagination {
   display: flex;
   align-items: center;
@@ -926,7 +922,7 @@ body.campanhas-open #main-content { display: none; }
   font-size: .82rem;
   letter-spacing: .2px;
   background: #050507;
-  margin-top: auto; /* Empurra para o final da pane flex */
+  margin-top: auto;
 }
 
 /* ================= TELA MEUS BILHETES ================= */
@@ -1153,6 +1149,20 @@ body.ganhadores-open .bilhetes-screen { display: none !important; }
   border-radius: 999px;
   white-space: nowrap;
 }
+
+/* Paginação da tela de ganhadores — herda .pagination-bar,
+   .pagination, .pagination-tools e .tool-btn do bloco de números */
+#ganhadores-pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+/* Campo de busca da tela de ganhadores (herda .number-search) */
+#ganhadores-search.open { display: flex; }
 
 /* ================= ARTIGOS ================= */
 .artigos-screen {

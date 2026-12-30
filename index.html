@@ -145,7 +145,7 @@
       </footer>
     </div>
 
-    <div class="campanhas-pane" id="pane-embreve">
+    <div class="campanhas-pane" id="pane-em-breve">
       <div class="embreve-box">
         <div class="embreve-icon">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -241,7 +241,30 @@
     </div>
 
     <div class="ganhadores-list" id="ganhadores-list"></div>
-    <div class="concluidos-pagination" id="ganhadores-pagination"></div>
+
+    <!-- Paginação idêntica à página de sorteios/inicial -->
+    <div class="pagination-bar">
+      <div class="pagination" id="ganhadores-pagination"></div>
+      <div class="pagination-tools">
+        <button class="tool-btn" id="btn-ganhadores-home" aria-label="Voltar para a primeira página">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </button>
+        <button class="tool-btn" id="btn-ganhadores-search" aria-label="Buscar contemplado">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="number-search" id="ganhadores-search">
+      <input type="text" id="input-search-ganhador" placeholder="Buscar por nome ou prêmio" autocomplete="off">
+      <button id="btn-go-search-ganhador" class="btn-go-search">Ir</button>
+    </div>
 
     <footer class="bilhetes-footer">
       <p>2026 Raffle Transactions © Todos os direitos reservados</p>
