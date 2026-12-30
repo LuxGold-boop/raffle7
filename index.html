@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
 
@@ -78,7 +78,11 @@
     <div class="campanhas-top">
       <nav class="campanhas-filter" aria-label="Filtro de campanhas">
         <button class="cf-btn active" data-filter="ativos">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z"/>
+            <path d="M16 12h5"/>
+            <circle cx="16" cy="12" r="1"/>
+          </svg>
           Ativos
         </button>
         <button class="cf-btn" data-filter="concluidos">
@@ -90,10 +94,6 @@
           Em breve
         </button>
       </nav>
-
-      <button class="cf-search" aria-label="Pesquisar campanhas">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
     </div>
 
     <div class="campanhas-pane active" id="pane-ativos">
@@ -115,7 +115,25 @@
 
     <div class="campanhas-pane" id="pane-concluidos">
       <div class="campanhas-list" id="concluidos-list"></div>
-      <div class="concluidos-pagination" id="concluidos-pagination"></div>
+
+      <!-- Barra de navegação: setas + casa + lupa (mesmo estilo da tabela de números) -->
+      <div class="pagination-bar">
+        <div class="pagination" id="concluidos-pagination"></div>
+        <div class="pagination-tools">
+          <button class="tool-btn" id="btn-concluidos-home" aria-label="Voltar para a primeira página">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </button>
+          <button class="tool-btn" id="btn-concluidos-search" aria-label="Buscar campanha">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="campanhas-pane" id="pane-embreve">
@@ -131,6 +149,10 @@
         <button class="btn-ver-ativas" id="btn-ver-ativas">Ver campanhas ativas ›</button>
       </div>
     </div>
+
+    <footer class="bilhetes-footer">
+      <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+    </footer>
   </section>
 
   <!-- ================= TELA MEUS BILHETES ================= -->
@@ -861,6 +883,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=18"></script>
+  <script src="js/script.js?v=19"></script>
 </body>
 </html>
