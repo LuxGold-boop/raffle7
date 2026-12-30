@@ -76,7 +76,8 @@ function toggleNumero(numero, elemento) {
     elemento.classList.remove('searched');
   }
   atualizarTotal();
-  atualizarEstadoComunidade();
+  // Não chamamos mais atualizarEstadoComunidade() aqui para não forçar
+  // o bloqueio da comunidade a cada clique em número.
 }
 
 function atualizarTotal() {
@@ -805,14 +806,14 @@ function renderConcluidos() {
 
   const totalPaginas = 2;
   const prev = document.createElement('button');
-  prev.className = 'page-btn arrow-prev';
+  prev.className = 'arrow-prev';
   prev.innerHTML = '‹';
   prev.disabled = paginaConcluidos === 1;
   prev.addEventListener('click', () => irParaConcluidos(paginaConcluidos - 1));
   pag.appendChild(prev);
 
   const next = document.createElement('button');
-  next.className = 'page-btn arrow-next';
+  next.className = 'arrow-next';
   next.innerHTML = '›';
   next.disabled = paginaConcluidos === totalPaginas;
   next.addEventListener('click', () => irParaConcluidos(paginaConcluidos + 1));
@@ -1022,13 +1023,14 @@ const btnCloseCommunity = document.getElementById('btn-close-community');
 const btnGoNumbers = document.getElementById('btn-go-numbers');
 const communityLabel = document.getElementById('community-label');
 
+// Estado inicial: comunidade bloqueada (será destravada após confirmação do Pix no futuro).
 function atualizarEstadoComunidade() {
-  // Comunidade permanece sempre bloqueada até a confirmação do Pix (implementada depois).
   if (!btnCommunity) return;
   btnCommunity.classList.add('locked');
   btnCommunity.classList.remove('unlocked');
   if (communityLabel) communityLabel.textContent = 'Acessar comunidade';
 }
+atualizarEstadoComunidade();
 
 btnCommunity.addEventListener('click', () => {
   modalCommunity.classList.add('open');

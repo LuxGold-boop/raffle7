@@ -51,11 +51,34 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* Evita seleção/drag/highlight azul ao clicar na logo */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.mobile-logo:focus,
+.mobile-logo:active,
+.mobile-logo:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: transparent;
 }
 .logo-img {
   max-height: 42px;
   width: auto;
   display: block;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: auto;
+}
+.logo-img:focus,
+.logo-img:active {
+  outline: none;
+  box-shadow: none;
 }
 .logo-text {
   font-size: 19px; font-weight: 900; letter-spacing: 1px;
@@ -654,11 +677,15 @@ footer {
 /* ================= TELA DE CAMPANHAS ================= */
 .campanhas-screen {
   display: none;
-  padding: 12px 14px 28px;
+  padding: 12px 14px 0; /* padding-bottom 0 para o footer colar na base */
   background: #050507;
   min-height: calc(100vh - 56px - 44px);
+  /* Layout em coluna para empurrar o footer para o final */
+  flex-direction: column;
 }
-.campanhas-screen.active { display: block; }
+.campanhas-screen.active {
+  display: flex; /* era block; agora flex para o footer ir para o rodapé */
+}
 body.campanhas-open #main-content { display: none; }
 
 .campanhas-top {
@@ -902,6 +929,17 @@ body.campanhas-open #main-content { display: none; }
   border-color: #22c55e;
   color: #22c55e;
   background: rgba(34,197,94,0.08);
+}
+
+/* ================= RODAPÉ DAS CAMPANHAS ================= */
+.campanhas-footer {
+  text-align: center;
+  padding: 14px 0 24px;
+  color: #6a6a7c;
+  font-size: .82rem;
+  letter-spacing: .2px;
+  background: #050507;
+  margin-top: auto; /* Empurra para o final da section flex */
 }
 
 /* ================= TELA MEUS BILHETES ================= */
@@ -1608,17 +1646,3 @@ body.recuperar-open .cadastro-screen { display: none !important; }
 .pix-wait-icon { color: #22c55e; flex-shrink: 0; margin-top: 1px; }
 .pix-wait p { font-size: 12px; color: #c8f2d8; line-height: 1.5; }
 .pix-wait strong { color: #fff; }
-
-/* Rodapé da tela de campanhas */
-.campanhas-footer {
-  display: none;
-  text-align: center;
-  padding: 14px 0 24px;
-  color: #6a6a7c;
-  font-size: .82rem;
-  letter-spacing: .2px;
-  background: #050507;
-}
-body.campanhas-open .campanhas-footer {
-  display: block;
-}

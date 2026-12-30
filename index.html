@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 
@@ -19,8 +19,12 @@
       </svg>
     </button>
 
-    <a href="#" class="mobile-logo" id="topbar-logo" aria-label="Raffle7">
+    <a href="#" class="mobile-logo" id="topbar-logo" aria-label="Raffle7"
+       draggable="false"
+       onselectstart="return false;"
+       onmousedown="return false;">
       <img src="images/logo.png" alt="Logo Raffle7" class="logo-img"
+           draggable="false"
            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
       <span class="logo-text" style="display:none;">RAFFLE<span>7</span></span>
     </a>
@@ -148,12 +152,11 @@
         <button class="btn-ver-ativas" id="btn-ver-ativas">Ver campanhas ativas ›</button>
       </div>
     </div>
-  </section>
 
-  <!-- Rodapé da tela de campanhas (fora do section para ficar sempre no final) -->
-  <footer class="campanhas-footer">
-    <p>2026 Raffle Transactions © Todos os direitos reservados</p>
-  </footer>
+    <footer class="campanhas-footer">
+      <p>2026 Raffle Transactions © Todos os direitos reservados</p>
+    </footer>
+  </section>
 
   <!-- ================= TELA MEUS BILHETES ================= -->
   <section class="bilhetes-screen" id="bilhetes-screen">
@@ -883,6 +886,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=20"></script>
+  <script src="js/script.js?v=21"></script>
 </body>
 </html>
