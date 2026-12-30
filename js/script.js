@@ -806,14 +806,14 @@ function renderConcluidos() {
 
   const totalPaginas = 2;
   const prev = document.createElement('button');
-  prev.className = 'arrow-prev';
+  prev.className = 'page-btn arrow-prev';
   prev.innerHTML = '‹';
   prev.disabled = paginaConcluidos === 1;
   prev.addEventListener('click', () => irParaConcluidos(paginaConcluidos - 1));
   pag.appendChild(prev);
 
   const next = document.createElement('button');
-  next.className = 'arrow-next';
+  next.className = 'page-btn arrow-next';
   next.innerHTML = '›';
   next.disabled = paginaConcluidos === totalPaginas;
   next.addEventListener('click', () => irParaConcluidos(paginaConcluidos + 1));

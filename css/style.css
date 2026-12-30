@@ -684,7 +684,7 @@ footer {
   flex-direction: column;
 }
 .campanhas-screen.active {
-  display: flex; /* era block; agora flex para o footer ir para o rodapé */
+  display: flex; /* flex para o footer ir para o rodapé real */
 }
 body.campanhas-open #main-content { display: none; }
 
@@ -815,7 +815,11 @@ body.campanhas-open #main-content { display: none; }
 
 /* ================= ABAS DE CAMPANHAS ================= */
 .campanhas-pane { display: none; }
-.campanhas-pane.active { display: block; }
+.campanhas-pane.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* ocupa o espaço restante da section flex */
+}
 
 /* ================= CONCLUÍDOS ================= */
 .campanha-date {
@@ -849,33 +853,16 @@ body.campanhas-open #main-content { display: none; }
 }
 .campanha-date-badge svg { opacity: .85; }
 
+/* Container da paginação de Concluídos — os botões herdam .page-btn */
 .concluidos-pagination {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
   margin-top: 16px;
 }
-.concluidos-pagination button {
-  min-width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  border: 1px solid #23232f;
-  background: #12121a;
-  color: #d8d8e0;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.concluidos-pagination button.active {
-  background: #fff;
-  color: #050507;
-  border-color: #fff;
-}
-.concluidos-pagination button:disabled {
-  opacity: .35;
-  cursor: not-allowed;
-}
+/* Os botões agora usam .page-btn.arrow-prev / .page-btn.arrow-next,
+   herdando o mesmo visual da paginação do grid de números. */
 
 /* ================= EM BREVE ================= */
 .embreve-box {
@@ -939,7 +926,7 @@ body.campanhas-open #main-content { display: none; }
   font-size: .82rem;
   letter-spacing: .2px;
   background: #050507;
-  margin-top: auto; /* Empurra para o final da section flex */
+  margin-top: auto; /* Empurra para o final da pane flex */
 }
 
 /* ================= TELA MEUS BILHETES ================= */
