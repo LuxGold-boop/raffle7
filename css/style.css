@@ -1169,15 +1169,60 @@ body.ganhadores-open .bilhetes-screen { display: none !important; }
   padding: 14px 14px 28px;
   background: #050507;
   min-height: calc(100dvh - 56px - 44px);
+  flex-direction: column;
 }
-.artigos-screen.active { display: block; }
+.artigos-screen.active {
+  display: flex;
+  flex: 1;
+}
 body.artigos-open #main-content { display: none; }
 body.artigos-open .campanhas-screen,
 body.artigos-open .bilhetes-screen,
 body.artigos-open .ganhadores-screen,
 body.artigos-open .suporte-screen { display: none !important; }
 
-.artigos-inner { max-width: 480px; margin: 0 auto; }
+.artigos-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ícone + headline + subheadline centralizados — mesmo padrão das outras abas */
+.artigos-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.artigos-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.22);
+  color: #22c55e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.artigos-head h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.artigos-head p {
+  font-size: 12.5px;
+  color: #8b8b9e;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+/* Rodapé colado embaixo como nas outras abas */
+.artigos-inner .bilhetes-footer {
+  margin-top: auto;
+}
 
 /* ================= SUPORTE ================= */
 .suporte-screen {
