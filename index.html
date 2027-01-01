@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
 
@@ -845,11 +845,19 @@
 
   <!-- ================= MODAL PIX ================= -->
   <div class="modal-overlay" id="modal-pix" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
+    <div class="modal-card modal-pix-card" role="dialog" aria-modal="true" aria-labelledby="modal-pix-title">
 
       <div class="pix-head">
+        <div class="pix-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </div>
         <h3 id="modal-pix-title">Pagamento via Pix</h3>
-        <p class="modal-sub">Ambiente seguro · Confirmação automática</p>
+        <p class="modal-sub">Escaneie o QR Code ou copie a chave abaixo</p>
       </div>
 
       <div class="pix-value">
@@ -857,42 +865,37 @@
         <strong id="pix-valor">R$ 0,00</strong>
       </div>
 
-      <div class="pix-box">
-        <div class="pix-qr" aria-label="QR Code Pix">
-          <span>QR Code</span>
-        </div>
-
-        <div class="pix-key-compact">
-          <code id="pix-key-short">70a43b8d-9000-...</code>
-          <button id="btn-copy-pix" class="btn-copy-icon" aria-label="Copiar chave Pix">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
-          </button>
+      <!-- QR Code real (a imagem será carregada pelo JS quando o gateway responder) -->
+      <div class="pix-qr-real" id="pix-qr-container">
+        <img id="pix-qr-img" src="" alt="QR Code Pix" style="display:none;">
+        <div class="pix-qr-loading" id="pix-qr-loading">
+          <span class="spinner"></span>
+          <small>Gerando QR Code...</small>
         </div>
       </div>
 
-      <ul class="pix-steps">
-        <li>1. Abra o app do seu banco e escolha pagar via Pix.</li>
-        <li>2. Escaneie o QR Code ou copie a chave acima.</li>
-        <li>3. Após o pagamento, a confirmação será feita automaticamente.</li>
-      </ul>
-
-      <div class="pix-wait" id="pix-wait" aria-live="polite">
-        <div class="pix-wait-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
+      <!-- Chave copia-e-cola -->
+      <div class="pix-copy-area">
+        <code id="pix-copia-cola">000201...</code>
+        <button id="btn-copy-pix" class="btn-copy-icon" aria-label="Copiar chave Pix">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
           </svg>
-        </div>
-        <p>
-          Estamos verificando seu pagamento. Aguarde entre <strong>15 segundos e 1 minuto</strong> —
-          não feche esta janela. Assim que a confirmação for concluída, seus números serão liberados automaticamente.
-        </p>
+        </button>
       </div>
 
-      <button class="btn-confirm" id="btn-confirm-pix">Já realizei o pagamento</button>
+      <!-- Status do pagamento -->
+      <div class="pix-status" id="pix-status">
+        <span class="pix-status-dot pending" id="pix-status-dot"></span>
+        <span id="pix-status-text">Aguardando pagamento...</span>
+      </div>
+
+      <button class="btn-confirm" id="btn-confirm-pix" disabled>
+        Aguardando confirmação...
+      </button>
+
+      <button class="btn-pix-close" id="btn-close-pix">Cancelar</button>
     </div>
   </div>
 
@@ -914,6 +917,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=23"></script>
+  <script src="js/script.js?v=24"></script>
 </body>
 </html>

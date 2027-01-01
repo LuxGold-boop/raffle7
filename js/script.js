@@ -651,10 +651,15 @@ const btnLoginCriarConta = document.getElementById('btn-login-criar-conta');
 function abrirModalLogin() {
   modalLogin.classList.add('open');
   modalLogin.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
 }
 function fecharModalLogin() {
   modalLogin.classList.remove('open');
   modalLogin.setAttribute('aria-hidden', 'true');
+  // Só remove modal-open se o modal Pix não estiver aberto
+  if (!modalPix || !modalPix.classList.contains('open')) {
+    document.body.classList.remove('modal-open');
+  }
 }
 
 if (btnDrawerEntrar) {
@@ -1002,47 +1007,105 @@ renderGanhadores();
 
 // ================= MODAL PIX =================
 const CHAVE_PIX = '70a43b8d-9000-43e2-9d66-a64d1acda177';
+const QR_CODE_IMAGE = 'images/qrcode.png';
 
 const modalPix = document.getElementById('modal-pix');
 const btnProsseguir = document.getElementById('btn-prosseguir');
 const pixValor = document.getElementById('pix-valor');
-const pixWait = document.getElementById('pix-wait');
+const pixQrImg = document.getElementById('pix-qr-img');
+const pixQrLoading = document.getElementById('pix-qr-loading');
+const pixCopiaCola = document.getElementById('pix-copia-cola');
+const pixStatusDot = document.getElementById('pix-status-dot');
+const pixStatusText = document.getElementById('pix-status-text');
 const btnConfirmPix = document.getElementById('btn-confirm-pix');
-const pixKeyShort = document.getElementById('pix-key-short');
+const btnClosePix = document.getElementById('btn-close-pix');
 
-if (pixKeyShort) {
-  pixKeyShort.textContent = CHAVE_PIX.slice(0, 16) + '...';
-}
-
-btnProsseguir.addEventListener('click', () => {
-  if (selecionados.length === 0) {
-    alert('Selecione pelo menos um número para prosseguir.');
-    return;
-  }
-  const total = selecionados.length * VALOR_NUMERO;
-  pixValor.textContent = total.toLocaleString('pt-BR', {
-    style: 'currency', currency: 'BRL'
-  });
-  if (pixWait) pixWait.classList.remove('show');
-  if (btnConfirmPix) btnConfirmPix.style.display = '';
+function abrirModalPix() {
   modalPix.classList.add('open');
   modalPix.setAttribute('aria-hidden', 'false');
-});
+  document.body.classList.add('modal-open');
+
+  // Preenche o copia-e-cola com a chave
+  if (pixCopiaCola) {
+    pixCopiaCola.textContent = CHAVE_PIX;
+  }
+
+  // Carrega o QR Code (imagem estática em images/qrcode.png)
+  if (pixQrImg && pixQrLoading) {
+    pixQrImg.style.display = 'none';
+    pixQrLoading.style.display = 'flex';
+
+    // Só recarrega se ainda não tiver src
+    if (!pixQrImg.getAttribute('src')) {
+      pixQrImg.onload = () => {
+        pixQrLoading.style.display = 'none';
+        pixQrImg.style.display = 'block';
+      };
+      pixQrImg.onerror = () => {
+        // Fallback: mantém loading e mostra texto
+        pixQrLoading.innerHTML = '<small style="color:#ef4444;">QR Code indisponível</small>';
+      };
+      pixQrImg.src = QR_CODE_IMAGE;
+    } else {
+      // Já carregado antes
+      pixQrLoading.style.display = 'none';
+      pixQrImg.style.display = 'block';
+    }
+  }
+
+  // Status inicial: aguardando pagamento
+  if (pixStatusDot) {
+    pixStatusDot.classList.remove('confirmed');
+  }
+  if (pixStatusText) {
+    pixStatusText.textContent = 'Aguardando pagamento...';
+  }
+
+  // Botão de confirmação desabilitado (não libera nada sozinho)
+  if (btnConfirmPix) {
+    btnConfirmPix.disabled = true;
+    btnConfirmPix.textContent = 'Aguardando confirmação...';
+  }
+}
 
 function fecharModalPix() {
   modalPix.classList.remove('open');
   modalPix.setAttribute('aria-hidden', 'true');
-  if (pixWait) pixWait.classList.remove('show');
-  if (btnConfirmPix) btnConfirmPix.style.display = '';
+  // Só remove modal-open se o modal de login não estiver aberto
+  if (!modalLogin || !modalLogin.classList.contains('open')) {
+    document.body.classList.remove('modal-open');
+  }
 }
 
-modalPix.addEventListener('click', e => {
-  if (e.target === modalPix) fecharModalPix();
-});
+if (btnProsseguir) {
+  btnProsseguir.addEventListener('click', () => {
+    if (selecionados.length === 0) {
+      alert('Selecione pelo menos um número para prosseguir.');
+      return;
+    }
+    const total = selecionados.length * VALOR_NUMERO;
+    if (pixValor) {
+      pixValor.textContent = total.toLocaleString('pt-BR', {
+        style: 'currency', currency: 'BRL'
+      });
+    }
+    abrirModalPix();
+  });
+}
+
+if (modalPix) {
+  modalPix.addEventListener('click', e => {
+    if (e.target === modalPix) fecharModalPix();
+  });
+}
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && modalPix.classList.contains('open')) fecharModalPix();
+  if (e.key === 'Escape' && modalPix && modalPix.classList.contains('open')) fecharModalPix();
 });
+
+if (btnClosePix) {
+  btnClosePix.addEventListener('click', fecharModalPix);
+}
 
 const btnCopyPix = document.getElementById('btn-copy-pix');
 if (btnCopyPix) {
@@ -1067,10 +1130,16 @@ if (btnCopyPix) {
   });
 }
 
+// Botão de confirmação: permanece desabilitado.
+// Quando o gateway/backend for integrado, o polling vai habilitá-lo
+// SOMENTE após confirmação real do pagamento.
 if (btnConfirmPix) {
-  btnConfirmPix.addEventListener('click', () => {
-    if (pixWait) pixWait.classList.add('show');
-    btnConfirmPix.style.display = 'none';
+  btnConfirmPix.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Não libera nada. Apenas um feedback visual.
+    if (pixStatusText) {
+      pixStatusText.textContent = 'Verificando pagamento...';
+    }
   });
 }
 
