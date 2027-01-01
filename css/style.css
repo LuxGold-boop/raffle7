@@ -1649,16 +1649,41 @@ body.recuperar-open .cadastro-screen { display: none !important; }
   margin-bottom: 0;
 }
 
-/* Chave copia-e-cola */
-.pix-copy-area {
-  display: flex; align-items: center; gap: 8px;
-  background: #0e0e14;
-  border: 1px solid #22222e;
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
+/* QR Code (imagem images/qrcode.png) */
+.pix-qr-wrap {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 14px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.pix-copy-area code {
+.pix-qr-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.pix-qr-wrap.empty::after {
+  content: "QR Code indisponível";
+  color: #555566;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Chave copia-e-cola (sem caixa, só a chave + botão de copiar) */
+.pix-key-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+.pix-key-line code {
   flex: 1;
   font-size: 11px;
   color: #b8b8c8;
@@ -1667,61 +1692,30 @@ body.recuperar-open .cadastro-screen { display: none !important; }
   white-space: nowrap;
 }
 
-/* Cronômetro de 24h */
-.pix-timer {
+/* Cronômetro (uma linha, sem caixa, "expira em:" em amarelo) */
+.pix-timer-line {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  background: #14141c;
-  border: 1px solid #22222e;
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-}
-.pix-timer small {
-  font-size: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: .6px;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
   font-weight: 600;
 }
-.pix-timer strong {
-  font-size: 22px;
-  font-weight: 800;
+.pix-timer-label {
+  color: #f59e0b;
+  text-transform: lowercase;
+}
+.pix-timer-line strong {
   color: #fff;
   font-variant-numeric: tabular-nums;
-  letter-spacing: .5px;
+  font-weight: 800;
+  letter-spacing: .3px;
 }
-.pix-timer.warn strong { color: #f59e0b; }
-.pix-timer.warn {
-  border-color: rgba(245,158,11,0.35);
-  background: rgba(245,158,11,0.06);
-}
-.pix-timer.expired strong { color: #ef4444; }
-.pix-timer.expired {
-  border-color: rgba(239,68,68,0.35);
-  background: rgba(239,68,68,0.06);
-}
-
-/* Status do pagamento */
-.pix-status {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 12px;
-  color: #8b8b9e;
-  margin-bottom: 14px;
-  justify-content: center;
-}
-.pix-status-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #f59e0b;
-  animation: pulse 1.5s ease-in-out infinite;
-}
-.pix-status-dot.confirmed { background: #22c55e; animation: none; }
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .4; }
-}
+.pix-timer-line.warn .pix-timer-label,
+.pix-timer-line.warn strong { color: #f59e0b; }
+.pix-timer-line.expired .pix-timer-label,
+.pix-timer-line.expired strong { color: #ef4444; }
 
 /* Botão "Cancelar" discreto */
 .btn-pix-close {
@@ -1735,6 +1729,36 @@ body.recuperar-open .cadastro-screen { display: none !important; }
   padding: 6px 0;
 }
 .btn-pix-close:hover { color: #ef4444; }
+
+/* ============ TOAST (mensagem centralizada) ============ */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  background: #14141c;
+  border: 1px solid #2c2c3e;
+  border-radius: 14px;
+  padding: 16px 22px;
+  max-width: 320px;
+  text-align: center;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+.toast-text { display: block; }
 
 /* Compatibilidade com estilos antigos do modal Pix (para não quebrar o que já existe) */
 .pix-key-compact {

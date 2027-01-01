@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050507">
   <title>Raffle7 · Rifa Online</title>
-  <link rel="stylesheet" href="css/style.css?v=27">
+  <link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body>
 
@@ -857,8 +857,14 @@
         <strong id="pix-valor">R$ 0,00</strong>
       </div>
 
-      <!-- Chave copia-e-cola + botão de copiar -->
-      <div class="pix-copy-area">
+      <!-- QR Code -->
+      <div class="pix-qr-wrap">
+        <img id="pix-qr-img" src="images/qrcode.png" alt="QR Code Pix"
+             onerror="this.style.display='none'; this.parentElement.classList.add('empty');">
+      </div>
+
+      <!-- Chave copia-e-cola (sem caixa) -->
+      <div class="pix-key-line">
         <code id="pix-copia-cola">70a43b8d-9000-43e2-9d66-a64d1acda177</code>
         <button id="btn-copy-pix" class="btn-copy-icon" aria-label="Copiar chave Pix">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -868,9 +874,9 @@
         </button>
       </div>
 
-      <!-- Cronômetro de 24h -->
-      <div class="pix-timer" aria-label="Tempo restante para pagamento">
-        <small>Expira em</small>
+      <!-- Cronômetro (uma linha, sem caixa) -->
+      <div class="pix-timer-line" aria-label="Tempo restante para pagamento">
+        <span class="pix-timer-label">expira em:</span>
         <strong id="pix-timer">24:00:00</strong>
       </div>
 
@@ -880,12 +886,6 @@
         <li>2. Escaneie o QR Code ou copie a chave acima.</li>
         <li>3. Após o pagamento, a confirmação será feita automaticamente.</li>
       </ul>
-
-      <!-- Status do pagamento -->
-      <div class="pix-status" id="pix-status">
-        <span class="pix-status-dot pending" id="pix-status-dot"></span>
-        <span id="pix-status-text">Aguardando pagamento...</span>
-      </div>
 
       <!-- Botão Cancelar -->
       <button class="btn-pix-close" id="btn-close-pix">Cancelar</button>
@@ -910,6 +910,11 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=25"></script>
+  <!-- ================= TOAST (mensagem centralizada) ================= -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-hidden="true">
+    <span class="toast-text" id="toast-text"></span>
+  </div>
+
+  <script src="js/script.js?v=26"></script>
 </body>
 </html>

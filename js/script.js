@@ -38,6 +38,26 @@ const grid = document.getElementById('numbers-grid');
 const pagination = document.getElementById('pagination');
 const totalBar = document.getElementById('total-bar');
 
+// ================= TOAST =================
+function mostrarToast(mensagem, duracao = 3000) {
+  let toast = document.getElementById('toast-global');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast-global';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = mensagem;
+  // garante reflow para reanimar
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, duracao);
+}
+
 // ================= GRADE =================
 function renderizarPagina() {
   grid.innerHTML = '';
@@ -156,7 +176,7 @@ if (btnGoSearch && inputSearchNumber) {
   const buscarNumero = () => {
     const n = parseInt(inputSearchNumber.value, 10);
     if (!n || n < 1 || n > TOTAL_NUMEROS) {
-      alert('Informe um número entre 1 e ' + TOTAL_NUMEROS + '.');
+      mostrarToast('Informe um número entre 1 e ' + TOTAL_NUMEROS + '.');
       return;
     }
     numeroBuscado = n;
@@ -424,7 +444,7 @@ if (campanhaTvCard) {
 const btnBuscarCompras = document.getElementById('btn-buscar-compras');
 if (btnBuscarCompras) {
   btnBuscarCompras.addEventListener('click', () => {
-    alert('Em breve: consulta de compras por CPF/e-mail/telefone.');
+    mostrarToast('Em breve: consulta de compras por CPF/e-mail/telefone.');
   });
 }
 
@@ -449,12 +469,12 @@ if (suporteForm) {
     const sorteio = document.getElementById('sup-sorteio').value;
     const mensagem = document.getElementById('sup-mensagem').value.trim();
 
-    if (!nome) return alert('Informe seu nome completo.');
-    if (!telefone && !email) return alert('Informe pelo menos telefone ou e-mail para contato.');
-    if (!sorteio) return alert('Selecione o sorteio relacionado.');
-    if (mensagem.length < 20) return alert('Descreva sua mensagem com pelo menos 20 caracteres.');
+    if (!nome) return mostrarToast('Informe seu nome completo.');
+    if (!telefone && !email) return mostrarToast('Informe pelo menos telefone ou e-mail para contato.');
+    if (!sorteio) return mostrarToast('Selecione o sorteio relacionado.');
+    if (mensagem.length < 20) return mostrarToast('Descreva sua mensagem com pelo menos 20 caracteres.');
 
-    alert('Mensagem enviada com sucesso! Nossa equipe responderá em breve pelo contato informado.');
+    mostrarToast('Mensagem enviada com sucesso! Nossa equipe responderá em breve pelo contato informado.');
     suporteForm.reset();
     if (supCharCount) supCharCount.textContent = 'Mínimo de 20 caracteres · 0/1000';
   });
@@ -526,12 +546,12 @@ if (profileFile && profilePreview) {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      alert('Escolha um arquivo de imagem.');
+      mostrarToast('Escolha um arquivo de imagem.');
       profileFile.value = '';
       return;
     }
     if (file.size > 3 * 1024 * 1024) {
-      alert('A imagem deve ter no máximo 3 MB.');
+      mostrarToast('A imagem deve ter no máximo 3 MB.');
       profileFile.value = '';
       return;
     }
@@ -605,13 +625,13 @@ if (cadastroForm) {
     const senha = document.getElementById('cad-senha').value;
     const senha2 = document.getElementById('cad-senha2').value;
 
-    if (!nome) return alert('Informe seu nome completo.');
-    if (!cpf) return alert('Informe seu CPF.');
-    if (!nascimento) return alert('Informe sua data de nascimento.');
-    if (!email) return alert('Informe seu e-mail.');
-    if (!telefone) return alert('Informe seu telefone.');
-    if (senha.length < 5 || senha.length > 20) return alert('A senha deve ter entre 5 e 20 caracteres.');
-    if (senha !== senha2) return alert('As senhas não coincidem.');
+    if (!nome) return mostrarToast('Informe seu nome completo.');
+    if (!cpf) return mostrarToast('Informe seu CPF.');
+    if (!nascimento) return mostrarToast('Informe sua data de nascimento.');
+    if (!email) return mostrarToast('Informe seu e-mail.');
+    if (!telefone) return mostrarToast('Informe seu telefone.');
+    if (senha.length < 5 || senha.length > 20) return mostrarToast('A senha deve ter entre 5 e 20 caracteres.');
+    if (senha !== senha2) return mostrarToast('As senhas não coincidem.');
 
     const usuario = {
       nome, nomeSocial, cpf, nascimento, email, telefone,
@@ -623,7 +643,7 @@ if (cadastroForm) {
     salvarUsuarioLocal(usuario);
     atualizarDrawerUsuario();
 
-    alert(`Conta criada com sucesso, ${nomeSocial || nome}!`);
+    mostrarToast(`Conta criada com sucesso, ${nomeSocial || nome}!`);
     cadastroForm.reset();
     fotoBase64 = '';
     if (profilePreview) {
@@ -684,24 +704,24 @@ if (loginForm) {
     const tel = document.getElementById('login-telefone').value.trim();
     const senha = document.getElementById('login-senha').value;
 
-    if (!tel) return alert('Informe seu telefone.');
-    if (!senha) return alert('Informe sua senha.');
+    if (!tel) return mostrarToast('Informe seu telefone.');
+    if (!senha) return mostrarToast('Informe sua senha.');
 
     const salvo = obterUsuarioLocal();
     if (salvo) {
       const telSalvo = (salvo.telefone || '').replace(/\D/g, '');
       const telDigitado = tel.replace(/\D/g, '');
       if (telSalvo === telDigitado && salvo.senha === senha) {
-        alert(`Bem-vindo de volta, ${salvo.nomeSocial || salvo.nome}!`);
+        mostrarToast(`Bem-vindo de volta, ${salvo.nomeSocial || salvo.nome}!`);
         fecharModalLogin();
         atualizarDrawerUsuario();
         return;
       } else {
-        return alert('Telefone ou senha incorretos.');
+        return mostrarToast('Telefone ou senha incorretos.');
       }
     }
 
-    alert('Login simulado com sucesso.');
+    mostrarToast('Login simulado com sucesso.');
     fecharModalLogin();
   });
 }
@@ -726,8 +746,8 @@ if (recuperarForm) {
   recuperarForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const contato = document.getElementById('rec-contato').value.trim();
-    if (!contato) return alert('Informe seu telefone ou e-mail.');
-    alert('Se os dados estiverem corretos, enviaremos um link de redefinição para o contato informado.');
+    if (!contato) return mostrarToast('Informe seu telefone ou e-mail.');
+    mostrarToast('Se os dados estiverem corretos, enviaremos um link de redefinição para o contato informado.');
     recuperarForm.reset();
   });
 }
@@ -743,26 +763,25 @@ if (btnRecuperarSuporte) {
 // Datas em 2026, no máximo 2 por mês, bem distribuídas.
 // Ordem decrescente (mais recentes primeiro).
 const concluidasPagina1 = [
-  { nome: 'Geladeira Frost Free 375L', desc: 'Geladeira Frost Free ou R$ 4.200', data: '28/12/2026' },
-  { nome: 'Fogão 5 Bocas Inox', desc: 'Fogão 5 Bocas ou R$ 2.800', data: '14/12/2026' },
-  { nome: 'Máquina de Lavar 13kg', desc: 'Lava e Seca 13kg ou R$ 3.500', data: '23/11/2026' },
-  { nome: 'Honda Titan 160 2026', desc: 'Titan 160 2026 ou R$ 18.000', data: '09/11/2026' },
-  { nome: 'Honda Sahara 300', desc: 'Sahara 300 ou R$ 26.000', data: '19/10/2026' },
-  { nome: 'Honda XRE 300', desc: 'XRE 300 ou R$ 28.000', data: '05/10/2026' },
-  { nome: 'Micro-ondas 32L Inox', desc: 'Micro-ondas 32L ou R$ 1.200', data: '21/09/2026' },
-  { nome: 'Ar-condicionado Split 12.000', desc: 'Split 12.000 BTUs ou R$ 2.900', data: '07/09/2026' },
-  { nome: 'Smart TV 65" QLED', desc: 'Smart TV 65" ou R$ 6.500', data: '17/08/2026' },
-  { nome: 'Notebook Core i7 16GB', desc: 'Notebook i7 ou R$ 7.800', data: '03/08/2026' }
+  { nome: 'Geladeira Frost Free 375L', desc: 'Geladeira Frost Free ou R$ 4.200', data: '28/12/2026', img: 'images/up1.png' },
+  { nome: 'Fogão 5 Bocas Inox', desc: 'Fogão 5 Bocas ou R$ 2.800', data: '14/12/2026', img: 'images/up2.png' },
+  { nome: 'Máquina de Lavar 13kg', desc: 'Lava e Seca 13kg ou R$ 3.500', data: '23/11/2026', img: 'images/up3.png' },
+  { nome: 'Honda Titan 160 2026', desc: 'Titan 160 2026 ou R$ 18.000', data: '09/11/2026', img: 'images/up4.png' },
+  { nome: 'Honda Sahara 300', desc: 'Sahara 300 ou R$ 26.000', data: '19/10/2026', img: 'images/up5.png' },
+  { nome: 'Micro-ondas 32L Inox', desc: 'Micro-ondas 32L ou R$ 1.200', data: '21/09/2026', img: 'images/up6.png' },
+  { nome: 'Ar-condicionado Split 12.000', desc: 'Split 12.000 BTUs ou R$ 2.900', data: '07/09/2026', img: 'images/up7.png' },
+  { nome: 'Smart TV 65" QLED', desc: 'Smart TV 65" ou R$ 6.500', data: '17/08/2026', img: 'images/up8.png' },
+  { nome: 'Notebook Core i7 16GB', desc: 'Notebook i7 ou R$ 7.800', data: '03/08/2026', img: 'images/up9.png' }
 ];
 
 const concluidasPagina2 = [
-  { nome: 'Air Fryer 5L Digital', desc: 'Air Fryer 5L ou R$ 600', data: '20/07/2026' },
-  { nome: 'Robô Aspirador Wi-Fi', desc: 'Robô Aspirador ou R$ 1.900', data: '06/07/2026' },
-  { nome: 'Cafeteira Expresso', desc: 'Cafeteira Expresso ou R$ 1.100', data: '15/06/2026' },
-  { nome: 'Console PlayStation 5', desc: 'PS5 ou R$ 4.500', data: '01/06/2026' },
-  { nome: 'iPhone 16 128GB', desc: 'iPhone 16 ou R$ 7.200', data: '18/05/2026' },
-  { nome: 'Bicicleta MTB Aro 29', desc: 'Bicicleta MTB ou R$ 2.400', data: '04/05/2026' },
-  { nome: 'Kit Painel Solar Residencial', desc: 'Painel Solar ou R$ 9.500', data: '13/04/2026' }
+  { nome: 'Air Fryer 5L Digital', desc: 'Air Fryer 5L ou R$ 600', data: '20/07/2026', img: 'images/up10.png' },
+  { nome: 'Robô Aspirador Wi-Fi', desc: 'Robô Aspirador ou R$ 1.900', data: '06/07/2026', img: 'images/up11.png' },
+  { nome: 'Cafeteira Expresso', desc: 'Cafeteira Expresso ou R$ 1.100', data: '15/06/2026', img: 'images/up12.png' },
+  { nome: 'Console PlayStation 5', desc: 'PS5 ou R$ 4.500', data: '01/06/2026', img: 'images/up13.png' },
+  { nome: 'iPhone 16 128GB', desc: 'iPhone 16 ou R$ 7.200', data: '18/05/2026', img: 'images/up14.png' },
+  { nome: 'Bicicleta MTB Aro 29', desc: 'Bicicleta MTB ou R$ 2.400', data: '04/05/2026', img: 'images/up15.png' },
+  { nome: 'Kit Painel Solar Residencial', desc: 'Painel Solar ou R$ 9.500', data: '13/04/2026', img: 'images/up16.png' }
 ];
 
 let paginaConcluidos = 1;
@@ -788,7 +807,9 @@ function renderConcluidos() {
     const card = document.createElement('article');
     card.className = 'campanha-card';
     card.innerHTML = `
-      <div class="campanha-thumb empty"></div>
+      <div class="campanha-thumb${item.img ? '' : ' empty'}">
+        ${item.img ? `<img src="${item.img}" alt="${item.nome}" onerror="this.style.display='none'; this.parentElement.classList.add('empty');">` : ''}
+      </div>
       <div class="campanha-body">
         <h3>${item.nome}</h3>
         <p>${item.desc}</p>
@@ -861,21 +882,20 @@ const ganhadoresPagina1 = [
   { ganhador: 'Ricardo Almeida', campanha: 'Máquina de Lavar 13kg', numero: '3.902', data: '23/11/2026', img: 'images/up3.png' },
   { ganhador: 'Juliana Costa', campanha: 'Honda Titan 160 2026', numero: '1.245', data: '09/11/2026', img: 'images/up4.png' },
   { ganhador: 'Marcos Vinícius Rocha', campanha: 'Honda Sahara 300', numero: '4.008', data: '19/10/2026', img: 'images/up5.png' },
-  { ganhador: 'Patrícia Mendes', campanha: 'Honda XRE 300', numero: '2.777', data: '05/10/2026', img: 'images/up6.png' },
-  { ganhador: 'Bruno Henrique Souza', campanha: 'Micro-ondas 32L Inox', numero: '0.112', data: '21/09/2026', img: 'images/up7.png' },
-  { ganhador: 'Camila Ferreira', campanha: 'Ar-condicionado Split 12.000', numero: '3.540', data: '07/09/2026', img: 'images/up8.png' },
-  { ganhador: 'Diego Santos', campanha: 'Smart TV 65" QLED', numero: '4.892', data: '17/08/2026', img: 'images/up9.png' },
-  { ganhador: 'Renata Lopes', campanha: 'Notebook Core i7 16GB', numero: '1.903', data: '03/08/2026', img: 'images/up10.png' }
+  { ganhador: 'Bruno Henrique Souza', campanha: 'Micro-ondas 32L Inox', numero: '0.112', data: '21/09/2026', img: 'images/up6.png' },
+  { ganhador: 'Camila Ferreira', campanha: 'Ar-condicionado Split 12.000', numero: '3.540', data: '07/09/2026', img: 'images/up7.png' },
+  { ganhador: 'Diego Santos', campanha: 'Smart TV 65" QLED', numero: '4.892', data: '17/08/2026', img: 'images/up8.png' },
+  { ganhador: 'Renata Lopes', campanha: 'Notebook Core i7 16GB', numero: '1.903', data: '03/08/2026', img: 'images/up9.png' }
 ];
 
 const ganhadoresPagina2 = [
-  { ganhador: 'Thiago Martins', campanha: 'Air Fryer 5L Digital', numero: '2.105', data: '20/07/2026', img: 'images/up11.png' },
-  { ganhador: 'Aline Barbosa', campanha: 'Robô Aspirador Wi-Fi', numero: '3.421', data: '06/07/2026', img: 'images/up12.png' },
-  { ganhador: 'Rodrigo Pereira', campanha: 'Cafeteira Expresso', numero: '0.777', data: '15/06/2026', img: 'images/up13.png' },
-  { ganhador: 'Vanessa Gomes', campanha: 'Console PlayStation 5', numero: '4.210', data: '01/06/2026', img: 'images/up14.png' },
-  { ganhador: 'Felipe Araújo', campanha: 'iPhone 16 128GB', numero: '1.345', data: '18/05/2026', img: 'images/up15.png' },
-  { ganhador: 'Larissa Cardoso', campanha: 'Bicicleta MTB Aro 29', numero: '2.890', data: '04/05/2026', img: 'images/up16.png' },
-  { ganhador: 'Gustavo Nogueira', campanha: 'Kit Painel Solar Residencial', numero: '3.998', data: '13/04/2026', img: 'images/up17.png' }
+  { ganhador: 'Thiago Martins', campanha: 'Air Fryer 5L Digital', numero: '2.105', data: '20/07/2026', img: 'images/up10.png' },
+  { ganhador: 'Aline Barbosa', campanha: 'Robô Aspirador Wi-Fi', numero: '3.421', data: '06/07/2026', img: 'images/up11.png' },
+  { ganhador: 'Rodrigo Pereira', campanha: 'Cafeteira Expresso', numero: '0.777', data: '15/06/2026', img: 'images/up12.png' },
+  { ganhador: 'Vanessa Gomes', campanha: 'Console PlayStation 5', numero: '4.210', data: '01/06/2026', img: 'images/up13.png' },
+  { ganhador: 'Felipe Araújo', campanha: 'iPhone 16 128GB', numero: '1.345', data: '18/05/2026', img: 'images/up14.png' },
+  { ganhador: 'Larissa Cardoso', campanha: 'Bicicleta MTB Aro 29', numero: '2.890', data: '04/05/2026', img: 'images/up15.png' },
+  { ganhador: 'Gustavo Nogueira', campanha: 'Kit Painel Solar Residencial', numero: '3.998', data: '13/04/2026', img: 'images/up16.png' }
 ];
 
 let paginaGanhadores = 1;
@@ -1015,8 +1035,7 @@ const btnProsseguir = document.getElementById('btn-prosseguir');
 const pixValor = document.getElementById('pix-valor');
 const pixCopiaCola = document.getElementById('pix-copia-cola');
 const pixTimer = document.getElementById('pix-timer');
-const pixStatusDot = document.getElementById('pix-status-dot');
-const pixStatusText = document.getElementById('pix-status-text');
+const pixTimerLine = pixTimer ? pixTimer.closest('.pix-timer-line') : null;
 const btnClosePix = document.getElementById('btn-close-pix');
 
 let pixInterval = null;
@@ -1049,31 +1068,25 @@ function atualizarTimerPix() {
   const alvo = obterAlvoExpiracao();
   const diff = alvo - Date.now();
 
-  // Limpa classes
-  pixTimer.classList.remove('warn', 'expired');
+  // Limpa classes no elemento pai (.pix-timer-line)
+  if (pixTimerLine) {
+    pixTimerLine.classList.remove('warn', 'expired');
+  }
 
   if (diff <= 0) {
-    pixTimer.classList.add('expired');
+    if (pixTimerLine) pixTimerLine.classList.add('expired');
     pixTimer.querySelector('strong').textContent = 'Expirado';
     pixTimer.querySelector('small').textContent = 'Pix expirado';
     if (pixInterval) {
       clearInterval(pixInterval);
       pixInterval = null;
     }
-    if (pixStatusDot) {
-      pixStatusDot.classList.remove('confirmed');
-      pixStatusDot.style.background = '#ef4444';
-      pixStatusDot.style.animation = 'none';
-    }
-    if (pixStatusText) {
-      pixStatusText.textContent = 'Pix expirado. Feche e gere um novo.';
-    }
     return;
   }
 
   // Faltando menos de 1h → laranja
-  if (diff < 60 * 60 * 1000) {
-    pixTimer.classList.add('warn');
+  if (diff < 60 * 60 * 1000 && pixTimerLine) {
+    pixTimerLine.classList.add('warn');
   }
 
   pixTimer.querySelector('small').textContent = 'Expira em';
@@ -1088,16 +1101,6 @@ function abrirModalPix() {
   // Preenche o copia-e-cola com a chave
   if (pixCopiaCola) {
     pixCopiaCola.textContent = CHAVE_PIX;
-  }
-
-  // Status inicial: aguardando pagamento
-  if (pixStatusDot) {
-    pixStatusDot.classList.remove('confirmed');
-    pixStatusDot.style.background = '';
-    pixStatusDot.style.animation = '';
-  }
-  if (pixStatusText) {
-    pixStatusText.textContent = 'Aguardando pagamento...';
   }
 
   // Timer
@@ -1123,7 +1126,7 @@ function fecharModalPix() {
 if (btnProsseguir) {
   btnProsseguir.addEventListener('click', () => {
     if (selecionados.length === 0) {
-      alert('Selecione pelo menos um número para prosseguir.');
+      mostrarToast('Selecione pelo menos uma cota para prosseguir.');
       return;
     }
     const total = selecionados.length * VALOR_NUMERO;
