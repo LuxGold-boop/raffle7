@@ -40,21 +40,18 @@ const totalBar = document.getElementById('total-bar');
 
 // ================= TOAST =================
 function mostrarToast(mensagem, duracao = 3000) {
-  let toast = document.getElementById('toast-global');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'toast-global';
-    toast.className = 'toast';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = mensagem;
-  // garante reflow para reanimar
+  const toast = document.getElementById('toast') || document.getElementById('toast-global');
+  if (!toast) return;
+  const texto = toast.querySelector('.toast-text') || toast;
+  texto.textContent = mensagem;
+  toast.setAttribute('aria-hidden', 'false');
   toast.classList.remove('show');
   void toast.offsetWidth;
   toast.classList.add('show');
   clearTimeout(toast._timer);
   toast._timer = setTimeout(() => {
     toast.classList.remove('show');
+    toast.setAttribute('aria-hidden', 'true');
   }, duracao);
 }
 
@@ -1067,6 +1064,7 @@ function atualizarTimerPix() {
   if (!pixTimer) return;
   const alvo = obterAlvoExpiracao();
   const diff = alvo - Date.now();
+  const label = pixTimerLine ? pixTimerLine.querySelector('.pix-timer-label') : null;
 
   // Limpa classes no elemento pai (.pix-timer-line)
   if (pixTimerLine) {
@@ -1075,8 +1073,8 @@ function atualizarTimerPix() {
 
   if (diff <= 0) {
     if (pixTimerLine) pixTimerLine.classList.add('expired');
-    pixTimer.querySelector('strong').textContent = 'Expirado';
-    pixTimer.querySelector('small').textContent = 'Pix expirado';
+    pixTimer.textContent = 'Expirado';
+    if (label) label.textContent = 'Pix expirado';
     if (pixInterval) {
       clearInterval(pixInterval);
       pixInterval = null;
@@ -1089,8 +1087,8 @@ function atualizarTimerPix() {
     pixTimerLine.classList.add('warn');
   }
 
-  pixTimer.querySelector('small').textContent = 'Expira em';
-  pixTimer.querySelector('strong').textContent = formatarTempo(diff);
+  if (label) label.textContent = 'expira em:';
+  pixTimer.textContent = formatarTempo(diff);
 }
 
 function abrirModalPix() {

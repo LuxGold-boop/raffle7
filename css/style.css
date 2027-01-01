@@ -775,7 +775,8 @@ body.campanhas-open #main-content { display: none; }
   align-items: center;
   justify-content: center;
 }
-.campanha-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* IMAGEM COMPLETA — sem corte, mesmo tamanho para todas */
+.campanha-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .campanha-thumb.empty::after {
   content: "IMG";
   color: #3a3a48;
@@ -1118,7 +1119,8 @@ body.ganhadores-open .bilhetes-screen { display: none !important; }
   align-items: center;
   justify-content: center;
 }
-.ganhador-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* IMAGEM COMPLETA — sem corte, mesmo tamanho para todas */
+.ganhador-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .ganhador-thumb.empty::after {
   content: "IMG";
   color: #3a3a48;
