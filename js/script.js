@@ -1007,18 +1007,78 @@ renderGanhadores();
 
 // ================= MODAL PIX =================
 const CHAVE_PIX = '70a43b8d-9000-43e2-9d66-a64d1acda177';
-const QR_CODE_IMAGE = 'images/qrcode.png';
+const PIX_TIMER_KEY = 'raffle7_pix_expira';
+const PIX_DURACAO_MS = 24 * 60 * 60 * 1000; // 24 horas
 
 const modalPix = document.getElementById('modal-pix');
 const btnProsseguir = document.getElementById('btn-prosseguir');
 const pixValor = document.getElementById('pix-valor');
-const pixQrImg = document.getElementById('pix-qr-img');
-const pixQrLoading = document.getElementById('pix-qr-loading');
 const pixCopiaCola = document.getElementById('pix-copia-cola');
+const pixTimer = document.getElementById('pix-timer');
 const pixStatusDot = document.getElementById('pix-status-dot');
 const pixStatusText = document.getElementById('pix-status-text');
-const btnConfirmPix = document.getElementById('btn-confirm-pix');
 const btnClosePix = document.getElementById('btn-close-pix');
+
+let pixInterval = null;
+
+// Calcula o alvo de expiração (persistente em localStorage)
+function obterAlvoExpiracao() {
+  try {
+    const salvo = localStorage.getItem(PIX_TIMER_KEY);
+    if (salvo && !isNaN(Number(salvo))) {
+      const t = Number(salvo);
+      if (t > Date.now()) return t; // ainda válido
+    }
+  } catch (_) {}
+  const novo = Date.now() + PIX_DURACAO_MS;
+  try { localStorage.setItem(PIX_TIMER_KEY, String(novo)); } catch (_) {}
+  return novo;
+}
+
+function formatarTempo(ms) {
+  if (ms <= 0) return 'Expirado';
+  const totalSeg = Math.floor(ms / 1000);
+  const horas = Math.floor(totalSeg / 3600);
+  const min = Math.floor((totalSeg % 3600) / 60);
+  const seg = totalSeg % 60;
+  return `${String(horas).padStart(2, '0')}:${String(min).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+}
+
+function atualizarTimerPix() {
+  if (!pixTimer) return;
+  const alvo = obterAlvoExpiracao();
+  const diff = alvo - Date.now();
+
+  // Limpa classes
+  pixTimer.classList.remove('warn', 'expired');
+
+  if (diff <= 0) {
+    pixTimer.classList.add('expired');
+    pixTimer.querySelector('strong').textContent = 'Expirado';
+    pixTimer.querySelector('small').textContent = 'Pix expirado';
+    if (pixInterval) {
+      clearInterval(pixInterval);
+      pixInterval = null;
+    }
+    if (pixStatusDot) {
+      pixStatusDot.classList.remove('confirmed');
+      pixStatusDot.style.background = '#ef4444';
+      pixStatusDot.style.animation = 'none';
+    }
+    if (pixStatusText) {
+      pixStatusText.textContent = 'Pix expirado. Feche e gere um novo.';
+    }
+    return;
+  }
+
+  // Faltando menos de 1h → laranja
+  if (diff < 60 * 60 * 1000) {
+    pixTimer.classList.add('warn');
+  }
+
+  pixTimer.querySelector('small').textContent = 'Expira em';
+  pixTimer.querySelector('strong').textContent = formatarTempo(diff);
+}
 
 function abrirModalPix() {
   modalPix.classList.add('open');
@@ -1030,42 +1090,20 @@ function abrirModalPix() {
     pixCopiaCola.textContent = CHAVE_PIX;
   }
 
-  // Carrega o QR Code (imagem estática em images/qrcode.png)
-  if (pixQrImg && pixQrLoading) {
-    pixQrImg.style.display = 'none';
-    pixQrLoading.style.display = 'flex';
-
-    // Só recarrega se ainda não tiver src
-    if (!pixQrImg.getAttribute('src')) {
-      pixQrImg.onload = () => {
-        pixQrLoading.style.display = 'none';
-        pixQrImg.style.display = 'block';
-      };
-      pixQrImg.onerror = () => {
-        // Fallback: mantém loading e mostra texto
-        pixQrLoading.innerHTML = '<small style="color:#ef4444;">QR Code indisponível</small>';
-      };
-      pixQrImg.src = QR_CODE_IMAGE;
-    } else {
-      // Já carregado antes
-      pixQrLoading.style.display = 'none';
-      pixQrImg.style.display = 'block';
-    }
-  }
-
   // Status inicial: aguardando pagamento
   if (pixStatusDot) {
     pixStatusDot.classList.remove('confirmed');
+    pixStatusDot.style.background = '';
+    pixStatusDot.style.animation = '';
   }
   if (pixStatusText) {
     pixStatusText.textContent = 'Aguardando pagamento...';
   }
 
-  // Botão de confirmação desabilitado (não libera nada sozinho)
-  if (btnConfirmPix) {
-    btnConfirmPix.disabled = true;
-    btnConfirmPix.textContent = 'Aguardando confirmação...';
-  }
+  // Timer
+  atualizarTimerPix();
+  if (pixInterval) clearInterval(pixInterval);
+  pixInterval = setInterval(atualizarTimerPix, 1000);
 }
 
 function fecharModalPix() {
@@ -1074,6 +1112,11 @@ function fecharModalPix() {
   // Só remove modal-open se o modal de login não estiver aberto
   if (!modalLogin || !modalLogin.classList.contains('open')) {
     document.body.classList.remove('modal-open');
+  }
+  // Para o timer
+  if (pixInterval) {
+    clearInterval(pixInterval);
+    pixInterval = null;
   }
 }
 
@@ -1127,19 +1170,6 @@ if (btnCopyPix) {
         btnCopyPix.style.borderColor = '';
       }, 1800);
     });
-  });
-}
-
-// Botão de confirmação: permanece desabilitado.
-// Quando o gateway/backend for integrado, o polling vai habilitá-lo
-// SOMENTE após confirmação real do pagamento.
-if (btnConfirmPix) {
-  btnConfirmPix.addEventListener('click', (e) => {
-    e.preventDefault();
-    // Não libera nada. Apenas um feedback visual.
-    if (pixStatusText) {
-      pixStatusText.textContent = 'Verificando pagamento...';
-    }
   });
 }
 
