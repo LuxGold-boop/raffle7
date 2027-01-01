@@ -777,8 +777,7 @@ const concluidasPagina2 = [
   { nome: 'Cafeteira Expresso', desc: 'Cafeteira Expresso ou R$ 1.100', data: '15/06/2026', img: 'images/up12.png' },
   { nome: 'Console PlayStation 5', desc: 'PS5 ou R$ 4.500', data: '01/06/2026', img: 'images/up13.png' },
   { nome: 'iPhone 16 128GB', desc: 'iPhone 16 ou R$ 7.200', data: '18/05/2026', img: 'images/up14.png' },
-  { nome: 'Bicicleta MTB Aro 29', desc: 'Bicicleta MTB ou R$ 2.400', data: '04/05/2026', img: 'images/up15.png' },
-  { nome: 'Kit Painel Solar Residencial', desc: 'Painel Solar ou R$ 9.500', data: '13/04/2026', img: 'images/up16.png' }
+  { nome: 'Bicicleta MTB Aro 29', desc: 'Bicicleta MTB ou R$ 2.400', data: '04/05/2026', img: 'images/up15.png' }
 ];
 
 let paginaConcluidos = 1;
@@ -891,8 +890,7 @@ const ganhadoresPagina2 = [
   { ganhador: 'Rodrigo Pereira', campanha: 'Cafeteira Expresso', numero: '0.777', data: '15/06/2026', img: 'images/up12.png' },
   { ganhador: 'Vanessa Gomes', campanha: 'Console PlayStation 5', numero: '4.210', data: '01/06/2026', img: 'images/up13.png' },
   { ganhador: 'Felipe Araújo', campanha: 'iPhone 16 128GB', numero: '1.345', data: '18/05/2026', img: 'images/up14.png' },
-  { ganhador: 'Larissa Cardoso', campanha: 'Bicicleta MTB Aro 29', numero: '2.890', data: '04/05/2026', img: 'images/up15.png' },
-  { ganhador: 'Gustavo Nogueira', campanha: 'Kit Painel Solar Residencial', numero: '3.998', data: '13/04/2026', img: 'images/up16.png' }
+  { ganhador: 'Larissa Cardoso', campanha: 'Bicicleta MTB Aro 29', numero: '2.890', data: '04/05/2026', img: 'images/up15.png' }
 ];
 
 let paginaGanhadores = 1;
@@ -1024,7 +1022,6 @@ renderGanhadores();
 
 // ================= MODAL PIX =================
 const CHAVE_PIX = '70a43b8d-9000-43e2-9d66-a64d1acda177';
-const PIX_TIMER_KEY = 'raffle7_pix_expira';
 const PIX_DURACAO_MS = 24 * 60 * 60 * 1000; // 24 horas
 
 const modalPix = document.getElementById('modal-pix');
@@ -1036,20 +1033,7 @@ const pixTimerLine = pixTimer ? pixTimer.closest('.pix-timer-line') : null;
 const btnClosePix = document.getElementById('btn-close-pix');
 
 let pixInterval = null;
-
-// Calcula o alvo de expiração (persistente em localStorage)
-function obterAlvoExpiracao() {
-  try {
-    const salvo = localStorage.getItem(PIX_TIMER_KEY);
-    if (salvo && !isNaN(Number(salvo))) {
-      const t = Number(salvo);
-      if (t > Date.now()) return t; // ainda válido
-    }
-  } catch (_) {}
-  const novo = Date.now() + PIX_DURACAO_MS;
-  try { localStorage.setItem(PIX_TIMER_KEY, String(novo)); } catch (_) {}
-  return novo;
-}
+let pixAlvo = null; // alvo de expiração só da sessão atual (não persiste)
 
 function formatarTempo(ms) {
   if (ms <= 0) return 'Expirado';
@@ -1061,9 +1045,8 @@ function formatarTempo(ms) {
 }
 
 function atualizarTimerPix() {
-  if (!pixTimer) return;
-  const alvo = obterAlvoExpiracao();
-  const diff = alvo - Date.now();
+  if (!pixTimer || !pixAlvo) return;
+  const diff = pixAlvo - Date.now();
   const label = pixTimerLine ? pixTimerLine.querySelector('.pix-timer-label') : null;
 
   // Limpa classes no elemento pai (.pix-timer-line)
@@ -1101,9 +1084,19 @@ function abrirModalPix() {
     pixCopiaCola.textContent = CHAVE_PIX;
   }
 
-  // Timer
+  // Reseta o cronômetro para 24h a cada abertura
+  if (pixInterval) {
+    clearInterval(pixInterval);
+    pixInterval = null;
+  }
+  pixAlvo = Date.now() + PIX_DURACAO_MS;
+  if (pixTimer) pixTimer.textContent = formatarTempo(PIX_DURACAO_MS);
+  if (pixTimerLine) {
+    pixTimerLine.classList.remove('warn', 'expired');
+    const label = pixTimerLine.querySelector('.pix-timer-label');
+    if (label) label.textContent = 'expira em:';
+  }
   atualizarTimerPix();
-  if (pixInterval) clearInterval(pixInterval);
   pixInterval = setInterval(atualizarTimerPix, 1000);
 }
 
@@ -1114,11 +1107,12 @@ function fecharModalPix() {
   if (!modalLogin || !modalLogin.classList.contains('open')) {
     document.body.classList.remove('modal-open');
   }
-  // Para o timer
+  // Para o timer e zera o alvo
   if (pixInterval) {
     clearInterval(pixInterval);
     pixInterval = null;
   }
+  pixAlvo = null;
 }
 
 if (btnProsseguir) {
